@@ -21,7 +21,7 @@
   var coarse = matchMedia("(pointer: coarse)").matches;
 
   var W = 0, H = 0, dpr = 1, GAP = 9, STEP = 14, cols = 0, rows = 0;
-  var off, vel, tgt, wv, wvT = -1, PAD = 9, glow = "", color = "", t = 0, last = 0, running = false, slowFrames = 0;
+  var off, vel, tgt, wsum, pxs, wv, wvT = -1, PAD = 9, glow = "", color = "", t = 0, last = 0, running = false, slowFrames = 0;
 
   function dark() {
     var th = root.getAttribute("data-theme");
@@ -54,7 +54,7 @@
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     var nc = Math.ceil(w / GAP) + 2 * PAD + 1, nr = Math.ceil(h / STEP) + 2;
     var no = new Float32Array(nc * nr), nv = new Float32Array(nc * nr);
-    off = no; vel = nv; tgt = new Float32Array(nc * nr); wv = new Float32Array(nc * nr); wvT = -1; cols = nc; rows = nr;
+    off = no; vel = nv; tgt = new Float32Array(nc * nr); wsum = new Float32Array(nc * nr); pxs = new Float32Array(nc * nr); wv = new Float32Array(nc * nr); wvT = -1; cols = nc; rows = nr;
     if (!running) draw();
   }
 
@@ -79,28 +79,37 @@
   function step(dt) {
     if (acc) { trail.push(acc); acc = null; if (trail.length > 28) trail.shift(); }
     var n = trail.length, i, c, r, k, s, tg = tgt;
-    for (i = 0; i < tg.length; i++) tg[i] = 0;
+    var ws = wsum;
+    var px = pxs;
+    for (i = 0; i < tg.length; i++) { tg[i] = 0; ws[i] = 0; px[i] = 0; }
     var S2 = 2 * SIG * SIG, reach = SIG * 3;
     for (k = 0; k < n; k++) {
       s = trail[k]; s.age += dt;
       var life = 1 - s.age / LIFE; if (life <= 0) continue;
       life *= life;
-      var bend = s.vx * 1.6 * life, pinch = 0.45 * life;
+      var bend = s.vx * 1.2 * life, pinch = 0.4 * life;
       var c0 = Math.max(0, Math.floor((s.x - reach - 70) / GAP) + PAD), c1 = Math.min(cols - 1, Math.ceil((s.x + reach + 70) / GAP) + PAD);
       var r0 = Math.max(0, Math.floor((s.y - reach) / STEP) + 1), r1 = Math.min(rows - 1, Math.ceil((s.y + reach) / STEP) + 1);
       for (c = c0; c <= c1; c++) {
         var xr = (c - PAD) * GAP - s.x, base = c * rows;
         for (r = r0; r <= r1; r++) {
           var dx = xr + wv[base + r], dy = (r - 1) * STEP - s.y, g = Math.exp(-(dx * dx + dy * dy) / S2);
-          if (g > 0.01) tg[base + r] += (bend - dx * pinch) * g;
+          if (g > 0.01) { tg[base + r] += bend * g; ws[base + r] += pinch * g; px[base + r] += pinch * g * s.x; }
         }
       }
     }
     while (trail.length && trail[0].age > LIFE) trail.shift();
-    for (i = 0; i < tg.length; i++) {
-      var t1 = tg[i]; if (t1 > 120) t1 = 120; else if (t1 < -120) t1 = -120;
-      var v = (vel[i] + (t1 - off[i]) * 0.07) * 0.85;
-      vel[i] = v; off[i] += v;
+    // bend saturates and the pinch strength is capped, so shaking the pointer over one spot
+    // can never fold lines over each other (no "ball"); it just settles into a soft crease
+    for (c = 0; c < cols; c++) {
+      var xc = (c - PAD) * GAP, bb = c * rows;
+      for (r = 0; r < rows; r++) {
+        i = bb + r;
+        var B = tg[i], P = ws[i], t1 = 34 * Math.tanh(B / 34);
+        if (P > 0.0005) { var pc = px[i] / P, pe = P > 0.4 ? 0.4 : P; t1 -= (xc + wv[i] - pc) * pe; }
+        var v = (vel[i] + (t1 - off[i]) * 0.06) * 0.82;
+        vel[i] = v; off[i] += v;
+      }
     }
   }
 
