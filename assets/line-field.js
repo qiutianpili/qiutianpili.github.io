@@ -21,7 +21,7 @@
   var coarse = matchMedia("(pointer: coarse)").matches;
 
   var W = 0, H = 0, dpr = 1, GAP = 9, STEP = 14, cols = 0, rows = 0;
-  var off, vel, tgt, color = "", t = 0, last = 0, running = false, slowFrames = 0;
+  var off, vel, tgt, wv, wvT = -1, PAD = 9, glow = "", color = "", t = 0, last = 0, running = false, slowFrames = 0;
 
   function dark() {
     var th = root.getAttribute("data-theme");
@@ -29,7 +29,9 @@
   }
   var soft = 1; // fainter behind long-form text
   function setColor() {
-    color = dark() ? "rgba(178,168,255," + (0.22 * soft) + ")" : "rgba(112,90,200," + (0.32 * soft) + ")";
+    var d = dark();
+    color = d ? "rgba(178,165,255," + (0.20 * soft) + ")" : "rgba(124,98,206," + (0.30 * soft) + ")";
+    glow = d ? "rgba(140,118,235," + (0.16 * soft) + ")" : "rgba(186,164,240," + (0.28 * soft) + ")";
   }
   function fixBackground() {
     // the canvas sits at z-index -1, so the page colour must live on <html>, not <body>
@@ -47,25 +49,33 @@
     var big = w * h > 2.2e6;
     dpr = Math.min(window.devicePixelRatio || 1, big ? 1.25 : 1.75);
     W = w; H = h;
-    GAP = w < 700 ? 8 : 9;
-    STEP = coarse || big ? 16 : 13;
+    GAP = w < 700 ? 7 : 8;
+    STEP = coarse ? 14 : big ? 12 : 10;
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-    var nc = Math.ceil(w / GAP) + 3, nr = Math.ceil(h / STEP) + 2;
+    var nc = Math.ceil(w / GAP) + 2 * PAD + 1, nr = Math.ceil(h / STEP) + 2;
     var no = new Float32Array(nc * nr), nv = new Float32Array(nc * nr);
-    off = no; vel = nv; tgt = new Float32Array(nc * nr); cols = nc; rows = nr;
+    off = no; vel = nv; tgt = new Float32Array(nc * nr); wv = new Float32Array(nc * nr); wvT = -1; cols = nc; rows = nr;
     if (!running) draw();
   }
 
-  // slow ambient wave: a soft diagonal fold that drifts
+  // ambient flow (SnowLuma-like): rippling lines whose phase meanders across x,
+  // so neighbouring lines bunch into soft creases that drift slowly
+  var sin = Math.sin;
   function wave(x, y, tt) {
-    return 7 * Math.sin(y * 0.0065 + x * 0.0042 + tt * 0.35) +
-           4 * Math.sin(y * 0.013 - x * 0.0021 - tt * 0.22) +
-           10 * Math.sin((x + y) * 0.0028 + tt * 0.12);
+    var phi = 4.2 * sin(x * 0.0037 + y * 0.0009 + tt * 0.07) + 2.6 * sin(x * 0.0061 - y * 0.0013 - tt * 0.05) + 1.8 * sin(y * 0.0021 + x * 0.0012 + tt * 0.04);
+    var amp = 30 + 16 * sin(x * 0.0019 - y * 0.0015 + tt * 0.03);
+    return amp * sin(y * 0.0135 + 0.9 * sin(y * 0.0058 + x * 0.0011 + tt * 0.06) + phi + tt * 0.25) + 14 * sin(y * 0.0062 - x * 0.0024 + tt * 0.11);
+  }
+  function fillWave() {
+    for (var c = 0; c < cols; c++) {
+      var x0 = (c - PAD) * GAP, base = c * rows;
+      for (var r = 0; r < rows; r++) wv[base + r] = wave(x0, (r - 1) * STEP, t);
+    }
   }
 
   // pointer trail: each recent sample bends nearby lines along its motion and pinches them
   // toward its path; lines follow that target on an underdamped spring, so they swing back.
-  var trail = [], acc = null, SIG = 95, LIFE = 1.6;
+  var trail = [], acc = null, SIG = 62, LIFE = 1.4;
   function step(dt) {
     if (acc) { trail.push(acc); acc = null; if (trail.length > 28) trail.shift(); }
     var n = trail.length, i, c, r, k, s, tg = tgt;
@@ -75,21 +85,21 @@
       s = trail[k]; s.age += dt;
       var life = 1 - s.age / LIFE; if (life <= 0) continue;
       life *= life;
-      var bend = s.vx * 1.2 * life, pinch = 0.3 * life;
-      var c0 = Math.max(0, Math.floor((s.x - reach) / GAP) + 1), c1 = Math.min(cols - 1, Math.ceil((s.x + reach) / GAP) + 1);
+      var bend = s.vx * 1.6 * life, pinch = 0.45 * life;
+      var c0 = Math.max(0, Math.floor((s.x - reach - 70) / GAP) + PAD), c1 = Math.min(cols - 1, Math.ceil((s.x + reach + 70) / GAP) + PAD);
       var r0 = Math.max(0, Math.floor((s.y - reach) / STEP) + 1), r1 = Math.min(rows - 1, Math.ceil((s.y + reach) / STEP) + 1);
       for (c = c0; c <= c1; c++) {
-        var dx = (c - 1) * GAP - s.x, dx2 = dx * dx, base = c * rows;
+        var xr = (c - PAD) * GAP - s.x, base = c * rows;
         for (r = r0; r <= r1; r++) {
-          var dy = (r - 1) * STEP - s.y, g = Math.exp(-(dx2 + dy * dy) / S2);
+          var dx = xr + wv[base + r], dy = (r - 1) * STEP - s.y, g = Math.exp(-(dx * dx + dy * dy) / S2);
           if (g > 0.01) tg[base + r] += (bend - dx * pinch) * g;
         }
       }
     }
     while (trail.length && trail[0].age > LIFE) trail.shift();
     for (i = 0; i < tg.length; i++) {
-      var t1 = tg[i]; if (t1 > 140) t1 = 140; else if (t1 < -140) t1 = -140;
-      var v = (vel[i] + (t1 - off[i]) * 0.06) * 0.86;
+      var t1 = tg[i]; if (t1 > 120) t1 = 120; else if (t1 < -120) t1 = -120;
+      var v = (vel[i] + (t1 - off[i]) * 0.07) * 0.85;
       vel[i] = v; off[i] += v;
     }
   }
@@ -98,13 +108,18 @@
     if (!W) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
+    // soft violet glow at the top centre
+    var gr = ctx.createRadialGradient(W / 2, -H * 0.15, 0, W / 2, -H * 0.15, Math.max(W * 0.6, H * 0.9));
+    gr.addColorStop(0, glow); gr.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+    if (wvT !== t) { fillWave(); wvT = t; }
     ctx.strokeStyle = color;
-    ctx.lineWidth = 0.75;
+    ctx.lineWidth = 0.7;
     ctx.beginPath();
     for (var c = 0; c < cols; c++) {
-      var x0 = (c - 1) * GAP;
+      var x0 = (c - PAD) * GAP, base = c * rows;
       for (var r = 0; r < rows; r++) {
-        var y = (r - 1) * STEP, x = x0 + wave(x0, y, t) + (off ? off[c * rows + r] : 0);
+        var y = (r - 1) * STEP, x = x0 + wv[base + r] + off[base + r];
         if (r === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
     }
@@ -117,7 +132,7 @@
     if (dt > 34) slowFrames++; else if (slowFrames > 0) slowFrames--;
     if (slowFrames > 90 && STEP < 24) { STEP += 4; slowFrames = 0; resize(); }
     t += Math.min(dt, 50) / 1000;
-    step(Math.min(dt, 50) / 1000); draw();
+    fillWave(); wvT = t; step(Math.min(dt, 50) / 1000); draw();
     requestAnimationFrame(frame);
   }
   function start() {

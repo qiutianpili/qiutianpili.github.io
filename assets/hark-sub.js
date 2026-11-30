@@ -96,7 +96,7 @@
     // interactive line background (skip pages with their own backdrop)
     if (!/^\/ns(\/|$)/.test(path) && !doc.querySelector("script[src*='line-field.js']")) {
       var lf = doc.createElement("script");
-      lf.src = "/assets/line-field.js?v=2611302130";
+      lf.src = "/assets/line-field.js?v=2611302140";
       doc.head.appendChild(lf);
     }
     if (!isHome && opt.fab !== "off" && !doc.querySelector(".home-fab")) {
