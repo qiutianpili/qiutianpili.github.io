@@ -93,6 +93,12 @@
       sd.src = "/assets/hark-side.js?v=2610101300";
       doc.head.appendChild(sd);
     }
+    // interactive line background (skip pages with their own backdrop)
+    if (!/^\/ns(\/|$)/.test(path) && !doc.querySelector("script[src*='line-field.js']")) {
+      var lf = doc.createElement("script");
+      lf.src = "/assets/line-field.js?v=2611302130";
+      doc.head.appendChild(lf);
+    }
     if (!isHome && opt.fab !== "off" && !doc.querySelector(".home-fab")) {
       var a = doc.createElement("a");
       a.className = "home-fab" + (opt.fab === "top" ? " home-fab--top" : "");
