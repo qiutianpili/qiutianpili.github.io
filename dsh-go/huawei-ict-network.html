@@ -1,0 +1,1884 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SQx9DjHcIv7KDXzxussj4x+ZyUAaCegGkYXT1lOZc8A='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>华为ICT省赛网络赛道真题与视频检索 · DSH Go</title>
+<style>/* dsh-go conversation viewer (viewer.js). Shared by the landing page and the
+   self-contained page the app exports (app/tool/make_replay_viewer.py inlines
+   it). Colours follow the app's default theme (雾蓝), light and dark. */
+
+.dv {
+  --dv-bg-top: #ebf1fe;
+  --dv-bg-bottom: #f6f7fc;
+  --dv-ink: #1e232e;
+  --dv-ink-2: #4f5562;
+  --dv-ink-3: #646974;
+  --dv-ink-4: #a1a5ac;
+  --dv-line: rgba(11, 21, 45, 0.08);
+  --dv-glass: rgba(255, 255, 255, 0.78);
+  --dv-card: rgba(255, 255, 255, 0.62);
+  --dv-solid: #fbfcff;
+  --dv-bubble: #d9e4fd;
+  --dv-primary: #4b67b4;
+  --dv-on-primary: #ffffff;
+  --dv-tint: rgba(30, 35, 46, 0.06);
+  --dv-code-bg: #edf0f6;
+  --dv-code-head: #e7ebf3;
+  --dv-code-line: #dbdee5;
+  --dv-danger: #a54743;
+  --dv-success: #337250;
+  --dv-warning: #936123;
+  --dv-shadow: 0 8px 24px rgba(11, 21, 45, 0.08), 0 1px 3px rgba(11, 21, 45, 0.05);
+  --dv-hl-k: #8e3e9e; --dv-hl-s: #2f7a4b; --dv-hl-c: #8a8f9a; --dv-hl-n: #9a5b13; --dv-hl-t: #2f5fb3; --dv-hl-f: #315aa8;
+  /* Tool tones: terminal, read, edit, search, web, agent, plan, neutral. */
+  --dv-t0: #e6eaf2; --dv-o0: #343d51;
+  --dv-t1: #daecff; --dv-o1: #173f65;
+  --dv-t2: #fae6cd; --dv-o2: #543600;
+  --dv-t3: #ede5fe; --dv-o3: #443261;
+  --dv-t4: #d7f1e2; --dv-o4: #034a2e;
+  --dv-t5: #f9e2f0; --dv-o5: #582b4a;
+  --dv-t6: #d0f1f0; --dv-o6: #004747;
+  --dv-t7: #e7e9ef; --dv-o7: #363d4c;
+  color: var(--dv-ink);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-color-scheme: dark) {
+  .dv {
+    --dv-bg-top: #1d222c;
+    --dv-bg-bottom: #1b1c23;
+    --dv-ink: #e6e9f0;
+    --dv-ink-2: #b6bbc5;
+    --dv-ink-3: #9a9ea9;
+    --dv-ink-4: #656971;
+    --dv-line: rgba(255, 255, 255, 0.09);
+    --dv-glass: rgba(43, 48, 60, 0.82);
+    --dv-card: rgba(255, 255, 255, 0.05);
+    --dv-solid: #232730;
+    --dv-bubble: #293144;
+    --dv-primary: #97b1f0;
+    --dv-on-primary: #121c34;
+    --dv-tint: rgba(255, 255, 255, 0.08);
+    --dv-code-bg: #14171e;
+    --dv-code-head: #1a1e26;
+    --dv-code-line: #2f333a;
+    --dv-danger: #e69089;
+    --dv-success: #8bcca6;
+    --dv-warning: #e6bd7c;
+    --dv-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
+    --dv-hl-k: #deb2e9; --dv-hl-s: #9ad5a5; --dv-hl-c: #7c8089; --dv-hl-n: #e3be80; --dv-hl-t: #a0c6ff; --dv-hl-f: #87ade4;
+    --dv-t0: #303540; --dv-o0: #d1d8e5;
+    --dv-t1: #21374e; --dv-o1: #c0dbf8;
+    --dv-t2: #443116; --dv-o2: #ebd3b4;
+    --dv-t3: #39304b; --dv-o3: #dcd1f3;
+    --dv-t4: #1d3d2d; --dv-o4: #bde2cd;
+    --dv-t5: #452c3d; --dv-o5: #edcce1;
+    --dv-t6: #0f3d3d; --dv-o6: #b3e2e1;
+    --dv-t7: #32353d; --dv-o7: #d3d7e1;
+  }
+}
+
+.dv-page { margin: 0; min-height: 100vh; background: linear-gradient(180deg, var(--dv-bg-top), var(--dv-bg-bottom)) fixed; }
+.dv *, .dv *::before, .dv *::after { box-sizing: border-box; }
+.dv { min-height: 100vh; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--dv-bg-top), var(--dv-bg-bottom)); }
+/* Reset at zero specificity, so the component classes below win. */
+.dv :where(button) { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dv button:focus-visible, .dv a:focus-visible, .dv input:focus-visible { outline: 2px solid var(--dv-primary); outline-offset: 2px; }
+.dv [hidden] { display: none !important; }
+
+/* ── Top bar: title, then the transport capsule ─────────────────────────── */
+.dv-bar {
+  position: sticky; top: 0; z-index: 5;
+  padding: max(12px, env(safe-area-inset-top)) 12px 10px;
+  background: linear-gradient(180deg, var(--dv-bg-top) 70%, transparent);
+}
+.dv-bar-inner { max-width: 744px; margin: 0 auto; display: grid; gap: 10px; }
+.dv-head { display: flex; align-items: center; gap: 12px; padding: 0 4px; min-width: 0; }
+.dv-head-text { min-width: 0; flex: 1; }
+.dv-title { margin: 0; font-size: 17px; line-height: 1.35; font-weight: 600; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.dv-sub { font-size: 12px; line-height: 1.4; color: var(--dv-ink-3); margin-top: 2px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dv-pill {
+  flex: none; height: 36px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 500;
+  background: var(--dv-glass); box-shadow: var(--dv-shadow); border: 0.5px solid var(--dv-line);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+}
+.dv-transport {
+  display: flex; align-items: center; gap: 8px; height: 44px; padding: 4px; border-radius: 999px;
+  background: var(--dv-glass); box-shadow: var(--dv-shadow); border: 0.5px solid var(--dv-line);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+}
+.dv-key { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--dv-tint); transition: transform 0.12s ease; }
+.dv-key:active { transform: scale(0.94); }
+.dv-key svg { width: 20px; height: 20px; fill: currentColor; }
+.dv-speed { flex: none; min-width: 44px; height: 36px; padding: 0 10px; border-radius: 999px; background: var(--dv-tint); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dv-time { flex: none; font-size: 12px; color: var(--dv-ink-3); font-variant-numeric: tabular-nums; min-width: 72px; text-align: center; }
+.dv-seek { flex: 1; min-width: 40px; height: 36px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; --dv-p: 0%; }
+.dv-seek::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--dv-primary) var(--dv-p), var(--dv-tint) var(--dv-p)); }
+.dv-seek::-moz-range-track { height: 4px; border-radius: 2px; background: var(--dv-tint); }
+.dv-seek::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--dv-primary); }
+.dv-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: var(--dv-primary); border: 2px solid var(--dv-solid); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); }
+.dv-seek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--dv-primary); border: 2px solid var(--dv-solid); }
+
+/* ── The conversation ───────────────────────────────────────────────────── */
+.dv-list { flex: 1; width: 100%; max-width: 752px; margin: 0 auto; padding: 8px 16px 24px; }
+.dv-row { margin-top: 8px; animation: dv-in 0.24s ease-out both; }
+.dv-row.dv-quiet { animation: none; }
+.dv-row.dv-user { margin-top: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.dv-row.dv-user:first-child { margin-top: 4px; }
+.dv-row.dv-proc + .dv-row.dv-proc { margin-top: 0; }
+@keyframes dv-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dv-row { animation: none; } .dv-caret { animation: none !important; } }
+
+.dv-bubble { max-width: min(85%, 560px); padding: 10px 14px; border-radius: 20px; background: var(--dv-bubble); white-space: pre-wrap; overflow-wrap: anywhere; }
+.dv-shots { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; max-width: 85%; }
+.dv-shot { display: block; border-radius: 14px; overflow: hidden; background: var(--dv-tint); border: 0.5px solid var(--dv-line); }
+.dv-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dv-shot.dv-one { max-width: 208px; max-height: 208px; }
+.dv-shot.dv-one img { object-fit: contain; height: auto; max-height: 208px; }
+.dv-shot.dv-many { width: 88px; height: 88px; }
+.dv-shot.dv-missing { width: 88px; height: 88px; display: grid; place-items: center; color: var(--dv-ink-4); font-size: 12px; }
+.dv-file { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 14px; background: var(--dv-card); border: 0.5px solid var(--dv-line); font-size: 13px; }
+.dv-file span:last-child { color: var(--dv-ink-3); }
+.dv-source { font-size: 12px; color: var(--dv-ink-3); }
+
+/* Replies: full-width Markdown, no frame. */
+.dv-md { overflow-wrap: anywhere; }
+.dv-md > :first-child { margin-top: 0; }
+.dv-md > :last-child { margin-bottom: 0; }
+.dv-md p { margin: 0 0 12px; }
+.dv-md h1, .dv-md h2, .dv-md h3, .dv-md h4, .dv-md h5, .dv-md h6 { margin: 20px 0 8px; line-height: 1.35; font-weight: 600; }
+.dv-md h1 { font-size: 22px; } .dv-md h2 { font-size: 19px; } .dv-md h3 { font-size: 17px; } .dv-md h4, .dv-md h5, .dv-md h6 { font-size: 16px; }
+.dv-md ul, .dv-md ol { margin: 0 0 12px; padding-left: 24px; }
+.dv-md li { margin: 2px 0; }
+.dv-md li > ul, .dv-md li > ol { margin: 2px 0 0; }
+.dv-md blockquote { margin: 0 0 12px; padding: 0 0 0 12px; border-left: 3px solid var(--dv-line); color: var(--dv-ink-2); }
+.dv-md hr { border: 0; border-top: 1px solid var(--dv-line); margin: 16px 0; }
+.dv-md a { color: var(--dv-primary); text-decoration: none; }
+.dv-md a:hover { text-decoration: underline; }
+.dv-md code { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86em; padding: 1px 5px; border-radius: 6px; background: var(--dv-code-bg); }
+.dv-md table { border-collapse: collapse; margin: 0 0 12px; display: block; overflow-x: auto; max-width: 100%; font-size: 14px; }
+.dv-md th, .dv-md td { border: 1px solid var(--dv-line); padding: 6px 10px; text-align: left; vertical-align: top; }
+.dv-md th { font-weight: 600; background: var(--dv-tint); }
+.dv-md .dv-math { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 14px; color: var(--dv-ink-2); }
+.dv-code { margin: 0 0 12px; border-radius: 14px; overflow: hidden; background: var(--dv-code-bg); border: 0.5px solid var(--dv-code-line); }
+.dv-code-head { display: flex; align-items: center; justify-content: space-between; height: 36px; padding: 0 8px 0 14px; background: var(--dv-code-head); font-size: 12px; color: var(--dv-ink-3); }
+.dv-code-head button { height: 28px; padding: 0 8px; border-radius: 8px; font-size: 12px; color: var(--dv-ink-3); }
+.dv-code pre { margin: 0; padding: 12px 14px; overflow-x: auto; font: 13px/1.55 "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.dv-code pre code { padding: 0; background: none; font-size: inherit; border-radius: 0; }
+.dv-k { color: var(--dv-hl-k); } .dv-s { color: var(--dv-hl-s); } .dv-c { color: var(--dv-hl-c); font-style: italic; }
+.dv-n { color: var(--dv-hl-n); } .dv-t { color: var(--dv-hl-t); } .dv-f { color: var(--dv-hl-f); }
+.dv-add { color: var(--dv-success); } .dv-del { color: var(--dv-danger); }
+.dv-caret { display: inline-block; width: 8px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; border-radius: 2px; background: var(--dv-primary); animation: dv-blink 1s steps(2, start) infinite; }
+@keyframes dv-blink { to { visibility: hidden; } }
+.dv-cut { margin-top: 8px; font-size: 13px; color: var(--dv-danger); }
+.dv-foot-note { margin-top: 4px; font-size: 12px; color: var(--dv-ink-3); font-variant-numeric: tabular-nums; }
+
+/* Process lines: thinking, tools, the folded turn. */
+.dv-line { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 0; font-size: 14px; color: var(--dv-ink-2); cursor: pointer; user-select: none; }
+.dv-line .dv-label { flex: none; }
+.dv-line .dv-detail { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dv-ink-3); }
+.dv-line .dv-detail.dv-mono { font: 13px "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+.dv-line .dv-state { flex: none; font-size: 12px; color: var(--dv-ink-3); }
+.dv-line .dv-state.dv-bad { color: var(--dv-danger); }
+.dv-chev { flex: none; width: 16px; height: 16px; fill: var(--dv-ink-3); transition: transform 0.2s ease; }
+.dv-open > .dv-line .dv-chev { transform: rotate(180deg); }
+.dv-glyph { flex: none; width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; }
+.dv-glyph svg { width: 13px; height: 13px; fill: currentColor; }
+.dv-spin { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--dv-tint); border-top-color: var(--dv-primary); animation: dv-rot 0.8s linear infinite; }
+@keyframes dv-rot { to { transform: rotate(360deg); } }
+.dv-body { margin: 0 0 4px 10px; padding: 4px 0 4px 18px; border-left: 1.5px solid var(--dv-line); }
+.dv-think { font-size: 14px; color: var(--dv-ink-3); white-space: pre-wrap; overflow-wrap: anywhere; }
+.dv-out { margin: 4px 0; padding: 10px 12px; border-radius: 12px; background: var(--dv-code-bg); font: 12px/1.5 "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 320px; overflow: auto; color: var(--dv-ink-2); }
+.dv-out-label { font-size: 12px; color: var(--dv-ink-3); margin-top: 6px; }
+.dv-notice { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--dv-ink-3); padding: 4px 0; }
+.dv-notice.dv-bad { color: var(--dv-danger); }
+.dv-cmd { font: 13px "JetBrains Mono", ui-monospace, Menlo, monospace; color: var(--dv-ink-2); padding: 4px 0; }
+.dv-cmd span { color: var(--dv-ink-3); font-family: inherit; }
+.dv-fold-ok { flex: none; width: 16px; height: 16px; fill: var(--dv-success); }
+
+/* ── Dock: todo list and goal, above the bottom actions ─────────────────── */
+.dv-bottom { position: sticky; bottom: 0; z-index: 4; padding: 12px 12px max(12px, env(safe-area-inset-bottom)); background: linear-gradient(0deg, var(--dv-bg-bottom) 70%, transparent); }
+.dv-bottom-inner { max-width: 744px; margin: 0 auto; display: grid; gap: 8px; }
+.dv-dock { border-radius: 20px; background: var(--dv-glass); box-shadow: var(--dv-shadow); border: 0.5px solid var(--dv-line); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); overflow: hidden; }
+.dv-dock-row { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px; font-size: 13px; cursor: pointer; }
+.dv-dock-row + .dv-dock-row { border-top: 0.5px solid var(--dv-line); }
+.dv-dock-row b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.dv-dock-row .dv-detail { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dv-ink-2); }
+.dv-todos { list-style: none; margin: 0; padding: 0 14px 10px 36px; font-size: 13px; max-height: 30vh; overflow: auto; }
+.dv-todos li { padding: 3px 0; }
+.dv-todos li.dv-done { color: var(--dv-ink-3); text-decoration: line-through; }
+.dv-todos li.dv-now { font-weight: 600; }
+.dv-actions { display: flex; gap: 12px; }
+.dv-btn { flex: 1; display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 999px; font-size: 16px; font-weight: 600; text-decoration: none; }
+.dv-btn.dv-primary { background: var(--dv-primary); color: var(--dv-on-primary); }
+.dv-btn.dv-secondary { color: var(--dv-ink); background: var(--dv-glass); border: 0.5px solid var(--dv-line); box-shadow: var(--dv-shadow); }
+
+/* Picture viewer. */
+.dv-lightbox { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: rgba(0, 0, 0, 0.86); padding: 16px; cursor: zoom-out; }
+.dv-lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; }
+
+/* Opener (landing page without a link): pick or drop a file. */
+.dv-open-card { width: calc(100% - 32px); max-width: 440px; margin: 15vh auto 0; padding: 32px 20px 24px; border-radius: 28px; background: var(--dv-solid); box-shadow: var(--dv-shadow); border: 0.5px solid var(--dv-line); text-align: center; }
+.dv-open-card h1 { font-size: 21px; margin: 0 0 6px; font-weight: 600; }
+.dv-open-card p { margin: 0 0 20px; color: var(--dv-ink-3); font-size: 14px; }
+.dv-open-card .dv-btn { width: 100%; }
+.dv-open-card .dv-error { color: var(--dv-danger); font-size: 13px; margin: 12px 0 0; }
+.dv-drop { position: fixed; inset: 12px; z-index: 30; border-radius: 28px; border: 2px dashed var(--dv-primary); background: color-mix(in srgb, var(--dv-bg-top) 85%, transparent); display: grid; place-items: center; font-size: 17px; font-weight: 600; color: var(--dv-primary); pointer-events: none; }
+
+@media (max-width: 380px) {
+  .dv-time { min-width: 0; font-size: 11px; }
+  .dv-transport { gap: 6px; }
+}</style>
+</head>
+<body class="dv-page">
+<div id="dv-root"></div>
+<script type="application/json" id="dshgo-data">{"dshgo":2,"kind":"conversation","name":"华为ICT省赛网络赛道真题与视频检索","code":"7b17cxNH1jD-VXqdIg8kljQ3SSPnzeYxxiS8SwgLJNkkfso1GrWsCdKMMjPCmGe3Sja-Y2MDBoxtLibGOAFsSLjIsg1Vv48SNDPSX34_wq9O90ga2TIYMNkkm6rdYM30dJ8-ffqc0-fW_9twoqGJa2w4rqixhqYGWVNPYN2QTEVTGxobDDmBU1JDE9vYYCpmEjc0NVijZwu5_IGWY85Md_HRtLN2zlmZKT6aLnVfcGaul25OFnJni7f7SzfP2d9nnYc3GxobUloMJxuaGjrSpi_k53yGlmxobJDS6YamhpiR8HVoiPWH_GxDY4OsY8nEAAnHcCEfy_kY7hgrNDFiE8_4GS4cCoe_BsBMSTc3t-KbeNHPRURooktqB25o-t-GuK6l6BQ08o8Wb2hi_9XYgFVTV7DR0PTN_zaYXWmYnJnRYdpmQxPT2BBraOJCIZYJQVOKnFQ6iQE8AACnjYamEPR6HKtGQxPHcyGe_1djpbOMgXXaWVAQGxtMfBIgLt4_7Uws2ENZe2bIHp9xHt60ntyy-p6sr45YuUV78Bx96Ny9a412F3JZ68Hwi1A-nbP6fi4uXSzdnLQHL1ln-63lh-46rNyyxobpUhQf9dr58efZngYPfKZG1sEE0NmgSCYcFtjGBlVKwXtJ7TKwpMuJdllKS1ElqZiArsYGI5NKSXpXQ1NDQ2PDCaxHX9jYlMyM0dDUoB2HRcFGJgloaD4hKUkpmsSoWe06Sr5EMS0lKarR1KYewd9lsGGiA_uakCSJWIoJfEQOY0GM8FGOEflgiGFEPhLkuXib6kOSLMVwSpHRbgEZmajP7WlPEzoqJ7SkpCe7UFpKYx1RIBtRVNFSOKbIUhIlFRPrkpnRcSNK6zitK6ppNCJZMck2MBpRTDIlA5sGGapDV-RMEpqj3eyG0fY3f4Y6klpUSta0AxwohqnIpIdoxlBUbBibgW3RUmlJ7UI67lAMUyfDN1bby5pqSjLA9q0WRUnoUe0wGpGimlhXSWspiUxdimECMgwmazGMdnMbBtqHT-CkBviIaXImhVXTHYs0N1QlncamiyskybpmGOhjxfwkE4U-sYr1jq7NvbYmsWzqiqyYXSgl6cexScBoLH-Q1rVYRoaBkKTGYDpGJpUmv2sxhNUTiq6pANdmHDcrOvouIyVhFEWN4ZONqPnvB0iPhz_l_MHK1ONKMlVnieApNE5lDEVGpqbrMAydK_1MlVQZo92hjaRkavJxoxHFNR0GlfWutKkBylIpLUbIvRG1HtvfiOIZWHUDfZfRTHhIe1SkJFJxJ_zOqDGJID1pNKIU4NdFlCHrGKuK2tGIZCmJ1ZikA0gdUkpROzYj_KiJpRS8xSitKzKMhY20ppsGSielLiB3UzINMl1dUo8DuZD-YEGk5GbkfOy-qGIjgaWkmUC7-Y0UpGc6kKLGAQFJRSUbydQVMqN0JppU5PKntUurpOuMSndMWjKrK9GI4lJKSXYBOcsEIUncAZARdlKmSZZh3keylqGcHPqnrTaB26JldBPJkgE4In2QlUnCRksS2icDAYagFx0bWkaX6-ycAympA5d3RqdiJoCq49gw6OZLJzRT69CldKKrER394uNGpCSTmfJepitxAsumpiPSysWKgeWMDgS9mSV0RbFeft2EZPIzLckYSQawpEZ0IpOERSuzXCCoZKcEzMxMgDQl7CGZVDowUDUAUBkNOAAFjAChAY22A1uUNi_SUfIW0bew8HqK4q1KK6YuncDJzTjbn1Q6EiYyFfk4rq6vjqWkz1RSGMXpe1dSbCWhQrwroZiKhOrE0XbaHegTeocB4v67DHbFeoNXiCIqRdGBlmOIylHkFaSIylBEZSeiYrOhsaGuHLbmbpPv63RTujnpTC82NDZsauxt5ZXT7liouPhT8fb3Df_zr_oCttg94ay5yoFXrMYlJUk0kopobdV1TQcej9NHMT6Omg8fQBieod2fHDt2GAkMC2w0YyawaioyXcX9kgJb9ystoyMpraDjuKsJvffee-9Fw3ERKQZS1BNSUomh3TqVze1KrAnxkaAkBCPYh7EU9glBUfBFIpj3hYNYkhk2KMRDsT1tapt6LIFRJ44i92OUMXAMYTWW1hTVRG0NCdNMG02BgJRW_DGM0wbGx_2ylgpIqpnQtbQiB06wgRQ2DKkDG20NfuTqDJU-ZE2NKx0ZSs8AsIHTki6ZGIH-h-SEZPrRgTgyE5JZ_UoxkKrRLaLGcKwRdWSUGEZmAgOIOjI1dDiZ6VBUA_0V7c0oSdOnqChNHiEDm0QCo7-iL3G0QtidCayTLrqQLKkwstrhbjzpBEafupMg6xKVDIw-P3KwClql0zQwGsVAGVUq60qNVcCgZwObgFQfHdhXwRt0-vmRgwC8hEw9Y5g4ViWH8tz96DMV-Gu5RyOhZZIxJCc0zcBI08uAQ4PKN1vvTqo_ikK4uj1P1t-cQNevuq3q7s6anbIjPVZ2mwf0LRTYb_6BOiVYHR1LcgJW5wMkERovq02q0Yl1TNitpsZ8CUmN-dExwpIl2E8xRceyifAJJQas2f8_bep-eKRLnUmkYziL4BgSieTGMURH3m3sAQUEte3IhGEjHcFSDCkmThmkY1huKvwMP-zcI2RYUMpZP_okI3VihfBQOAxhUyG77bAuyaYiY_RPdAibnZp-nEpT9Et2ApW3dmdnp79Ly5iZKCY7GzQU0GE_gv98ePjgvtavjzMtezv-cYxpUxFCB7Gkqyil6fg1hp13_zqG5YSqoS9AhqLD7ohtKud3xUFxca641G1PLhVWsoXlwfXV65tgBsEK_ydAw1ppgb1fsF-mBY6NhL8TAgRYv9_vonR9deoFK-NdERjImX5on79nTV-zJ56ur3aXJq4Unw04U73W-Ih1b94aW4JT3MxC8dmV0sCIPfG4eHnMmTljXZxfX-1eXx3hGC74ghF87oFxvL-4mC9mT5duThZvf29fG99dutJLCcGZyxeennnfvni_lJ2yF2btM4Q8_H5_m8qXsVTp3Fq8VnzyqO6xn3Zcg72UH6czUcUkmItq2vF92AQx85ES-_DzvWKE4UQuHoqEpbBIkGjP3C0sz1tLyxtG5RiO_yU7wTGc8CIAnk0XZ0coGOurI_bjIWtsmM7rebbbWhyy-has8yNfHmw-5Nwbsoez9sySfWnZGj_3PNvTpgo11N3iITMY1weYLiuq-xVVSjah5gONqCWpZWLoXbRX6UD7JFMihLCRguKSjGH6BA8JMgglJCOgyD4zgX30xOCj73yKbPo8dO6rAOCjZ0sfHCiSvoTSkSCakxEIhXkuHA6HRZEJcWwk0KYG_eh5dnwDIp9nzzl374ovJksXm0_7rKXV9dXuwvLT0s1x60aPNThZzHZbucG6c6y_S6SgED11tDXNBdrUkB-9YGPYw7es8dFSdsq5fgv5UOHZrN29VMidtWfyzsQj68ktZ-GMdW--dOVmzdAnT34b8xsJNePHsYxfVgPtpshwAVYMyHxA5sJMKCiJQZFnwgGQp_6EmSKkVhoYcCYWyPbotW-sFh9NB-he-aX_PNDJ9JqdXbH6f648ccZPV54UckNOnmyHwcdgthnvLeR-BOTNLheWz5QuP6STKeTP25duPc_2WH2PC7l70PJ63pnNFteWCiuPrfMjhfw5inJrsN8avGON9FnjdyiF24_OFJcuWudH6N6lPwu5udLpBWuwf321ZsUKK320Gd224U3btgZl0aTW4ZeNmOpXsRkAAYr19nagnoCkm4qcxIEY3acBNhThQuEIE6bb89KAc-eGM71orV30I_Z5tttemgB0rJxxVkY_QBw8ITO3Lz8uXX74AeKfZ7tLU0-tPGxqe2niAySQrejuYZ93Ept79CNrcdJZO1e68NQ-e6s6J-RSzOSSM_GAPi1dvWmNn6PLVLozad-YtXKDzsT1Qu6pNXwN-OnyQys_T_Ej_kmIvwYhbqkqhllXVQxFtqMqvu5BqkY7fN1Ofk8K4WvO8VV1wIo0gj21tRh5nu2ukBVseg_F0Yf2TNa-dJ9CVLo5aeUv7LZG-uwzz6xbl_ZsU77IXxsm_lsrn6BaWHM6TcSeV-C5kMKO77tjPRiu6jKbIHIlH8HK-mq39-f7FELn3oQ9O1jRMay-0eLD5eLZJ9bYJRCV5fnWMDbf5oF89pXrxb6nzQdg01-6UrrZb41dci5eKS5kw-Gwn-inFYA3qmDT10qzT-3sirNyoaxxDh6lhI60OFk70Uxsocysrw7VoBb7qc5B0CqrZbVEMxNYNwIcFqS4EBXEoCQJkiSJIcxxclQUWFZgeFGuqL47DiN0WljtLuSmKCr9qJCfs0dv2jN59P89QcUnhPdfWYAf9uUbTv6Z9SBrXb_urJ2DR_QjqvPBb2v6njWSp0_JJxfv26OLhdw969np6lNr-RntAgYk6m8d_Xp9ddC7uu9XFv197zq_b08OkBV-3xqcti_dJx8OAWqGRqlq9T5l2_aZfiAv91jm_PS0uPjT-4gSFqU5-36usNznJTX6fJtb5NSnAncq1WrEAkTHfSOFXlE1E_u_-46MQJWEAMsEuTAbDge5f7cO7w7d9yDo3Lmxvjri3L3LOndulOYvWX2DdBtv5FfTi_aNgfXVEeorq2oYRE8IbsbW06y1_JAepMtsYrDwdNoa6ylmT6-vDgV9dnaldHrhs6OH929zfVoyQhd7MvzFp1RFtp88sPLzFAMv4K4uO7p7N-JjOWDp2xssIhhfnNrbqqqBrbbuhkGc6UXWx7Klm5Nw2mx_QWOW9XEM_aK4NE9QU-94Wt4X3hEoKqGxn2X8XHB9dYRl219ytqWf1lV3_yTqrYla9KO66LSnFj5pOdBcWL5Roe1t0tQ_gIDD4XgqUF_jCwoMLxCNL7Id53JZ_XPdB2DGd91VoHp5XBQQLaDF8JYG81f2SFf80CcwnIOkJPJ-uMErzbCCwGNWjuOQKMTZaIQPySyDcTASjEfEYNTjZtvsVkOo8tK_ZaNah8w2HDDQq_cT_yt9T52EGBxpJ6QkIXvkQ7CaTeS_66tTnViJaiiAyL_tCc1EAXQqoSQy5X_dZyfbTS1N_k1KJiAM_qTjwl9prKWTmL5XDNNAAaTjWEwx29Maaez-AsdqRgU_Vc0j8BFWHpR7LXdQ7jqpgIqsqHWefKtFDe9v2XW6ez_SKFidGNwGqfT66uAxSe_AJrhVTcCc4TrSCObSkgkOeGN9daiMt-O4q1PTY2AkQkn4FJEgGOj0cJeZ0FQUq7jgA-jTjHEc7Xapz_3UQKZ0HPy6WMbkOIC0Exg831jvQnEFJ2PGnvJoEC-gqU1oL1a-BUdxAB0F231CUlAAfZyR1I6YBv7jI6QdOMZNrENDDTwAYDg1wGuhkoX-sLK8e8oBBG8WMAAQQjN_TJOb0GfxuEIIsaYjgk5wiOg4jnWYLj2JSMhIY1mJKzJKKlGd6I86iutSCgPYEPsgJzMxmEtMk304FcWxGI5RsPBJCQJ2DD_63MCkOxXCPKSkLympHRnwryS0Tp-pBWBksrfBFwrHoe8yCnjwpcqoKnGyJ8H1vLmX8qd-dCwBrjKj_JnPkLU0jm1EGricJKTjtGYopqZ3-TrB6URPXD6KUYJJf3mBy1AQ55ui49ieJnSwDj4omKbmkklMkwkaGxH2d_jB4yqbjQifTOvYMDwL465fU9mpBq5ZFxyKSfB5Uac-XdQq7Ao2EMSndNCG5a3gR4czJiUvib6J61IHoKARGV2pqJZsBMB13IFPQu8E3g_qr5HrM4TghpNg1TfJ-YF0SmKvUFzRDZPE7hhYP4GRYhpI05UOsJKCzx-gA_pKZ1TZzLhrAA9iGlmKtGQYpM_OhJYE3IM3UMZ-dDSTptEU1R0T7SJzb0Rl8GhPcSVJJp_YDU7HlNHkadVIXuyhDY1yl1HNTLihR0mX9wIuXO-1H30J-9HFj4G0lGKa4J8EMFNkSQwkZUzNF8Mmlk0c-6BmNuTDD00949I9MPtk7UIYVeqS1A4SGGNiHSaY1iGEIUViTqrTJCR0rCuNj8q6kjYbXUZW5UFpzdsJGatK4u73mt4RqD6sQAAI8n5cQWeZoNzPDV0OAL_WVJhAwMP_8Mkm15RCSV8yyA7ryCQlvUzxZId-llJM4hmtIu8DVEYUsB3SGYSfJI3Ks_I6VbYlMBTiGD0J9FgNdyDjVhQPt7kpufQHK0P2RAzLSQlMQZRatrCVhcRgKEzjEMMRro7qtC33qjfwoZ5lyPUV1rgHYXypA0I2a7WUhsaGU5oKQMgQJ1kmjoamhlMJX8shiPWUTrrWooYmlmlsoPwZt2iwp8yGJsD0ln7b1wR1k8L3MlNdVdWrWNUiHnOaoiJWjHAoVbZ-VdW-CMuHBT7EyFEuJDBhLsLGw6IYiwtsLBoVw1Fof5Razprgbx_65nl2HKJUreWH1OL1PHvupQc7MDJ48FI92cwNFLOnrcEn5EA29D-7veq5oSUyNGYiwDIRgQ0HmWCwneVYgQuKHEdtaqzfmlkoTf7kdN-xbl4p5IZLpxectZ-ssREwcJ--Z80N2JcfNxZyeWvxmnP2_hdHjhy25gYKK2vOSq998WFh7YIz_NjOdluDA_bozcbSTLY4311Ye-ZMLBRWbhVyZ6wLPxZyP1qjY8XFxY_ArML5C_kR60FPxYJTXLtrjZ2jNhgYzL6xDNaY8tfO7dHi7EJpdtmZXbQWp-h5xrmzZI19_5GL07fl93RWTheWb-ypxWv9Y0_o05ZP93a2xrjAHheoVz6F-pD1dLHwbLa4tFJYnvcMinUsxcpH0k4cDcBvrAdCcojn-CgjsrwUjYRZpoNh-XA0Spf2D3FK3QQy9QjRw2t17V9oei7voZGapUal7mfW1XP2yIA1ermK7FOJjKQmJdVPTjA0MiHARkJBRmTFUEiIhHhB5PkwxTFYTFzimuotZrtL2SF76AzgayZbfHauePNO6fKi9fSyPZO15qbA8XT_gT259Et2hjiQwRDtPXTPDFFYrfHLEHpQ7d0avFp8NB1ikDXYXzp_PcQgsuMHrcE5-9K995E1erGUHXofWXNTpezQ-uoQgJBdsQb7eYYhX62vTvvRBg-SNdjvQeSr0msVZ6_g2P_jk6bV32ctLm-NV-98OIZjNqwJneL71LMAKzy25Pw0WXz40BkarGHxtX7bFNMeFEWe5wV2s9s2KAqsGOYED80SIOyJ5VL2hjU64ORvEw9DIZctTT62Fx85U71uk0vL9uxgaSZrr8wWH_9s9d21xnLUqFnInQX_IHlC3YvOVG8hf77YPVHInyeL0YNAcNy8Zg3fcH5ecVauww4YWypdvWFnb1vnR-ha2dnbZMfcte8C37VmFuwbOevZaSognme7m1sKuWG66tbAjcLaFSqByEdDTv5ZIXfWg28vgkFwkg0EToR_osP79m-QkbKuRGPU1OeeyQIsw4RFPshy4cCu1vCuvft2RVjyx95dkZZdreKuvcFdkb27WiO7RHZXhPfBu0gL_Ci_o3guLt2yLw3Ys99T_2kh31_IZZ2fV6zBy1bfz4X8WRfDhD6t8yPFxafW3ECpb9RZW3SmeoGVnPkB-MHYsNX3uEwQI_bjR870pUK-33Vq5E47-Wf2jQFroJ-g6iDt4Xm2m2yAFVjI59luMEFTIQytjhy2hwE62C99twpPH5Umf7Kezjr3hqy5qULux0JupXRzErbL0lgh92Pp8iJ45U6v2WPjhafThXy_fe97Z3aRArWRGf9GHSTbkeJV78gez4yooladlwfuz9JYbc20qb9k59tU6xasy_Psue0MdVwX5FNmq7qPDkW1ZJLTARatKE5qnTTcsxyxiU-StI6kmxtA41QNU6cpFFS_fOedd9BbVDDB4fu71hcBd7gJufhhGXtmkIvYl2-VcfeGOlub-p-gdAGidkTralP_EPpTlaiCZaLimTcgqj82FdXqR3Xw82YKkktTf0T9ppZ5ccC7Qh4ye7He06b-x-kjLYoJJsckPiFBHhm1X39-5KABVjlISIxpnSrx8kC0FbHf0ZgsP0lS1nFDk8BvZYkLi64lTgy9iiXuJRatmrAsN66DbuRf0QT3JjDuhO0tvMH2xrLherY3UeRYMSTGxGCEEZgIE5FjwWgsxkajPM8IXKiO7e3PI-7bOeI-zw6_KmqfZ89A_Oy9cQB1ZsHJPytN9hWXVmpV5xiOSRqEz5KAefdECzhPnpS-OKHGDn0c2icc7zj4f7nP_nbyuy8-TbWyp_5xuPMLLs2Knc2xb7v-jr86Eg6eiEp7VT2iJcX0161HDnawqZpFetuYgrW7tGytjsEQvY-t8bM0orkukugxB_hv9jSE2s7ddvI_QWDt3bvc-to1gNQeGXL6bjsTD-xHfVbfLfvJA2eqd3sWB-8SgIBbvGYPThbnu52e5a1MCwd0Te3UtNhhyL3DuhipY2AQInyEC7sGhuLTCwDVbD_9w5rvAcWc0gytaWCtZq2xc4VctpD70St1qL2VilLA1cRCIX-WWmNfNKep3nJs5j1n5fTzbA_toZCfK-TPOyv9xeGe9dUp1m-PDNkLs9bVy9aDi85cnoYMra8O0o0VoNsqAJsKxCbntyeW7JHuHTGRvTiq6A_EMn4rltnC2gzkcz275qzcK-TmAI7cfGnyutX_01s7cPySvfpLdoLafh7CUi1dhahgMv_CytlCbhS0ydWstThpX1quTL6w1u-sXLDGBwsrw-QAgeyZQWtwyhrIE9LurjV4v2ZI4HZsEtV4QJciX28oOCjdKeR-ZDme44KiGIn4Ea1MYp9dKI6O-5F9_ZYzc8aefmjNTfmRuL3gvtr8EBcblfYVuxJsaDeWHDBXRvOr2v9EUQwcaDm2qzW4q1nY1RyuWPd8u1qFXXubiVWwjjEwRIyBDPkjtGsvs9k8CK2buV0REfqGjniK7VeYCpwGtlLmPZo5sACqQJeyQ2ARKavxcDYhR1-gT4iyvwts5_xIaeIK7Iul3sLqfeCjpCtr7aa1OmbNTdk3nngV_sLKWWv0YqVza_D-hrGclV5rfBDYCzH8FHLD8DkBu0zPm8xerilts1nrz1P0i0_RO6iDVVD3h1GMqkdnATgsa88MsltbaLapMLWpf0BNZ4Mxi2Aq_Kcxqw4RgQGG5Tyo2SGb6B9Qc3mZhfQ19Yw29besoNSZNMd7Jv2qmkub-p-oIOyAEY-PbGXEE5myEU_cQSNeTTplTW7xb8eI90IYd8KIJ24w4oVFvp4RDwexHObj4XA8LglSPBaJxsWozAosK8aFIBd-uREP9hcVI6EN6dC1qr4nsTGlqIqhmDhQp7JC0EdqSNLKCpACSWrKQX52kmrpFVm1YTRXryFboZDLi9b9MfvyY2dl1RoftBavlX4cIRmikHFdkyNNXJ_40NHDrvS_suCmhlJ_gPtldcvDztyUQUp7cfl1_tyGb2uTrDa0tcaGS_NX7B-u2A-fUm3FvvqMdvDvOXQC63qzXDDSBRtpp2T94vIWNUltfvTynLZN5iBFNmnTgM-6MGFd-IH-t32vO9sqDtz43xo0SMnkR26Kx4dwHhT37RJbyQlT3LW3WZHNzQdQD56Ih2ekxt1PoyXcOp8Ee-WEuE9aDrRybET0Wf3T1oVbfhQKh8JI8Jc9Sv8Hp5CchKBk6JrhmoJ8Ext-YXWEHatf48Xq3AA5IPxkDeYh7Xrr0anKUux76tw-V8hdsB5cI86yYRcFS09LA6PO931A1eNLtaRoah1ah0bsm1CEMRDmgqJnk1NnndvPfL8zfWmrXHbQ0OZuU4eec-da8dF0WTKPgK-ZeBsLuQsg70isCgi4pTH7yhQV0U8eFLMXvenJkPx9_bo1N2UtP4Q-yHnDWRkr_ThSyN23loCLOP3X7Z6hTZo4fO7yiHNrlao9FKekQoU1vGBnu__5ogW1hhesc5MAMEn7s_K3S7N5a_AHazVbXPypFocdpzJGubyF3HWyKwBZZAGWESIBlhFZDvDpGuNWLhWfTVqD_YU8aCKQN_tgmCqwQBzDC4V83r7YV8ifsZYf0yMg-PQGzwHQxN1kX70FWbWPpu3BcWflh-fZbnf7Um3l7HVr8IqrslPyeXbaenoZalyMzVtzlyp9bpguPVPCQcJT_gliVH5egdPEpeXS1ZvOVK99us_qfwTLsfzYG2m2NR6LT5bs1Yni6cfO0EAVaxvT68s2p0qGfYiPR3EkLAQFPigwESEaicoMH4zLIZ7lOClE0bnNcSH9KJOKqmCjR_vcodBnGTOpqBg1m6YkJ8jo6CAUBzX8qCVDq5-W2xwwccqPjmkdHUmMjioxHJV0P4qaqh8VcmeKa2u7Wc7Pfbp3zzYwAtn102vVYi-VHVTMnnbywKcghiZ31rk34Vw6BweKuR_gND06KDg9y0D1hLeAG_7eUGHthn311vpq9wZznqJKQI1kS7tW9iAUB4Y4gkgwyIlM0LPL3R5v9lrnhl-4K94O7OiX7Jn6Og1hHvet_EV7csla_sm6eMuZ6l1fvb4dcfrtd0e4r5TW464hbRt6Upv6H6jTvNGx83egorzs9Lk93YVO9Q-nZRAEvB01g9i7_hi6w4ZgSWIKDHpJaGeUijb1j6Ye1CIustHatU3x3ab-RuX8S-bwdoRlm_obkNb1wofLK7sDhqrw1oYqrmyoiry6oWqLEmAbUju3LBXR0NhA01KhZxc4UhMASqq9HbPVyyDeCQMVy2ywUIW4uhYqiQmGWSYSCnFiUAjisCiycSkc5WNgtxKwXM9CNXvNuj_hrDws5KeciUeFZ7PeQDKCO9BSKwpqKMyFxCDPM2FRECNUN33nO0XSCrnhzX298w5F0jvo_12fP23137XufQ9M6P6E3b1k9w5aY-esgWmrf40a6O3e63b3D8XhHmClg_ftq7eKiz84P-Tt-xOwUUZBjXKuZomL6mpxuMe-DMqmnfuhNA8hsPbUJbt37Hm2p3RlrpDvL81fsS49sS49Aett951Sbtaau12aA9dM8dmkPTME4fv5aWdsFITuT0836rfAyYdGrevLVt_KS5DChENCKBSMiJGIwLrZqiCDQItBbKiJYXys2MQwL6zeSLREqLrhLF627o1TZdAVdETFpSweJkpcR8VHZ4qn11CVA-TnrcWpwtoN68I8KX7TFAiYAGfzP77dx-37-rM6D08p9TT77c88zPIcGxJEgQ0K5aStF83xwfXimTFnplpI041OXxyyz553K1e-EUAhQQxHhAgrBiOcEHk5QBevWPfmYfda46NWbpCqQjSElwp5oJalXuv2RPF2f_H2ecqR36etXX1l9YZ9dvCNwWaAiMJhnheDLwV7g9gorZwrPb1iP7juLca5E9gMihEuxAcjUE2V41_xJIo2QIkK-XPvbj47IXpOop5y0Fln8i5lvxlGeU4EPhkOR9hw-OWE4J7RNu-9f6IX7L6_v9v8hmCywQjDh8Qwz_L8yzdQJeOMlkel50RaGLWQG6JtgHSf_ASsNXeaOpbtSwNUbaRvC_kRek6wrucL-bOVo2hzB1bNZt007Cv54um1wtoFigdr-Wdr7L4z1UsaFBefFhdn4Ricn3AmFsj-mAd__tJDe_IsHaE4320_6HkDuouILANSLChEwi_fxc7qJWfhDKmvUE9tQm-8SkGRY4NhIRhkxCAf2f4qUWxwLlLqQEWX0ZNHOFXLo5nOI5-dMsvA71zi3WZR3ab-QcR4KTsE4w7dLk33w71iaw-coQHrfn_pyo-F1Ye_ZGes2WulC92_ZK8WVu6CTeXZQPHZFXvxkZ37wT7dB5Bcfmz1DVnnbq6vXv9_1y_kEc3is54uWqNT1vJj9_S3dgPGIciwnvXBqZ0MBWerTRiE8afG7Jm8fXaoOL5mnx62Ls1Yt9acudX11RHX_vU-IzIM0diR07NcfHStCbHon6i41FtczLt_E0iaELspxsVLzC88ju2syEOUz9Cy2U1ov66gQ9oJxPKIjTQJoSZBRK8wLeb1p_VqIvEFYAtNPN8UrAs25wGbeRWwf02RuWFqX-IY-kw2ESciJtLEs00sW29qzM6vyJuJ1A3T-FRTyQoxEZhGMNzEhV9GWMzOTON3JXLB_kM-LZ5es4an4ULLR9NQ9p0o2JAFWCtfvuo8FGL-vgXZEHwLiA03BUNNwcivhO9tCvM6OxjInAcAmxihKfir08cOCvs6xE_2cAixTBP3WsS_E8FJIa6u0SfC8W6ZVLhI9FWMPhDZ0lT1M6I6FbW2sK9Q2nBTpn_FWKWdg_itGIb4UN3aX0EmEgnHopGQIMSFmMxFYxzDhuUwH8ZYknDwz9Cl30bokpvcvNLrrAxYYz2Qq72F040qCjTCtnLjB6h2w7PWXG91Tb7tlP0GrlztAagPsAwbCsgcGxLhlhuOEyOViz1c5G811gpohYXVKav_ZzA15c-6PjvwG_hcU7Ngzwy6l5e8DHaalZ4FoUU8ItbScvHB7PrqlNW3AKIQss9nrXvzzsR1qKI_8jzb7d4aDHGlrlBbX52iF7BUGOvW2KxD1ARsV-0ayVewWcWgDLlcHScV1R9LZswyIt34EY4JsEFGCFVxt9WkqwQ92A-Z-DT-fnracwvKlB_ZN2bBDfDXckb8IK0G8b41N0oz5H1_3VBjgDzw7hA_onuECo_i7V5r8DwdDSJwSf_FR73FxSXAJhmm4jryflibHBcCNIU3TqlvwZ5YcS7eWl-dcm_PuTpbWHlMXVpQAOdRt7NwBjqmsAz3OD3LhVzWvjRQXFqxB3qqWD6eOZ7xRyUlRrPlkpIKlXEDpiGn22OaHIhGJVZmhFCYCcrRWCwuYTYUZziRiYQjMs_GXcIlG7-KahJPTPkAdWZuuM7DOj9S3rXW9LR7Aw04Nadqsjmyp-0buUog_-YbGCrR_eXKAcThZo2f83IU2kshf86eGbWGZ-Gbudu0LygrcMD7kRfGTUE8L774p4rSkyc75JNd_gSOKpKMNxAuGwqwQTbs2fP1cFVcnAXtfSssjRRyK8X5bii7s3Td3cJktzpTvXDnNyli6Fy_VVzqt3oWrDmomVDIDdszeXeJqJJKnZ3TNyFxYHywsDZDn6-vwoEN3OXlYoj0Oh_v4ccdujyod8Rt4K3CiCjSiPEnyEEdakNyQx5p-rCP41k-4g3HIRuHkvX66pQ3BcVHsi387lGuKrg8bYFN8qQR5-Vb9FKDMvF638BWLavFzr0hV0QR0CFU_t6QdesSxLqffWLdukQxCb7BlTHKG7ys25ldLC7O1U0UJj7yrSPATLjW2STSnF5a3lVOvRwct4av27ODhadnoApSITdk31qF5SAeCXI9_Lw9eK6wcrf46L41eH-z97oCpzWTh4yHn0sTi8Wl0fXVKXK7ycCIfWUBrozqgVB8SgDW4hxIio3xDzNOz3Kp__wv2av24DmogpIbKuR-JMje2C3JFrkHxpCli04PxPw7d6BOlAvM4DVr7D7EMTz92Zq7XVj5Hko1TV73oK4iNjbLFQ4YJo_qeHZBDA321yhOHuXIxbkMl_MRxHvK3UO6J8MIrMiIAUU1K1eSb9SYaBZFbsi-OusN0rAG78DFY1sEeJAqKrDbK59AqEjPsneHHXANVTsjXeqE_URqU5TektRpU_-ocsJFKW_N_WANjdYGQLxYbLSpf0gB8LLQspdKhjb1j8Dqa9EQqR9gVxEBbep_JkcHVLwZS_eGp749LtxyjNoBKZlXzadk09TdYbBp6PYaHfNur6rtqnvK6Z13hn6gd7VvYDqFfN56couaKOFezNyz4vkrzr0hL-K2ZDITj63FyfXVKSECtRLBuA3s1Jq5D0gmE6K0DGGbXCE3AINRTkKAK92ZJHGK0DMNJ7vdC_nCg9MQTjf2E21CDv0PrPGctXoRaJGsN8swNIlvw6jPs90cQ97ZQ9nSlZv2DeCydPC1K8ASPfdwukY7AhFkEa6MFZ8N0A7dnTuSt65fB3gf9FgPeuylCfvMKs11dVYG6816U6I3MInQBvG3mf4Ean8Jbg6JfjXx5SHIwVqbBVyQOjRaWOmjl5K6e2HudulKP60z-FbZPVgDXmz22cFES1FgtrJlCjyxZfKM8Oq2TG-c-yvYBr1Rwr-2MXNnQH4LFxlwLBOqm4cpsVwsImCBFyJCOBqNslEZCwwTlkVWZMXolsbMzTembydJoXpdOtWzyU2dv9I96ejNbwvwI7aQG0C8HzF8E8s2cUH_nxbef6OF99-ah1nuppDL2z0LtCLlBoj-vQmV7xxoOfYylKRqsUExVEUIxx9oOfZuXNdS7VQyfEi2crspdVAk1K994dYmILro5gIfsNGoKbay15ye5UqB73sTpZuT9nDWenJ7fXVww00d66tDmxJOtpeZt5Vdb8N93S-6qdvda1Qlf_JTuVQHmOepukZLjbiqW98De2bIowhR6U4lPXidSYpIPZWGOr0rOpqrNJG65kRtcE9T1kgeSrW-7NwDf5OgAXIhLxw4XUXR1Zd7fkd3qVRY4QY2t746BfuBTL-QyzvPVqkOW3z0sPmAPfOjffVWYfmMk5_fDhRic_hvoW9bQ19XoHidfK3tjNSSYY296VbpE5ejvM44jW5JB_v8PXviaWlgjOXZMNDC6rK1fLE0MMYAARCntn3xfgRMKcMXndm7Vq7bvjZlX7wP7ykDIdk29zk4W1NvN33AlocA5TLbt7GCSmNd58YmlgBc_LYrib2T2Q6evv4q9fFXR1o_2b_TJfO3UmXa1N-_YlJbtQgciSz7wiPRn1mitVmi282U_G3rATCTrRWBNvW3JMBfkmC2wcT6BxPDdXLMWG_24OsIhzb19ytS6hSkC755yt1WdoogU7ZT8G9mp3jhOZ8mrbr5bOUiTOSSePBgoOaWg_9Wg8Wbw74jcVgbK0iF2XqWCzYaklhekiOsIAs8FqNBMRhnIkwsHucZUYjXsVyAydlHBOLmdN_ydUM-VvDBrIpPlpyJB8VnA_bK3HZ0lMwnQhcbC3-LvZaN3_K1SH73wiDeWn7ovSqIQrdlndbX1rVeF_muLvb7RmWVmfEV5h5-i9ysYnUVXve62Jck5JIKj1T6l--CcDnD4X37_03Xxr4hyG-j-h3DMfV4VzjKc0JY5oM4ygjhICPKbCjMssFoJCbJLM_-5q-PfYvQgOvxV75t7LdsAfmzzvnvuozpn9chvK3rENz-ym7Vqju_bM9gfVXDxeL3oLBuqMomKX4zY1SikGOabAQC5EMmEpB5zEUFHOaCXFDAMhcJx0NsGKqzSSEcFHl_OubGydYW_63Qth-KCTq3z_lR6c5ksXtk8286pfLtctY4zJHWh1pfHfIaVyA0ilQecu5OFJcuAjLvjzkrvVQHAgvAvXn7xiyww9GLhbXR9dURvpDPw45Z6SUHbm59dYgeeSEi4ByEEDgTD7x35JWyQ9ZAnl6z5ZaUYuyJpdLk9cLqqH-TAu2h5xpKKPM8IAaovjO91e0ynVg5qajtUJpN5Nnw5rtleD4kBEWerfgZKiNvNSAgKP-M2NRGoCrS1ZveMkykMBLEi62vjpxISio1WkBQyOk1KLeWm7dnhihD9yNvCL01NkzzwUhQ-YbgeufsfciarY35gUrlxOhszwzZvWN27zN7cByq8nqTEx5YK9Uv7DO37OEHNCjEGrlkX35cWPm-hpX74kqyJog0JqUCkmFgM3BCwZ0BOY4jTIwLhoNhXuCZqBgRo3yYF0U5JIUEUQJ6_SgpfXgqUUEo90sWLtrj_bCfK6Fa66sjB_a3tFpjg6DiPr1cueHNNcbV2gBpCJEf0VgqiLGf77GmnwK9QZWlmQVa7f3CRqLxDudHZMCZBRr9UekbSm2VQfAG8tAxyyOOWH19Zax-QtBDih-3VD2o6BA2OzX9ODqmS_Jx1EyUZ8MVl24U5g5cWfqSK0b_LPu9HXn5Zz39N6mn_7oysU39TxFitZaIbUsxYif_YwigOqaImns-tiGYCDb-YNID5v7q4qNNPZbAqHy0ImYySVENJCED6wo2kBZH5NgPpjAkqTEka7qOZdM14Rhg-JHAjGZqxLJTH4T_MmqBaESydgLritqBTC2tyAYyMnIC7EUxxThOVlmXTEXtaEJBP-P-3S5rGdV0y13syPUK9aP-WDYU4lhigIqwYrhigNKxFGuHUAqP5SmjJxuaGl7B_NDQWLFWufuTyDtatgSeXINkBbq1rPMjVdk3uWSNz9uTZ-Fy8KVliPn12CJceeAh1IYaK9PbHapievJiaAub01s0vLSD2-tqtp1OpN2XlkxCKdT21tSm_oPsk7d7zzxhLSEfy_i4CGLEpqDQpgIfy483tanfFJcuwv2_2alXMll9ZKRTHxqptOx3zdg-KaprUqz808_62XAkxHEMz4dDXDD-Wcvxz5Q4scD85RtP-JgpmYps-BVThvNiKm3KvlQ6jgNKqqNyflFkTW3_EssJyfSn1Q7SyTev2wuUToJOKil1BtZPKDIuV1WCiK2EpGP6X386kf4ooyc_JEPt4pt3cft3cfu9GNrF7Zd2cfvrYeldUzGT-MNdrTxYdyJQOjtEDDiRXXuFemYf2o7dHDRX16oEZqK9-0j78K69e6G3TdalzYajXa37d-1t2SWK8FVzC_zPHY51hwOQgrv2srvErcYlT0TyRGR2iTzpQdy1N-wZjo4SaYd3kRYyveCuyL5dItNORt63K0Jw0MzuEkWyNd6l1uHDivwhGKXfTSvyh-9K6fRx3PUhJ0YYlmVCEWHPay790TRkmdYuvWr4vwPzefk2UblD8UUVNfDdKUoDcofS7v7drqn4OO56fWJ4A9o_qKjHK5RfuvDUPnvLmhsF_wrJg4GntCBHIX8Wss7KVQzhxb_B7tvsh07gr73-Lz7-lPzV4v-EPtrnB28U_PXee2X-PrX3vfcIn_IX8iPWgx56m7s9k6cObprnAVDaN5YhZa08rHN7FDJkZpdBLCxO0QvHnDtL1tj3LiDNRw7TFhSaT5tbKEeuPmzxu56xypN9_uLis9LlRfvsbbgkb_BycXahPry83xpfciYWPj7S6kz1Hsc4LSWVE9gavg6q3fjZxtLKZHFxjtY0huq_5Bp4qE9wbsGeuW5nb0M1r6Wx0tQEVJq-f865fd4aP2ctLZNJnCtBekLWvjtb6Zpe7e5OjmPorFhaQMUfpNDzG4BtocAKflpvoEILMPbYWPHZ_cYKQkuzy_bkknsB_FQvHcZDPKPF02ul7Jg9eRZIsO8WlUoUikoz-8kKSTi6D_cgkgaF3L1GKEHW-7iwOmVPLFtjk_QFgHDmgj10jk6AxBL1w5Gzb9QahQwp-2JfaWqmsdK3NfYjvV_Pvtxtj_RQWqbTdmmDxiXN5O0rS0QtHbXGR7zfQ3QP_ayQy7tzWZi1VscaC8vX6WvXfuFDWwlElokwPMuwTDsLEi7EMcGPDDn1IeS_in5WCEfaWd5X_jcktodEvxDhgwzD-qBYH8NwfsbH-hgf4yOWo19jIMbPvLuV1I7HfDG_UFdkvyNrKVDE2yUdSy9GCsdHIiwfIbCCuZx_W0jZuYFeipRQXaR48ZBKV6FL6xrYFD86mTY__Prbvwe__vjvzKFjreZn-75OftXFMIdOfaEc_PLAqUOpA-ZXxzrYz_a1dh36tpn96lhrXThq8PA2B3r5hNvULyVdhdIDTWg_NuUEHLASupbpSKD9io5lXepMls81JD28EXUmFPDkZlQD_V_phHRU1pW0CSXWcSX6QTE8X1cOSfikqUsk2IFGP0CfutSJQJGH0xTobDjm_wC5mjQy9Ywqk0OfZKIgpKEjOSFBH1CkvXK-4jiRfcEJixaJYoNCmHvFI9bLXI-eM5YbCHZjoHRzklSWqVbSghgvetIhZkWvem8PXgIT1eajDvWdwpHgfI3prva09WsN-irnLmL725Z9wIcO69oJRYVC6jXNjiWwpnehv7vmANSsSskuQzHQ7k7FTKAjWEpWX7aelFLpJDbQ-2ifZErQUSqjKjKpXYCOKqlMUnIbYl1WDGzs8QR1ek9tXi1OYf2JmJGMkpWPxo0AqLDKCRwQ44zIRHmJC8cwF4lG5Hg4KElYEhiBiQkxUWBYHMRBwf9tuuO__Z04mnY1xGglo-T_7JUMHBJ8B1JSB_YdwSntBI79lTTbp3WqSU2KuWehl37zAk85Vjf1-OIJyqZyQjG7fOmkZLpaLCncxHIMF5CkuBwVGZ6Nx9gwKwucGJMkKRIVgmIozHGhwKeHwqmDR7Wvv0uASvvfbJDrbOc4JkGAONqpmHIClcNYUALrGElxE-soqXUoKvoLtPpU0zH5FxuG1IEN-Hu_lkxqnYraQX5IJzRdMembTxTD1PQusoQ6lkxNR59kSBbe5-nyhKmF_DdOje5R_vcAJsv4g38jKnIZaB_L-lgBIrbZcBMXpOE76UqNEARjaxnK6qWMmdD0_zLcP5RTdAjFQGldSyhRxcSxX2-U3wnKa_Yss2HPxiUZB2LRMCOGQlwEx7gwK_IxKRzGIhsJh4OcIHERmZPjshSlHCkS6qRMiW4souNn4nFiIXUdS0dNSQeRa5g6llJgOSWzSbn6cwCrAZbnInAM5jivymSQo_gGJhQIMSEhwjJBMQDWpXYl1g5Jch_yPO8Pi6I_k4ZSM_4EBitTUpGP1yhHO9PlTgFJPe47DKa30xoFlHLBjb1ut6t3OhOKkcZ6IKXEKoDUKp5vYYCNJ4mNKKkmKu1lj5_6tlU9Wh836aTUpWN6Ront7fos7Wc2HR52sO-XEwgvRHgmwnM8K3J8KCQGtrH-m775barbVTWa5QRuazU6TGutckwotCNqdDXD3euqmH1UunqzkLtnj41DHZWp3hqXgFdZ9eT7gL5KKzTSXIlns3b30gbHxA52_Crq8JcJiayPK2lasG4qcZfrf7QdRZTZQhEN82woyIpxHAtGpCBmeIaTI4wckfhYPBoUuZAkRHhZlH6Liujb0PReiGiy817WIBKB_zKuciD4GMHHsogJNjHhJi60I0rHrzDES6f562sUh7VOrKPP0-C67ZRMOUGQwDQx4QDDNLFk3s0ZU6OxSSwjMofRJ0pHAu1VTF0y8WEdp5RMqvpy_yf7DmodhE9qCKvfal3wLszBd_XeCPDR0Xpv-BC8SWmamYCfAMVuzzNCua1pxdBilBZ9dfFKlDu0H0MbH_oSJ2UthWGcrzLqSUXS4M8klnQVSVFYz3p9fID-kVHjktqBvoZwVaXyrQbIJKscx4ahaJBBUhcIU5cUkC1_IUAkMNBPMokgeRAlpSjCAKSR1EwDRalLWzJw7CPa-oVEs8WsP2k50Bz4pOXA4QAZo4wE9NkJcL7hTvhww2Tq9iNrGd0gIQBxrKOYlokmMdqnGMQNjzJpTUU6luQE6KISkrEOoQNISsHrRpBkkGojGUAcIurKSCrBgDdlmVZto04OKzdPPdNwU-HKY5LE7EP_UCS1owvQ_4VGwZKSJAzhGJYToKaD6p9M4g68YQ44hlqTECPQqnYoKsY6aoG7OzdCYGfPFpYHSRzYdWv8TmngXGlgjFSZIlp12TonBCMh0c8GuW1rUic__bLlVEfrdyfrazsVTacdhHw7-cwvvAuawXEl9mHn9tWqNxwIR9vdCI52xq9rGRPrPveBjxPCkRAj-ExBT6b8r48L88vPD36VbhW-egUQg6-Dizcc6NfAReaUqobirbjlFUAMvQ4u3nCgN8LFb1yfDvLs1vp0hOrTQZZ51ciflB-nM1HFpFJb047vo6HgHymxDz_fK0YYTuTioUhYCose1bqwPO88GHXj7MBBSSIOlx8WVqC63oZIPesqlN90r28mkXbFkdPW9MNapXpnunwVdfo10YB2V9fTkHUpjYlk_1x1hUkT-gLrXSipmGaySgaylMIoCiYgoOgqSTQig8agkZVPSV0gTzuwmlFUnOxCRlrSDez_jVLnlgTJ0xtUg5wgvIqf5DWTFTyE6Q0MhSjiMv24dEUK-9HIMdejUQ7-rCXG1-_mFd0b2w-Jbd9Q3WJzuJeVm6cefV_L0X2H4KKvxZu1h0E6D1rWtTJym7phVvT2gg1xtN7Cv9442kEauE4b0Sqe3qZfHGw-VAm5pWEUpPIIBG08z3YfOXrs8PNs99FDnx52CwpXuvjk2LHD5JqiPI2ygGZHD35x-BB4o0hk7L5DR-Hv3GXw0T86AwVT7w2ReLYNiwIT8sT5btxMySTdmKaGjmOsSqAxEodCE4qX94bnz2reaZBh0AHVTcQ-CntCR626rul-9L9tDUZGlrFhtDU0xaWkgRvbGmQthtsamtoajrYcaT7c2t588GB766GPDxxqPdq-v_nAwdZ9bQ2NbQ0YuiDtmpMuiwFtFROd0EBxSUnS0FUdm7qCT1R3M2EtZkIxIKjU72qRBoJWsSb0DUzBR7v5QE7oWgr75Fj6A8PEUtJMNCLP-93Qd9eeus3SsXhjJfq2ESlwev8fYCuQoW5kpGSyCyWkdBqrBupMYLUJ7Wb3EK7z-ZGDwHEU9YSUVGJI06ucL6ZhQ_0vE-GTimGi3QIj7GlEuzn6XSeOQt0E-Daa1OTjRHnPmFqK-nMJnhvRbn5Ta8LNNB1lVKL0w9I2ot0CbUfG1fF3GUXH9CiMVdM9R_jRPnp0kBMYSKMKfDWUuDyyAu3gEIGiutZpYN2PDsTJJ4phZDBKY91QDNNopJHKsokyBjihEziZ_u8KWZFaEMQ63qVldAIXTVxGcU0HlIHtv4MCR8jkWy16IEbIhGElDu6x9QkhifWFhSj2Rbmg6BNDssRHgxITDoXaGv5V9YUrBvqbS-n_ZaCUFsPJMs8nowHscU3OGKjt9VlhW0NVeBBUm_ik6afCq2KN8H1XHTCTTJKGL5IrQkWuvKqi8-ZFHz1ipsbGV1FWaIYOVPeGPBP3arg69sNX_vpVhMorlJjyigbIMLlzBcrMk_CoFk07rmCD1OW-7azcsx-NFW8PFmcXnDmot2SNj0CGAymfXfMBqWz3jfsDVLSpced2tz3xzLl36a9bVuGU1UBaV05IcpcvrSUVuWvPX76Rk5qBd6BuJ2FPBo2SJH0ybCVQ8i_fJLUObecGod_6oNPKGPSiH3u-x-p_RH7TsufjEL5m9d115vIkOJPK9MVsYYXck-o1HMNvGvRN7yWo9kqvDyLf165tcXHRWThT7wVcd3AFanGR7Bwy1NCyvThcHP2--CMJBS99f7Y0MGA9uFgDmrX2wDo9RkCZnynNXzIS1D5nPSVFIKavlWafbrQIvik6yz5-HyweQSggCFLY7tmXBnZyJJATPknXtU5fZ0IxcWX1vAMS-3Wr2pFUjMQODI1rCspuiljfeeTtOMx_-eaTz5u_bD1Afd6ffXq49diBYwc-O4Q8TAd9fPCzvc0H0f4Dh5oP7tzsjp_wpaJkVnWqVdJqiE73Hef0Pe9llyCmBlYgMwmuNpy3T_etr3a_0m0x77gAqiY2zI8A0AOxD8Ugy3MMI-ypv713clE7tGTMJ3VKeswHKmuVTIeWaW4V2aD35u0HQ854v_XkFs1HpLmJ5NaCcjWeLb5yq60_uQX107pHCrkpmpFW7aFSW81XWLlQujlU-V3qvrCp0-ajhz9HzRR5KICadSla-Qly_6isYFXGjdQyqiW1ji6iWH0q6YqppHCbekyXVCOt6Sba3dx89NgeFEB_A_XvqJRMSWpZ_XZtrJ-ryglQtkwymKKiowkpZXgeW9dPW2PDBBGVOxA2VDkshyak0n56AC1H_hsBQTqeyviivJz4eB_bdSB1VG4393VutKLVElGHciLQoWOs-mL4BE5qaVCafRzDb3ZCb_dD74Bb0Kx79vCBs0vBRuAd99AM5owgw3M1Y79mH28KhiBE3hgMQYi8KRhcRHxjMLiI-MbYCL05GELojcHg2TenDZ79zVtTmTAf9hwydJxOdrmnDFEQBFqWUGSFUKSxwUwo6vGGpob33mtJSroS7wL2Y5RLUJGyWTTHNKFrLgtTM5IqY-O99957D2K8lCT5JI1l8FOhsqMeEfu1m-4JPdCEUPLZF7g8kush-vhIK2lzqPkYaj74MXKNYND2M71DUpVTZAyaUpqEMzS0rhjMCYd0AVLjik5isVjWTGwVtkZ7eu89wAo-SQ4WT34q3j8NqRPLjwv5OWtsyP4-6zy8Wcj3o0pRLmqqLc0-ssdnnIc3n2e7_4Eqf9I3pcm-4tIKyKa-J3BZDImGoCEV8HzsEn0FhQ88PUE2ydj31vQNtA_j9FGMj7v9Wkv9pfO3rLkH9sVB-6dZOH4-m7CmrzkrF-xrM24t3JVLbmM6KpQvhTbW2JJ9I2ctLdNkR7cs9zvvIChDMLJc6hvdMrBjqpcCTmT-syvgAvQEULt5qCR1Fa7_2VQvjeC7XvFZqFxQyvZAVYLVSatvsHi7x5k5Uy0Yvv0qtt4jBOJomeAgbw32b6ck1ncn01zok9Yje6Ek1hsPy4e3OWz0kKqFvm7lYzsybJDZ5rBVt9OOzJbd5rDHVTUVirXG9TcblqfDMuI2h2VjqhJqbv3yoDtshR9tJk1SVZpundLsox2_02GPu9222mXlAg9nXU_Po1770hVP1fNKNvRLU6FfrdoeDIEQ5Ulu6RByHIZ7mYZGEcswiPZMK6k4d244t-9biyP2xYduzcqZISSgQu5H586N4jDcae_k5xHHBssfQqGF_j5rcZma0SrZZ2AyP3IEjOGQFglmcPLjUPMxuDmv5eDzbDckRz7Pdu_9GF58evjgUdfMDgZyYk13jeqf0n--pK8OHD4hBA4cPhEiI8CL0oWnxSdLxe4pUh2mu5k83PdJy2FknR9BR48eRF8cPgRFIjzMx8sBaX2Uw_v2I7ou266Bx3LhwHYSk32bi9y5K0MH9F4aZeVOO_lnFRy5k3ZRRadm9d0qPH1UmvzJejrr3BuiJXjcBBXiNnme7XGXfAxuIqMRHs6VFWvtoj14yRq7DLfE5c4U19ZKV8aJR6LnFYvNkRslq7kwQNhvVm2OooOSoLWaL94_TWEoZaesXK6QG4VMUk_tGy-NgmgcW7KHh91i8VO9dJfRqxmBQEi1BRDRxIFDK_u4tQPGeorZ01V5ScsU07mBT6ZiMwb5Xva5vLzY41a1Hl-jiCNCXsXCnnwKKM_lUYhB1mB_6fx1-IvuYLfCBKnE5CY_jV6E8kkEfmtuiv5dIY_is0n7TL89OI44FvY49DfdX6lq7ty9i1hUHPgZ_qCDPM_2uNXalyZg3VfOOCujcGUGpV1yAAUGITC76K2bUG4dGAb5TZ1p1d-k8nPlp4cGeWpz2ZY78c0rxLlYXrpFd-NWzkKXNW3H9-d6_dBmtx_y-v3QvkNHgUd5PX-wjMuP7RsD9s8LVm6ekk0VOVvdZF5LfNfrENwrBAa4GKGBDKXzg9bSMvKsCqnYU2_gCuVU7l2lyAM2TNHSY41BEnkhf9Ya6LfmBtzrQx_BrYiwW25_TyU1LC3Ja379mUNGdv4Z1dE92w6D56FsCenE0QD8xnogJId4jo8yIstL0UiYZToYlg9Ho2Vc5M4WcsOQoT5z12XatDbLVK_1dLHwbLa4tFJYnqf7ymVI1285M2fgHr81uCm1dHoBLqZcughnAyIxt5ybd0ocwzEbrpmnsyzkzlJuv9UGSDHtQVHkeV5gNxN_UBRYMcwJNXIIcuNXuws59yZde2K5lL3h5pev9DorA5SvVmrB2dmV0umFQu6sNdhvTywV8ueL3RNA3Tdy1rPTlcoGRJghq_8y3KBwfsTlFWNLpas37Ozt-hu_3q6n5eK9xb1pGflXrK_u6kTkaFKcvWX19Xk7du5dci7eAnbvGYeGu5eL9vS85CrzGooEHvpLdoJlgX1uH17P3T5eeO3hYUqGlVJA9qBbRZxCV65aN2DnZmnhYI9s8_jjXGGY_4kKwPp0WGP-rnxdyJ-hZL7jd9HRmbrF7dxz9EN78mzdvU69dQgugkHUNr7x6pjlx-5tKvQCjqEzVv8I8CSPo8frpSzkz1Av5Qt4DjSlN3kUcmdd11UfnOd32Pj-4jNU8cmSvTqxsR7txoHL2qoR0MwE1o1AiI9HcSQsBAWoQxsRopGozPDBuBziWY6TQnt-nVvQyvQMfVRSTzbch-KsLb70ShRgJeUrUaiNxWvUcGa6nfxtohtP0KtSrb6f7Z8XvBejApGMn3VW7rnVB8fcy4lLk4_txUdW_6ibJu6hK89uWsmDcxLMJ2DYKM3mrfwYrUKDrL5BZ-YMYHAmv52MGnDp9F-3e4boIbCir1oDkHhOIwLJyJwfUbqHo-yZcfeMNjLkRhK6hbBGqMXFGnxCeXBFa6knkaG0C7L6R52ZM6hSotKrvtKoRKKDAucfGSrzNKoSlrIEjLlRZ3qSdCf4EWxMr8LgVaPhBYM2iDSYJWHFVP_2cNqgH1nzPfa1GVdhIN9RvlehEFjH_lF6OzM4iZZvELaw1RHzSL1TI9FFQUxXSsZQRaRv1FlbdFfdZbT0aPXgWiF_1rl7F66VBv4BApRUYwQxDy2Xf7LuTVozC_aNVWt1DK5eWloCqM-tFVbmQHnsv1K6vEgXjEpyqMqSn6ClPOnGczkOLc1aNjFSKWLNjdo3cs-zPcQYHMMQJtKRNn0hP-cztGTDv_7nX_8_.-LCH5dnb"}</script>
+<script>// dsh-go conversation viewer (docs/design/share-codes.md). One source,
+// three ways a conversation arrives ([boot]):
+//
+//   - a `.dshgo` file picked or dropped on the landing page (site/share/);
+//   - the app's 「导出为网页」: this script inlined into one self-contained
+//     page with the file in it (app/tool/make_replay_viewer.py →
+//     app/lib/share_code/replay_viewer.g.dart);
+//   - a hosted link `https://<host>/c/<id>#k=<key>`: the page fetches
+//     `/api/v1/c/<id>` and decrypts it here with the key after `#`, which the
+//     browser never sends (AES-256-GCM, `DSG1` + IV + ciphertext, gzip inside).
+//
+// Reads a conversation share code (deflate-raw + SHA-256 checksum, the same
+// format as app/lib/share_code/share_codec.dart), checks the pictures against
+// their names, then renders and replays it. Nothing is uploaded or stored;
+// data only ever reaches the page as text nodes and data: URLs.
+'use strict';
+
+(function (root) {
+  // A non-browser runtime may expose a default navigator; keep tests in Chinese.
+  var browserLanguage = typeof document !== 'undefined' && typeof navigator !== 'undefined' ? navigator.language || '' : '';
+  var lang = !browserLanguage || /^zh/i.test(browserLanguage) ? 'zh' : 'en';
+  if (typeof document !== 'undefined' && document.documentElement) document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  var I18N = {
+    "zh": {
+      "chat": "对话",
+      "copy": "复制",
+      "copied": "已复制",
+      "allText": "全文",
+      "progress": "回放进度",
+      "speed": "倍速",
+      "openApp": "用 dsh-go 打开",
+      "download": "下载 dsh-go",
+      "saveChat": "存为对话文件",
+      "pause": "暂停",
+      "replay": "重新播放",
+      "play": "播放",
+      "goalResume": "目标续跑",
+      "schedule": "定时任务",
+      "auto": "自动",
+      "image": "图片",
+      "thinkingActive": "思考中",
+      "thinking": "思考",
+      "interrupted": "已中断",
+      "declined": "已拒绝",
+      "failed": "失败",
+      "cancelled": "已取消",
+      "outputCut": "输出（已截断）",
+      "output": "输出",
+      "stopped": "已停止",
+      "error": "出错了",
+      "completed": "已完成",
+      "allDone": "全部完成",
+      "now": "正在：",
+      "next": "下一步：",
+      "goal": "目标",
+      "paused": "已暂停",
+      "blocked": "受阻",
+      "achieved": "已达成",
+      "pickFile": "选择文件",
+      "viewChat": "查看对话",
+      "pickHint": "选择或拖入 .dshgo 文件",
+      "fileTooLarge": "文件太大",
+      "drop": "松手打开",
+      "opening": "正在打开…",
+      "errorNewer": "需要更新 dsh-go 才能打开",
+      "errorBrowser": "这个浏览器打不开，换个新版浏览器试试",
+      "errorKind": "这不是对话文件",
+      "errorGone": "链接已过期或被删除",
+      "errorNetwork": "没能打开，检查网络后重试",
+      "errorKey": "链接不完整",
+      "errorFormat": "这个文件不完整或已损坏",
+      "seconds": "{n} 秒",
+      "minutes": "{n} 分钟",
+      "hours": "{n} 小时",
+      "date": "{year} 年 {month} 月 {day} 日",
+      "turnRangeOne": "第 {from} 轮，共 {total} 轮",
+      "turnRange": "第 {from}–{to} 轮，共 {total} 轮",
+      "steps": "{n} 步",
+      "toolCalls": "{n} 次工具调用",
+      "messages": "{n} 条消息",
+      "thoughts": "{n} 段思考",
+      "tokenCount": "{count} tokens",
+      "viewerTitle": "查看对话 · dsh-go"
+    },
+    "en": {
+      "chat": "Chat",
+      "copy": "Copy",
+      "copied": "Copied",
+      "allText": "Full text",
+      "progress": "Replay progress",
+      "speed": "Speed",
+      "openApp": "Open in dsh-go",
+      "download": "Download dsh-go",
+      "saveChat": "Save chat file",
+      "pause": "Pause",
+      "replay": "Replay",
+      "play": "Play",
+      "goalResume": "Goal resumed",
+      "schedule": "Automation",
+      "auto": "Automatic",
+      "image": "Image",
+      "thinkingActive": "Thinking…",
+      "thinking": "Thinking",
+      "interrupted": "Interrupted",
+      "declined": "Declined",
+      "failed": "Failed",
+      "cancelled": "Cancelled",
+      "outputCut": "Output (truncated)",
+      "output": "Output",
+      "stopped": "Stopped",
+      "error": "Something went wrong",
+      "completed": "Completed",
+      "allDone": "All done",
+      "now": "Now: ",
+      "next": "Next: ",
+      "goal": "Goal",
+      "paused": "Paused",
+      "blocked": "Blocked",
+      "achieved": "Achieved",
+      "pickFile": "Choose file",
+      "viewChat": "View chat",
+      "pickHint": "Choose or drop a .dshgo file",
+      "fileTooLarge": "File is too large",
+      "drop": "Drop to open",
+      "opening": "Opening…",
+      "errorNewer": "Update dsh-go to open this",
+      "errorBrowser": "Can’t open this in your browser. Try a newer one.",
+      "errorKind": "This isn’t a chat file",
+      "errorGone": "This link has expired or was deleted",
+      "errorNetwork": "Couldn’t open. Check your network and try again.",
+      "errorKey": "This link is incomplete",
+      "errorFormat": "This file is incomplete or damaged",
+      "seconds": "{n} s",
+      "minutes": "{n} min",
+      "hours": "{n} h",
+      "date": "{year}-{month}-{day}",
+      "turnRangeOne": "Turn {from} of {total}",
+      "turnRange": "Turns {from}–{to} of {total}",
+      "steps": {
+        "one": "{n} step",
+        "other": "{n} steps"
+      },
+      "toolCalls": {
+        "one": "{n} tool call",
+        "other": "{n} tool calls"
+      },
+      "messages": {
+        "one": "{n} message",
+        "other": "{n} messages"
+      },
+      "thoughts": {
+        "one": "{n} thought",
+        "other": "{n} thoughts"
+      },
+      "tokenCount": {
+        "one": "{count} token",
+        "other": "{count} tokens"
+      },
+      "viewerTitle": "View chat · dsh-go"
+    }
+  };
+
+  function tr(key, values) {
+    var value = I18N[lang][key];
+    values = values || {};
+    if (typeof value === 'object') value = value[values.n === 1 ? 'one' : 'other'];
+    return value.replace(/\{(\w+)\}/g, function (_, name) { return values[name]; });
+  }
+
+  var BODY_VERSION = 2;
+  var SCHEMA = 1;
+  var MAX_BODY = 16 * 1024 * 1024;
+  var MAX_SMALL_BODY = 1024 * 1024;
+  var MAX_ENTRIES = 20000;
+  var MAX_TEXT = 400000;
+  var MAX_TOOL_TEXT = 64000;
+  var IMAGE_TYPES = { 'image/jpeg': 1, 'image/png': 1, 'image/webp': 1, 'image/gif': 1 };
+
+  // ── Decoding ───────────────────────────────────────────────────────────
+
+  function b64urlToBytes(s) {
+    if (!/^[A-Za-z0-9_-]*$/.test(s)) throw new Error('format');
+    var padded = s.replace(/-/g, '+').replace(/_/g, '/');
+    while (padded.length % 4) padded += '=';
+    var bin;
+    try { bin = atob(padded); } catch (e) { throw new Error('format'); }
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function b64ToBytes(s) {
+    var bin = atob(s);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function bytesToB64url(bytes) {
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  async function inflate(bytes, limit) {
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    var reader = stream.getReader();
+    var chunks = [];
+    var total = 0;
+    for (;;) {
+      var r;
+      try { r = await reader.read(); } catch (e) { throw new Error('format'); }
+      if (r.done) break;
+      total += r.value.length;
+      if (total > limit) { reader.cancel(); throw new Error('format'); }
+      chunks.push(r.value);
+    }
+    var out = new Uint8Array(total);
+    var at = 0;
+    chunks.forEach(function (c) { out.set(c, at); at += c.length; });
+    return out;
+  }
+
+  function canHash() { return !!(root.crypto && root.crypto.subtle); }
+
+  async function sha256(bytes) { return new Uint8Array(await root.crypto.subtle.digest('SHA-256', bytes)); }
+
+  /** The checked JSON object inside `<data>.<sum>`. Without SubtleCrypto
+   *  (an old browser, a page opened from disk somewhere strict) the checksum
+   *  can't be checked; [opts.trust] accepts the body then. */
+  async function decodeCode(code, opts) {
+    opts = opts || {};
+    if (typeof DecompressionStream === 'undefined') throw new Error('browser');
+    var parts = String(code).trim().split('.');
+    if (parts.length !== 2 || !parts[0] || !/^[A-Za-z0-9_-]{8}$/.test(parts[1])) throw new Error('format');
+    var body = await inflate(b64urlToBytes(parts[0]), MAX_BODY);
+    if (canHash()) {
+      if (bytesToB64url((await sha256(body)).slice(0, 6)) !== parts[1]) throw new Error('format');
+    } else if (!opts.trust) {
+      throw new Error('browser');
+    }
+    var json;
+    try { json = JSON.parse(new TextDecoder().decode(body)); } catch (e) { throw new Error('format'); }
+    if (!json || typeof json !== 'object' || Array.isArray(json)) throw new Error('format');
+    if (body.length > MAX_SMALL_BODY && json.kind !== 'conversation') throw new Error('format');
+    return json;
+  }
+
+  /** A `.dshgo` file's text (or a bare code): {code, kind, name, assets}. */
+  function readEnvelope(text) {
+    var t = String(text).trim();
+    if (t.charAt(0) !== '{') return { code: t, assets: null };
+    var json;
+    try { json = JSON.parse(t); } catch (e) { throw new Error('format'); }
+    if (!json || typeof json.dshgo !== 'number' || typeof json.code !== 'string') throw new Error('format');
+    return {
+      code: json.code,
+      kind: typeof json.kind === 'string' ? json.kind : null,
+      name: typeof json.name === 'string' ? json.name : null,
+      assets: json.assets && typeof json.assets === 'object' ? json.assets : null
+    };
+  }
+
+  function num(v) { return typeof v === 'number' && isFinite(v) && v >= 0 ? Math.round(v) : null; }
+
+  // Keep the UTF-16 budget without cutting a valid surrogate pair.
+  function textPrefix(v, end) {
+    var last = v.charCodeAt(end - 1);
+    var next = v.charCodeAt(end);
+    if (last >= 0xd800 && last <= 0xdbff && next >= 0xdc00 && next <= 0xdfff) end--;
+    return v.slice(0, end);
+  }
+
+  function str(v, max) {
+    if (typeof v !== 'string' || !v) return null;
+    return v.length <= max ? v : textPrefix(v, max) + '…';
+  }
+
+  function line(v, max) {
+    if (typeof v !== 'string') return null;
+    var t = v.replace(/\s+/g, ' ').trim();
+    if (!t) return null;
+    return t.length <= max ? t : textPrefix(t, max - 1) + '…';
+  }
+
+  function readEntry(e) {
+    if (!e || typeof e !== 'object') throw new Error('format');
+    var t = num(e.t) || 0;
+    var d = num(e.d);
+    switch (e.type) {
+      case 'turn': return { type: 'turn', t: t, d: d, end: str(e.end, 32), steps: num(e.steps), tokens: num(e.tokens) };
+      case 'user':
+        return {
+          type: 'user', t: t, text: str(e.text, MAX_TEXT) || '', source: str(e.source, 32),
+          images: (Array.isArray(e.images) ? e.images.slice(0, 20) : []).filter(function (i) {
+            return i && typeof i.id === 'string' && /^[A-Za-z0-9_-]{8,32}$/.test(i.id);
+          }).map(function (i) { return { id: i.id, w: num(i.w), h: num(i.h), name: str(i.name, 200) }; }),
+          files: (Array.isArray(e.files) ? e.files.slice(0, 20) : []).filter(function (f) {
+            return f && str(f.name, 200);
+          }).map(function (f) { return { name: str(f.name, 200), size: num(f.size) }; })
+        };
+      case 'reply':
+        return { type: 'reply', t: t, d: d, text: str(e.text, MAX_TEXT) || '', think: str(e.think, MAX_TEXT), plain: str(e.plain, MAX_TEXT), model: str(e.model, 80), cut: e.cut === true };
+      case 'tool':
+        return {
+          type: 'tool', t: t, d: d, name: str(e.name, 80) || 'tool', summary: str(e.summary, 500) || '', verb: str(e.verb, 40),
+          status: ({ failed: 1, denied: 1, cancelled: 1 })[e.status] ? e.status : 'ok',
+          result: str(e.result, MAX_TOOL_TEXT), more: num(e.more) || 0, error: str(e.error, 2000),
+          args: e.args && typeof e.args === 'object' && !Array.isArray(e.args) ? e.args : {}
+        };
+      case 'notice': return { type: 'notice', t: t, kind: str(e.kind, 32) || 'error', text: str(e.text, 4000) || '' };
+      case 'todos':
+        return {
+          type: 'todos', t: t,
+          items: (Array.isArray(e.items) ? e.items.slice(0, 200) : []).filter(function (i) { return i && str(i.text, 500); })
+            .map(function (i) { return { text: str(i.text, 500), status: str(i.status, 20) || 'pending' }; })
+        };
+      case 'goal': return { type: 'goal', t: t, text: str(e.text, 4000), phase: str(e.phase, 20) };
+      case 'command': return { type: 'command', t: t, line: str(e.line, 2000) || '/', ok: e.ok !== false, text: str(e.text, 8000) };
+      default: return null;
+    }
+  }
+
+  /** Validates a decoded conversation body (as ConversationShare.fromJson). */
+  function readConversation(json) {
+    if (typeof json.v !== 'number' || json.v < 1) throw new Error('format');
+    if (json.v > BODY_VERSION) throw new Error('newer');
+    if (json.kind !== 'conversation') throw new Error('kind');
+    if (typeof json.schema !== 'number' || json.schema < 1) throw new Error('format');
+    if (json.schema > SCHEMA) throw new Error('newer');
+    var start = typeof json.start === 'string' ? Date.parse(json.start) : NaN;
+    if (isNaN(start)) throw new Error('format');
+    if (!Array.isArray(json.entries) || json.entries.length > MAX_ENTRIES) throw new Error('format');
+    var entries = [];
+    json.entries.forEach(function (e) { var r = readEntry(e); if (r) entries.push(r); });
+    var range = json.range && num(json.range.from) && num(json.range.to) && num(json.range.of) ? json.range : null;
+    return {
+      title: line(json.title, 120) || tr('chat'),
+      model: line(json.model, 80),
+      app: line(json.app, 40),
+      start: start,
+      created: typeof json.created === 'string' ? Date.parse(json.created) : NaN,
+      range: range,
+      entries: entries
+    };
+  }
+
+  /** Pictures from `assets` that the conversation uses and whose bytes match
+   *  their names, as data: URLs. */
+  async function readAssets(raw, conv, opts) {
+    var out = {};
+    if (!raw) return out;
+    var wanted = {};
+    conv.entries.forEach(function (e) { if (e.type === 'user') e.images.forEach(function (i) { wanted[i.id] = 1; }); });
+    var ids = Object.keys(raw);
+    for (var k = 0; k < ids.length; k++) {
+      var id = ids[k];
+      var a = raw[id];
+      if (!wanted[id] || !a || !IMAGE_TYPES[a.type] || typeof a.data !== 'string') continue;
+      var bytes;
+      try { bytes = b64ToBytes(a.data); } catch (e) { continue; }
+      if (canHash()) {
+        if (bytesToB64url((await sha256(bytes)).slice(0, 9)) !== id) continue;
+      } else if (!(opts && opts.trust)) {
+        continue;
+      }
+      out[id] = 'data:' + a.type + ';base64,' + a.data;
+    }
+    return out;
+  }
+
+  /** A conversation from a `.dshgo` file's text (or a bare code). */
+  async function openFile(text, opts) {
+    var env = readEnvelope(text);
+    var json = await decodeCode(env.code, opts);
+    var conv = readConversation(json);
+    return { conversation: conv, assets: await readAssets(env.assets, conv, opts), code: env.code };
+  }
+
+
+  // ── Hosted links ──────────────────────────────────────────────────────
+
+  var MAGIC = [0x44, 0x53, 0x47, 0x31]; // "DSG1"
+
+  /** The `.dshgo` text inside a hosted blob: `DSG1` + 12-byte IV + AES-GCM
+   *  ciphertext (tag included) of the gzipped file. */
+  async function decryptHosted(buffer, keyText) {
+    var bytes = new Uint8Array(buffer);
+    if (bytes.length < 4 + 12 + 16) throw new Error('format');
+    for (var i = 0; i < 4; i++) if (bytes[i] !== MAGIC[i]) throw new Error('format');
+    if (!canHash() || typeof DecompressionStream === 'undefined') throw new Error('browser');
+    var raw;
+    try { raw = b64urlToBytes(String(keyText || '')); } catch (e) { throw new Error('key'); }
+    if (raw.length !== 32) throw new Error('key');
+    var key = await root.crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['decrypt']);
+    var plain;
+    try {
+      plain = await root.crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(4, 16) }, key, bytes.slice(16));
+    } catch (e) {
+      throw new Error('key');
+    }
+    var text;
+    try {
+      var stream = new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'));
+      text = await new Response(stream).text();
+    } catch (e) {
+      throw new Error('format');
+    }
+    if (text.length > 64 * 1024 * 1024) throw new Error('format');
+    return text;
+  }
+
+  /** Fetches and opens a hosted conversation. */
+  async function openHosted(id, keyText, fetchImpl) {
+    var res;
+    try {
+      res = await (fetchImpl || root.fetch.bind(root))('/api/v1/c/' + encodeURIComponent(id), {
+        credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer'
+      });
+    } catch (e) {
+      throw new Error('network');
+    }
+    if (res.status === 404 || res.status === 410) throw new Error('gone');
+    if (!res.ok) throw new Error('network');
+    var text = await decryptHosted(await res.arrayBuffer(), keyText);
+    var opened = await openFile(text);
+    opened.fileText = text;
+    return opened;
+  }
+
+  // ── Replay pacing (app/lib/ui/replay/replay_timeline.dart) ──────────────
+
+  var PACE = {
+    gapKnee: 500, gapRate: 0.2, maxGap: 1600, maxGapBeforePrompt: 900,
+    minStagger: 120, maxStagger: 400,
+    fastestCps: 500, slowestCps: 30, maxStream: 6000, minStream: 300, assumedCps: 80,
+    minThinking: 600, maxThinking: 2400,
+    toolKnee: 300, toolRate: 0.15, minTool: 250, maxTool: 2500, assumedTool: 400,
+    turnTail: 150
+  };
+
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+  function chars(s) { return s ? Array.from(s).length : 0; }
+
+  function gap(g, cap) {
+    if (g <= 0) return 0;
+    if (g <= PACE.gapKnee) return Math.min(g, cap);
+    return Math.min(cap, PACE.gapKnee + (g - PACE.gapKnee) * PACE.gapRate);
+  }
+
+  function origRun(e) { return (e.type === 'reply' || e.type === 'tool') ? (e.d || 0) : 0; }
+
+  function durations(e) {
+    if (e.type === 'reply') {
+      var textChars = chars(e.text);
+      var thinkChars = chars(e.think);
+      var total = textChars + thinkChars;
+      if (total === 0) return [0, 0];
+      var orig = e.d != null ? e.d : total / PACE.assumedCps * 1000;
+      var thinkOrig = orig * thinkChars / total;
+      var textOrig = orig - thinkOrig;
+      var think = thinkChars === 0 ? 0 : clamp(thinkOrig, PACE.minThinking, PACE.maxThinking);
+      if (textChars === 0) return [think, 0];
+      var fastest = textChars / PACE.fastestCps * 1000;
+      var slowest = textChars / PACE.slowestCps * 1000;
+      var run = Math.min(PACE.maxStream, Math.max(fastest, Math.min(textOrig, slowest)));
+      return [think, Math.max(run, PACE.minStream)];
+    }
+    if (e.type === 'tool') {
+      if (e.d == null) return [0, PACE.assumedTool];
+      var r = e.d <= PACE.toolKnee ? e.d : PACE.toolKnee + (e.d - PACE.toolKnee) * PACE.toolRate;
+      return [0, clamp(r, PACE.minTool, PACE.maxTool)];
+    }
+    return [0, 0];
+  }
+
+  /** {beats: [{start, think, end}], turnEnds: {index: time}, duration}. */
+  function timeline(entries) {
+    var beats = [];
+    var lastEndOrig = 0, lastEndV = 0, prevStartOrig = 0, prevStartV = 0;
+    entries.forEach(function (e, i) {
+      var t = e.t;
+      var dur = durations(e);
+      var start;
+      if (i === 0) start = 0;
+      else if (t >= lastEndOrig) start = lastEndV + gap(t - lastEndOrig, e.type === 'user' || e.type === 'turn' ? PACE.maxGapBeforePrompt : PACE.maxGap);
+      else start = prevStartV + clamp(t - prevStartOrig, PACE.minStagger, PACE.maxStagger);
+      start = Math.max(start, prevStartV);
+      var beat = { start: start, think: start + dur[0], end: start + dur[0] + dur[1] };
+      beats.push(beat);
+      prevStartOrig = t;
+      prevStartV = start;
+      if (e.type !== 'turn') {
+        lastEndOrig = Math.max(lastEndOrig, t + origRun(e));
+        lastEndV = Math.max(lastEndV, beat.end);
+      }
+    });
+    var turnEnds = {};
+    entries.forEach(function (e, i) {
+      if (e.type !== 'turn' || e.d == null) return;
+      var close = e.t + e.d;
+      var end = beats[i].start;
+      for (var j = i + 1; j < entries.length && entries[j].type !== 'turn'; j++) {
+        if (entries[j].t > close) break;
+        end = Math.max(end, beats[j].end);
+      }
+      turnEnds[i] = end + PACE.turnTail;
+    });
+    var duration = 0;
+    beats.forEach(function (b) { duration = Math.max(duration, b.end); });
+    Object.keys(turnEnds).forEach(function (k) { duration = Math.max(duration, turnEnds[k]); });
+    return { beats: beats, turnEnds: turnEnds, duration: duration };
+  }
+
+  // ── DOM helpers ────────────────────────────────────────────────────────
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var ICONS = {
+    play: 'M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4c.6-.4.6-1.3 0-1.7l-10-6.4C8.9 4.3 8 4.8 8 5.6Z',
+    pause: 'M7 5h3a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm7 0h3a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z',
+    replay: 'M12 5a7 7 0 1 1-7 7 1 1 0 1 1 2 0 5 5 0 1 0 1.6-3.7l1.1 1.1A.6.6 0 0 1 9.3 10.4H5.6A.6.6 0 0 1 5 9.8V6.1a.6.6 0 0 1 1-.4l1.2 1.2A7 7 0 0 1 12 5Z',
+    chevron: 'M6.3 9.3a1 1 0 0 1 1.4 0L12 13.6l4.3-4.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 0-1.4Z',
+    check: 'M9.5 16.2 5.8 12.5a1 1 0 0 0-1.4 1.4l4.4 4.4a1 1 0 0 0 1.4 0l9.6-9.6a1 1 0 0 0-1.4-1.4l-8.9 8.9Z',
+    think: 'M12 3a6 6 0 0 0-3.6 10.8c.4.3.6.8.6 1.3V16a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-.9c0-.5.2-1 .6-1.3A6 6 0 0 0 12 3Zm-2 16a1 1 0 0 0 0 2h4a1 1 0 0 0 0-2h-4Z',
+    terminal: 'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2.3 4.3a1 1 0 0 0 0 1.4L9.6 12l-2.3 2.3a1 1 0 1 0 1.4 1.4l3-3a1 1 0 0 0 0-1.4l-3-3a1 1 0 0 0-1.4 0ZM13 14a1 1 0 0 0 0 2h4a1 1 0 0 0 0-2h-4Z',
+    read: 'M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 9a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2H9Zm0 4a1 1 0 0 0 0 2h4a1 1 0 0 0 0-2H9Z',
+    edit: 'M16.6 3.6a2 2 0 0 1 2.8 0l1 1a2 2 0 0 1 0 2.8L9.8 18 5 19l1-4.8L16.6 3.6Z',
+    search: 'M10.5 4a6.5 6.5 0 0 1 5.2 10.4l3.9 3.9a1 1 0 0 1-1.4 1.4l-3.9-3.9A6.5 6.5 0 1 1 10.5 4Zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z',
+    web: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Zm-2.3 2.4A7 7 0 0 0 5.1 11h3a14 14 0 0 1 1.6-5.6Zm4.6 0A14 14 0 0 1 15.9 11h3a7 7 0 0 0-4.6-5.6ZM12 5.2A12 12 0 0 0 10.1 11h3.8A12 12 0 0 0 12 5.2ZM5.1 13a7 7 0 0 0 4.6 5.6A14 14 0 0 1 8.1 13h-3Zm5 0a12 12 0 0 0 1.9 5.8 12 12 0 0 0 1.9-5.8h-3.8Zm5.8 0a14 14 0 0 1-1.6 5.6 7 7 0 0 0 4.6-5.6h-3Z',
+    agent: 'M12 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6ZM6 14a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm12 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm-7-4h2v2.4l3.6 2.1-1 1.7L12 14l-3.6 2.2-1-1.7 3.6-2.1V10Z',
+    plan: 'M9 4h6a1 1 0 0 1 1 1h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2a1 1 0 0 1 1-1Zm6.7 7.3a1 1 0 0 0-1.4 0L11 14.6l-1.3-1.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4a1 1 0 0 0 0-1.4Z',
+    tool: 'M14.7 3.3a5 5 0 0 0-5.6 6.9l-5.4 5.4a2 2 0 0 0 0 2.8l.9.9a2 2 0 0 0 2.8 0l5.4-5.4a5 5 0 0 0 6.9-5.6l-2.6 2.6-2.8-.7-.7-2.8 2.6-2.6Z',
+    warn: 'M12 3.5c.7 0 1.3.4 1.7 1l7.1 12.4c.8 1.3-.2 3.1-1.7 3.1H4.9c-1.5 0-2.5-1.8-1.7-3.1L10.3 4.5c.4-.6 1-1 1.7-1Zm0 5a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm0 7.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z',
+    file: 'M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm6 1.5V8a1 1 0 0 0 1 1h3.5L13 4.5Z',
+    flag: 'M6 3a1 1 0 0 1 1 1v.3C8.2 3.8 9.8 3.6 12 4.4c2.6 1 4.4.6 6-.2a1 1 0 0 1 1.4.9v9a1 1 0 0 1-.6.9c-2 1-4.3 1.4-7.4.3-2.2-.8-3.9-.6-5.4.1V20a1 1 0 0 1-2 0V4a1 1 0 0 1 1-1Z'
+  };
+
+  function icon(name, cls) {
+    var svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    if (cls) svg.setAttribute('class', cls);
+    var path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', ICONS[name] || ICONS.tool);
+    svg.appendChild(path);
+    return svg;
+  }
+
+  // ── Markdown (a safe subset; streaming-tolerant) ─────────────────────────
+
+  var SAFE_URL = /^(https?:|mailto:)/i;
+
+  function inline(text, parent) {
+    // Code spans first, then emphasis / links in the rest.
+    var re = /(`+)([\s\S]*?[^`])\1(?!`)|\*\*([^*\n]+)\*\*|__([^_\n]+)__|~~([^~\n]+)~~|\*([^*\s][^*\n]*?)\*|(?:^|(?<=[\s(]))_([^_\s][^_\n]*?)_(?=$|[\s).,!?;:])|\[([^\]\n]+)\]\(([^()\s]+)(?:\s+"[^"]*")?\)|(https?:\/\/[^\s<>()]+[^\s<>().,;:!?'"])|\$([^$\n]+)\$/g;
+    var at = 0;
+    var m;
+    while ((m = re.exec(text))) {
+      if (m.index > at) parent.appendChild(document.createTextNode(text.slice(at, m.index)));
+      if (m[1]) parent.appendChild(el('code', null, m[2]));
+      else if (m[3] || m[4]) { var b = el('strong'); inline(m[3] || m[4], b); parent.appendChild(b); }
+      else if (m[5]) { var s = el('del'); inline(m[5], s); parent.appendChild(s); }
+      else if (m[6] || m[7]) { var i = el('em'); inline(m[6] || m[7], i); parent.appendChild(i); }
+      else if (m[8]) {
+        if (SAFE_URL.test(m[9])) {
+          var a = el('a');
+          a.href = m[9];
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer nofollow';
+          inline(m[8], a);
+          parent.appendChild(a);
+        } else {
+          inline(m[8], parent);
+        }
+      } else if (m[10]) {
+        var link = el('a', null, m[10]);
+        link.href = m[10];
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer nofollow';
+        parent.appendChild(link);
+      } else if (m[11]) parent.appendChild(el('span', 'dv-math', m[11]));
+      at = re.lastIndex;
+    }
+    if (at < text.length) parent.appendChild(document.createTextNode(text.slice(at)));
+  }
+
+  function paragraph(lines, parent) {
+    var p = el('p');
+    lines.forEach(function (l, i) {
+      if (i > 0) p.appendChild(/ {2,}$|\\$/.test(lines[i - 1]) ? el('br') : document.createTextNode('\n'));
+      inline(l.replace(/\\$/, '').replace(/ {2,}$/, ''), p);
+    });
+    parent.appendChild(p);
+  }
+
+  function splitRow(row) {
+    var t = row.trim().replace(/^\|/, '').replace(/\|$/, '');
+    return t.split(/(?<!\\)\|/).map(function (c) { return c.trim().replace(/\\\|/g, '|'); });
+  }
+
+  function table(rows, parent) {
+    var t = el('table');
+    var head = el('thead');
+    var tr = el('tr');
+    splitRow(rows[0]).forEach(function (c) { var th = el('th'); inline(c, th); tr.appendChild(th); });
+    head.appendChild(tr);
+    t.appendChild(head);
+    var body = el('tbody');
+    rows.slice(2).forEach(function (r) {
+      var row = el('tr');
+      splitRow(r).forEach(function (c) { var td = el('td'); inline(c, td); row.appendChild(td); });
+      body.appendChild(row);
+    });
+    t.appendChild(body);
+    parent.appendChild(t);
+  }
+
+  function list(lines, parent) {
+    // lines: [{indent, ordered, text, start}]
+    var stack = [];
+    lines.forEach(function (item) {
+      while (stack.length && item.indent < stack[stack.length - 1].indent) stack.pop();
+      var top = stack[stack.length - 1];
+      if (!top || item.indent > top.indent) {
+        var listEl = el(item.ordered ? 'ol' : 'ul');
+        if (item.ordered && item.start > 1) listEl.start = item.start;
+        if (top && top.lastLi) top.lastLi.appendChild(listEl); else parent.appendChild(listEl);
+        top = { indent: item.indent, el: listEl, lastLi: null };
+        stack.push(top);
+      }
+      var li = el('li');
+      inline(item.text, li);
+      top.el.appendChild(li);
+      top.lastLi = li;
+    });
+  }
+
+  function markdown(src, parent) {
+    var lines = String(src).replace(/\r\n?/g, '\n').split('\n');
+    var i = 0;
+    var para = [];
+    function flush() { if (para.length) { paragraph(para, parent); para = []; } }
+    while (i < lines.length) {
+      var l = lines[i];
+      var fence = /^\s{0,3}(`{3,}|~{3,})\s*([^`\s]*)?.*$/.exec(l);
+      if (fence) {
+        flush();
+        var mark = fence[1];
+        var lang = (fence[2] || '').toLowerCase();
+        var body = [];
+        i++;
+        while (i < lines.length && !(lines[i].trim().indexOf(mark.charAt(0) === '`' ? '```' : '~~~') === 0 && lines[i].trim().replace(/[`~]/g, '') === '')) {
+          body.push(lines[i]);
+          i++;
+        }
+        i++;
+        if (lang === 'math' || lang === 'latex') { var mb = el('p', 'dv-math', body.join('\n')); mb.style.whiteSpace = 'pre-wrap'; parent.appendChild(mb); }
+        else parent.appendChild(codeBlock(body.join('\n'), lang));
+        continue;
+      }
+      if (/^\s*\$\$\s*$/.test(l)) {
+        flush();
+        var math = [];
+        i++;
+        while (i < lines.length && !/^\s*\$\$\s*$/.test(lines[i])) { math.push(lines[i]); i++; }
+        i++;
+        var mp = el('p', 'dv-math', math.join('\n'));
+        mp.style.whiteSpace = 'pre-wrap';
+        parent.appendChild(mp);
+        continue;
+      }
+      if (!l.trim()) { flush(); i++; continue; }
+      var h = /^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/.exec(l);
+      if (h) { flush(); var he = el('h' + h[1].length); inline(h[2], he); parent.appendChild(he); i++; continue; }
+      if (/^\s{0,3}([-*_])(\s*\1){2,}\s*$/.test(l)) { flush(); parent.appendChild(el('hr')); i++; continue; }
+      if (/^\s{0,3}>/.test(l)) {
+        flush();
+        var quote = [];
+        while (i < lines.length && /^\s{0,3}>/.test(lines[i])) { quote.push(lines[i].replace(/^\s{0,3}>\s?/, '')); i++; }
+        var bq = el('blockquote');
+        markdown(quote.join('\n'), bq);
+        parent.appendChild(bq);
+        continue;
+      }
+      if (/^\s*\|.*\|\s*$/.test(l) && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(lines[i + 1])) {
+        flush();
+        var rows = [];
+        while (i < lines.length && /^\s*\|.*\|?\s*$/.test(lines[i]) && lines[i].trim()) { rows.push(lines[i]); i++; }
+        table(rows, parent);
+        continue;
+      }
+      var li = /^(\s*)([-*+]|(\d{1,9})[.)])\s+(.*)$/.exec(l);
+      if (li) {
+        flush();
+        var items = [];
+        while (i < lines.length) {
+          var m = /^(\s*)([-*+]|(\d{1,9})[.)])\s+(.*)$/.exec(lines[i]);
+          if (m) {
+            items.push({ indent: m[1].replace(/\t/g, '    ').length, ordered: !!m[3], start: m[3] ? parseInt(m[3], 10) : 1, text: m[4] });
+            i++;
+          } else if (lines[i].trim() && /^\s{2,}/.test(lines[i]) && items.length) {
+            items[items.length - 1].text += ' ' + lines[i].trim();
+            i++;
+          } else break;
+        }
+        list(items, parent);
+        continue;
+      }
+      para.push(l);
+      i++;
+    }
+    flush();
+  }
+
+  /** Text cut mid-stream, closed for display: an open code span or bold. */
+  function repairStream(text) {
+    var lines = text.split('\n');
+    var fences = 0;
+    lines.forEach(function (l) { if (/^\s{0,3}(```|~~~)/.test(l)) fences++; });
+    if (fences % 2) return text; // inside a code block: shown as code already
+    var last = lines[lines.length - 1];
+    var ticks = (last.match(/`/g) || []).length;
+    if (ticks % 2) last += '`';
+    var stars = (last.match(/\*\*/g) || []).length;
+    if (stars % 2) last += '**';
+    lines[lines.length - 1] = last;
+    return lines.join('\n');
+  }
+
+  /** The streaming caret at the end of the last text, however deep. */
+  function caret(root) {
+    var node = root;
+    // Down through blocks only (the text after a bold run belongs to its
+    // paragraph, not to the run).
+    while (node.lastElementChild && /^(P|LI|OL|UL|BLOCKQUOTE|H[1-6]|DIV)$/.test(node.lastElementChild.tagName)) {
+      node = node.lastElementChild;
+    }
+    if (node.classList.contains('dv-code')) node = node.querySelector('code') || node;
+    node.appendChild(el('span', 'dv-caret'));
+  }
+
+  // ── Code highlighting (keywords, strings, comments, numbers) ─────────────
+
+  var KW = {
+    js: 'async await break case catch class const continue debugger default delete do else export extends finally for from function if import in instanceof let new of return static super switch this throw try typeof var void while with yield interface type enum implements private public protected readonly as',
+    dart: 'abstract as assert async await break case catch class const continue default do else enum export extends extension external factory final finally for get if implements import in is late library mixin new on operator part required return sealed set static super switch sync this throw try typedef var void when while with yield base interface',
+    py: 'and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield match case',
+    sh: 'if then else elif fi for while do done case esac in function return export local readonly source echo cd exit set unset',
+    go: 'break case chan const continue default defer else fallthrough for func go goto if import interface map package range return select struct switch type var',
+    rust: 'as async await break const continue crate dyn else enum extern fn for if impl in let loop match mod move mut pub ref return self Self static struct super trait type unsafe use where while',
+    c: 'auto break case char class const continue default do double else enum extern float for goto if inline int long namespace new private protected public return short signed sizeof static struct switch template this throw try typedef typename union unsigned using virtual void volatile while bool fun val var when object package import override suspend data sealed is in out let guard func struct protocol extension',
+    sql: 'select from where and or not insert into values update set delete create table alter drop index join left right inner outer on group by order having limit offset as distinct union all null is in like between case when then else end primary key references',
+    css: 'important',
+    yaml: 'true false null yes no on off'
+  };
+  var LIT = { 'true': 1, 'false': 1, 'null': 1, 'undefined': 1, 'None': 1, 'True': 1, 'False': 1, 'nil': 1 };
+  var ALIAS = {
+    javascript: 'js', jsx: 'js', ts: 'js', typescript: 'js', tsx: 'js', mjs: 'js', cjs: 'js', json: 'js', jsonc: 'js',
+    python: 'py', py3: 'py', bash: 'sh', shell: 'sh', zsh: 'sh', console: 'sh', sh: 'sh', fish: 'sh', ps1: 'sh', powershell: 'sh',
+    golang: 'go', rs: 'rust', cpp: 'c', 'c++': 'c', h: 'c', hpp: 'c', cs: 'c', csharp: 'c', java: 'c', kotlin: 'c', kt: 'c', swift: 'c', scala: 'c', php: 'c',
+    yml: 'yaml', scss: 'css', less: 'css', postgres: 'sql', mysql: 'sql', sqlite: 'sql', dart: 'dart', go: 'go', rust: 'rust', c: 'c', sql: 'sql', css: 'css', yaml: 'yaml', js: 'js'
+  };
+
+  function highlight(code, lang, parent) {
+    var family = ALIAS[lang] || null;
+    if (lang === 'diff' || lang === 'patch') {
+      code.split('\n').forEach(function (l, i) {
+        if (i > 0) parent.appendChild(document.createTextNode('\n'));
+        var cls = /^\+(?!\+\+)/.test(l) ? 'dv-add' : /^-(?!--)/.test(l) ? 'dv-del' : /^@@/.test(l) ? 'dv-t' : null;
+        parent.appendChild(cls ? el('span', cls, l) : document.createTextNode(l));
+      });
+      return;
+    }
+    if (!family || code.length > 60000) { parent.textContent = code; return; }
+    var hash = family === 'py' || family === 'sh' || family === 'yaml';
+    var slash = family !== 'py' && family !== 'sh' && family !== 'yaml' && family !== 'sql';
+    var words = {};
+    (KW[family] || '').split(' ').forEach(function (w) { words[w] = 1; });
+    var ci = family === 'sql';
+    var re = new RegExp([
+      slash ? '\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?(?:\\*\\/|$)' : null,
+      hash ? '#[^\\n]*' : null,
+      family === 'sql' ? '--[^\\n]*' : null,
+      family === 'py' ? '"""[\\s\\S]*?(?:"""|$)|\'\'\'[\\s\\S]*?(?:\'\'\'|$)' : null,
+      '"(?:[^"\\\\\\n]|\\\\.)*"?|\'(?:[^\'\\\\\\n]|\\\\.)*\'?|`(?:[^`\\\\]|\\\\.)*`?',
+      '\\b\\d[\\d_]*(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b|\\b0x[\\da-fA-F]+\\b',
+      '[A-Za-z_$][\\w$]*'
+    ].filter(Boolean).join('|'), 'g');
+    var at = 0;
+    var m;
+    while ((m = re.exec(code))) {
+      if (m.index > at) parent.appendChild(document.createTextNode(code.slice(at, m.index)));
+      var t = m[0];
+      var c0 = t.charAt(0);
+      var cls = null;
+      if ((slash && (t.indexOf('//') === 0 || t.indexOf('/*') === 0)) || (hash && c0 === '#') || (family === 'sql' && t.indexOf('--') === 0)) cls = 'dv-c';
+      else if (c0 === '"' || c0 === "'" || c0 === '`') cls = 'dv-s';
+      else if (/^\d|^0x/.test(t)) cls = 'dv-n';
+      else if (words[ci ? t.toLowerCase() : t]) cls = 'dv-k';
+      else if (LIT[t]) cls = 'dv-n';
+      else if (/^[A-Z]/.test(t) && family !== 'sh') cls = 'dv-t';
+      else if (code.charAt(re.lastIndex) === '(') cls = 'dv-f';
+      parent.appendChild(cls ? el('span', cls, t) : document.createTextNode(t));
+      at = re.lastIndex;
+    }
+    if (at < code.length) parent.appendChild(document.createTextNode(code.slice(at)));
+  }
+
+  function codeBlock(code, lang) {
+    var wrap = el('div', 'dv-code');
+    var head = el('div', 'dv-code-head');
+    head.appendChild(el('span', null, lang || 'text'));
+    var copy = el('button', null, tr('copy'));
+    copy.type = 'button';
+    copy.addEventListener('click', function () {
+      if (typeof navigator !== 'undefined' && navigator.clipboard) navigator.clipboard.writeText(code).then(function () {
+        copy.textContent = tr('copied');
+        setTimeout(function () { copy.textContent = tr('copy'); }, 1400);
+      }, function () {});
+    });
+    head.appendChild(copy);
+    wrap.appendChild(head);
+    var pre = el('pre');
+    var c = el('code');
+    highlight(code, lang, c);
+    pre.appendChild(c);
+    wrap.appendChild(pre);
+    return wrap;
+  }
+
+  // ── Formatting ───────────────────────────────────────────────────────────
+
+  var TONES = {
+    bash: 0, pwsh: 0, job_output: 0, job_list: 0, job_kill: 0,
+    read: 1, read_image: 1, present: 1,
+    write: 2, edit: 2, str_replace_editor: 2,
+    grep: 3, glob: 3, web_fetch: 4, web_search: 4,
+    subagent: 5, send_message: 5, interrupt_agent: 5, workflow: 5, ralph: 5, skill: 5,
+    todo_write: 6, create_goal: 6, get_goal: 6, update_goal: 6, ask_user_question: 6
+  };
+  var TONE_ICON = ['terminal', 'read', 'edit', 'search', 'web', 'agent', 'plan', 'tool'];
+  var CODE_TOOLS = { bash: 1, pwsh: 1, read: 1, write: 1, edit: 1, str_replace_editor: 1, read_image: 1, grep: 1, glob: 1, job_output: 1, job_kill: 1 };
+
+  function clock(ms) {
+    var s = Math.max(0, Math.round(ms / 1000));
+    var m = Math.floor(s / 60);
+    s %= 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function span(ms) {
+    var s = Math.round(ms / 1000);
+    if (s < 60) return tr('seconds', {n: Math.max(1, s)});
+    var m = Math.round(s / 60);
+    if (m < 60) return tr('minutes', {n: m});
+    var h = Math.floor(m / 60);
+    return tr('hours', {n: h}) + (m % 60 ? ' ' + tr('minutes', {n: m % 60}) : '');
+  }
+
+  function tokens(n) {
+    if (n < 1000) return n + '';
+    if (n < 1000000) return (n / 1000).toFixed(n < 10000 ? 1 : 0).replace(/\.0$/, '') + 'k';
+    return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+  }
+
+  function bytes(n) {
+    if (n == null) return '';
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 1 : 0).replace(/\.0$/, '') + ' KB';
+    return (n / 1024 / 1024).toFixed(1).replace(/\.0$/, '') + ' MB';
+  }
+
+  function prefix(text, f) {
+    if (f >= 1) return text;
+    if (f <= 0 || !text) return '';
+    var a = Array.from(text);
+    return a.slice(0, Math.floor(a.length * f)).join('');
+  }
+
+  function modelName(id) {
+    if (!id) return null;
+    return id.replace(/^deepseek-/i, 'DeepSeek-').replace(/-v(\d)/i, '-V$1').replace(/-pro$/i, '-Pro').replace(/-flash$/i, '-Flash');
+  }
+
+  // ── The viewer ───────────────────────────────────────────────────────────
+
+  /**
+   * Mounts a conversation into [host]. opts: {assets, appLink, download,
+   * autoplay (default true)}. Returns {play, pause, seek, showAll, destroy}.
+   */
+  function mount(host, conv, opts) {
+    opts = opts || {};
+    var assets = opts.assets || {};
+    var entries = conv.entries;
+    var plan = timeline(entries);
+    var duration = plan.duration;
+
+    // Turn index of every entry (-1 before the first turn); a turn's parts.
+    var turnOf = [];
+    var current = -1;
+    entries.forEach(function (e, i) { if (e.type === 'turn') current = i; turnOf.push(current); });
+
+    host.textContent = '';
+    var page = el('div', 'dv');
+    var bar = el('header', 'dv-bar');
+    var barInner = el('div', 'dv-bar-inner');
+    var head = el('div', 'dv-head');
+    var headText = el('div', 'dv-head-text');
+    var title = el('h1', 'dv-title', conv.title);
+    var sub = el('div', 'dv-sub');
+    var subParts = [];
+    var started = new Date(conv.start);
+    subParts.push(lang === 'zh' ? tr('date', {year: started.getFullYear(), month: started.getMonth() + 1, day: started.getDate()}) : started.toLocaleDateString('en', {year: 'numeric', month: 'short', day: 'numeric'}));
+    if (conv.model) subParts.push(modelName(conv.model));
+    var last = 0;
+    entries.forEach(function (e) { last = Math.max(last, e.t + (e.d || 0)); });
+    if (last > 0) subParts.push(span(last));
+    if (conv.range) subParts.push(tr(conv.range.to === conv.range.from ? 'turnRangeOne' : 'turnRange', {from: conv.range.from, to: conv.range.to, total: conv.range.of}));
+    sub.textContent = subParts.join(' · ');
+    headText.appendChild(title);
+    headText.appendChild(sub);
+    head.appendChild(headText);
+    var allBtn = el('button', 'dv-pill', tr('allText'));
+    allBtn.type = 'button';
+    head.appendChild(allBtn);
+    barInner.appendChild(head);
+
+    var transport = el('div', 'dv-transport');
+    var playBtn = el('button', 'dv-key');
+    playBtn.type = 'button';
+    var seek = el('input', 'dv-seek');
+    seek.type = 'range';
+    seek.min = '0';
+    seek.max = String(Math.max(1, Math.round(duration)));
+    seek.step = '1';
+    seek.value = '0';
+    seek.setAttribute('aria-label', tr('progress'));
+    var time = el('span', 'dv-time');
+    var speedBtn = el('button', 'dv-speed', '1×');
+    speedBtn.type = 'button';
+    speedBtn.setAttribute('aria-label', tr('speed'));
+    transport.appendChild(playBtn);
+    transport.appendChild(seek);
+    transport.appendChild(time);
+    transport.appendChild(speedBtn);
+    barInner.appendChild(transport);
+    bar.appendChild(barInner);
+    page.appendChild(bar);
+
+    var list = el('main', 'dv-list');
+    list.setAttribute('aria-live', 'off');
+    page.appendChild(list);
+
+    var bottom = el('div', 'dv-bottom');
+    var bottomInner = el('div', 'dv-bottom-inner');
+    var dock = el('div', 'dv-dock');
+    dock.hidden = true;
+    bottomInner.appendChild(dock);
+    var actions = el('div', 'dv-actions');
+    if (opts.appLink) {
+      var open = el('a', 'dv-btn dv-primary', tr('openApp'));
+      open.href = opts.appLink;
+      actions.appendChild(open);
+    }
+    if (opts.download !== false) {
+      var dl = el('a', 'dv-btn ' + (opts.appLink ? 'dv-secondary' : 'dv-primary'), tr('download'));
+      dl.href = opts.download || 'https://github.com/ccch1mneyyy/dsh-go/releases/latest';
+      dl.rel = 'noopener';
+      dl.target = '_blank';
+      actions.appendChild(dl);
+    }
+    if (opts.fileText) {
+      // The file itself, for replaying (and going on) in the app.
+      var save = el('button', 'dv-btn dv-secondary', tr('saveChat'));
+      save.type = 'button';
+      save.addEventListener('click', function () {
+        var url = URL.createObjectURL(new Blob([opts.fileText], { type: 'application/vnd.dshgo+json' }));
+        var a = el('a');
+        a.href = url;
+        a.download = fileName(conv.title);
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      });
+      actions.appendChild(save);
+    }
+    if (actions.childNodes.length) bottomInner.appendChild(actions);
+    bottom.appendChild(bottomInner);
+    page.appendChild(bottom);
+    host.appendChild(page);
+
+    // ── State ──
+    var now = 0;
+    var speed = 1;
+    var playing = false;
+    var raf = 0;
+    var lastTick = 0;
+    var follow = true;
+    var rows = {};       // key → {el, sig}
+    var openKeys = {};   // keys the reader opened
+    var closedKeys = {}; // keys the reader closed (live groups)
+    var todoOpen = false;
+    var animate = false;
+
+    function setPlayIcon() {
+      playBtn.textContent = '';
+      var ended = now >= duration && !playing;
+      playBtn.appendChild(icon(playing ? 'pause' : ended ? 'replay' : 'play'));
+      playBtn.setAttribute('aria-label', playing ? tr('pause') : ended ? tr('replay') : tr('play'));
+    }
+
+    function setClock() {
+      seek.value = String(Math.round(now));
+      seek.style.setProperty('--dv-p', (duration ? now / duration * 100 : 100) + '%');
+      time.textContent = clock(now) + ' / ' + clock(duration);
+    }
+
+    function turnClosed(ti) {
+      var end = plan.turnEnds[ti];
+      return end != null && now >= end;
+    }
+
+    // ── Rows ──
+    function bubbleRow(e) {
+      var row = el('div', 'dv-row dv-user');
+      if (e.source && e.source !== 'user') row.appendChild(el('div', 'dv-source', e.source === 'goal' ? tr('goalResume') : e.source === 'schedule' ? tr('schedule') : tr('auto')));
+      if (e.images.length) {
+        var shots = el('div', 'dv-shots');
+        var one = e.images.length === 1;
+        e.images.forEach(function (img) {
+          var url = assets[img.id];
+          if (!url) { shots.appendChild(el('div', 'dv-shot dv-missing', tr('image'))); return; }
+          var b = el('button', 'dv-shot ' + (one ? 'dv-one' : 'dv-many'));
+          b.type = 'button';
+          b.setAttribute('aria-label', img.name || tr('image'));
+          var im = el('img');
+          im.alt = img.name || tr('image');
+          im.src = url;
+          if (img.w && img.h) { im.width = img.w; im.height = img.h; }
+          b.appendChild(im);
+          b.addEventListener('click', function () { lightbox(url); });
+          shots.appendChild(b);
+        });
+        row.appendChild(shots);
+      }
+      e.files.forEach(function (f) {
+        var chip = el('div', 'dv-file');
+        chip.appendChild(icon('file', 'dv-chev'));
+        chip.appendChild(el('span', null, f.name));
+        if (f.size != null) chip.appendChild(el('span', null, bytes(f.size)));
+        row.appendChild(chip);
+      });
+      if (e.text.trim()) row.appendChild(el('div', 'dv-bubble', e.text));
+      return row;
+    }
+
+    function thinkRow(key, text, active, ms) {
+      var row = el('div', 'dv-row dv-proc' + (openKeys[key] ? ' dv-open' : ''));
+      var ln = el('div', 'dv-line');
+      ln.setAttribute('role', 'button');
+      ln.tabIndex = 0;
+      var g = el('span', 'dv-glyph');
+      g.style.background = 'var(--dv-t3)';
+      g.style.color = 'var(--dv-o3)';
+      g.appendChild(icon('think'));
+      ln.appendChild(g);
+      ln.appendChild(el('span', 'dv-label', active ? tr('thinkingActive') : tr('thinking')));
+      ln.appendChild(el('span', 'dv-detail', text.replace(/\s+/g, ' ').slice(0, 160)));
+      if (active) ln.appendChild(el('span', 'dv-spin'));
+      ln.appendChild(icon('chevron', 'dv-chev'));
+      row.appendChild(ln);
+      var body = el('div', 'dv-body');
+      body.hidden = !openKeys[key];
+      body.appendChild(el('div', 'dv-think', text));
+      row.appendChild(body);
+      toggle(ln, row, body, key);
+      return row;
+    }
+
+    function replyRow(e, text, streaming, done, foot) {
+      var row = el('div', 'dv-row');
+      var md = el('div', 'dv-md');
+      markdown(streaming ? repairStream(text) : text, md);
+      if (streaming) caret(md);
+      row.appendChild(md);
+      if (done && e.cut) row.appendChild(el('div', 'dv-cut', tr('interrupted')));
+      if (foot) row.appendChild(el('div', 'dv-foot-note', foot));
+      return row;
+    }
+
+    function toolRow(key, e, running) {
+      var bad = !running && (e.status === 'failed' || e.status === 'denied');
+      var row = el('div', 'dv-row dv-proc' + (openKeys[key] ? ' dv-open' : ''));
+      var ln = el('div', 'dv-line');
+      ln.setAttribute('role', 'button');
+      ln.tabIndex = 0;
+      var tone = TONES[e.name] != null ? TONES[e.name] : 7;
+      var g = el('span', 'dv-glyph');
+      g.style.background = 'var(--dv-t' + tone + ')';
+      g.style.color = 'var(--dv-o' + tone + ')';
+      g.appendChild(icon(e.name.indexOf('mcp__') === 0 ? 'tool' : TONE_ICON[tone]));
+      ln.appendChild(g);
+      ln.appendChild(el('span', 'dv-label', e.verb || e.name));
+      ln.appendChild(el('span', 'dv-detail' + (CODE_TOOLS[e.name] ? ' dv-mono' : ''), e.summary));
+      if (running) ln.appendChild(el('span', 'dv-spin'));
+      else if (bad) ln.appendChild(el('span', 'dv-state dv-bad', e.status === 'denied' ? tr('declined') : tr('failed')));
+      else if (e.status === 'cancelled') ln.appendChild(el('span', 'dv-state', tr('cancelled')));
+      ln.appendChild(icon('chevron', 'dv-chev'));
+      row.appendChild(ln);
+      var body = el('div', 'dv-body');
+      body.hidden = !openKeys[key];
+      var cmd = typeof e.args.command === 'string' ? e.args.command : null;
+      if (cmd) body.appendChild(el('div', 'dv-out', '$ ' + cmd));
+      else {
+        var keys = Object.keys(e.args);
+        if (keys.length) {
+          var shown = {};
+          keys.slice(0, 12).forEach(function (k) { shown[k] = e.args[k]; });
+          var argText;
+          try { argText = JSON.stringify(shown, null, 2); } catch (x) { argText = ''; }
+          if (argText) body.appendChild(el('div', 'dv-out', argText));
+        }
+      }
+      if (!running) {
+        if (e.error) body.appendChild(el('div', 'dv-out', e.error));
+        if (e.result) {
+          body.appendChild(el('div', 'dv-out-label', e.more ? tr('outputCut') : tr('output')));
+          body.appendChild(el('div', 'dv-out', e.result));
+        }
+      }
+      row.appendChild(body);
+      toggle(ln, row, body, key);
+      return row;
+    }
+
+    function toggle(ln, row, body, key) {
+      function flip() {
+        var open = body.hidden;
+        body.hidden = !open;
+        row.classList.toggle('dv-open', open);
+        if (open) { openKeys[key] = 1; delete closedKeys[key]; } else { delete openKeys[key]; closedKeys[key] = 1; }
+      }
+      ln.addEventListener('click', flip);
+      ln.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); flip(); } });
+    }
+
+    function noticeRow(e) {
+      var bad = e.kind === 'error' || e.kind === 'blocked';
+      var row = el('div', 'dv-row dv-proc');
+      var n = el('div', 'dv-notice' + (bad ? ' dv-bad' : ''));
+      n.appendChild(icon('warn', 'dv-chev'));
+      n.appendChild(el('span', null, e.text || (e.kind === 'aborted' ? tr('stopped') : tr('error'))));
+      row.appendChild(n);
+      return row;
+    }
+
+    function commandRow(e) {
+      var row = el('div', 'dv-row dv-proc');
+      var c = el('div', 'dv-cmd', e.line);
+      if (e.text) c.appendChild(el('span', null, '  ' + e.text.split('\n')[0].slice(0, 200)));
+      row.appendChild(c);
+      return row;
+    }
+
+    function footnote(turn) {
+      var parts = [];
+      if (turn.d != null) parts.push(span(turn.d));
+      if (turn.steps) parts.push(tr('steps', {n: turn.steps}));
+      if (turn.tokens) parts.push(tr('tokenCount', {n: turn.tokens, count: tokens(turn.tokens)}));
+      return parts.join(' · ');
+    }
+
+    function foldRow(key, tools, messages, thoughts, children) {
+      var row = el('div', 'dv-row dv-proc' + (openKeys[key] ? ' dv-open' : ''));
+      var ln = el('div', 'dv-line');
+      ln.setAttribute('role', 'button');
+      ln.tabIndex = 0;
+      ln.appendChild(icon('check', 'dv-fold-ok'));
+      var label = [tr('completed')];
+      if (tools) label.push(tr('toolCalls', {n: tools}));
+      if (messages) label.push(tr('messages', {n: messages}));
+      if (!tools && !messages && thoughts) label.push(tr('thoughts', {n: thoughts}));
+      ln.appendChild(el('span', 'dv-label', label.join(' · ')));
+      ln.appendChild(el('span', 'dv-detail', ''));
+      ln.appendChild(icon('chevron', 'dv-chev'));
+      row.appendChild(ln);
+      var body = el('div', 'dv-body');
+      body.hidden = !openKeys[key];
+      children.forEach(function (c) { c.classList.add('dv-quiet'); body.appendChild(c); });
+      row.appendChild(body);
+      toggle(ln, row, body, key);
+      return row;
+    }
+
+    // What the list shows at `now`: [{key, sig, build}].
+    function model() {
+      var out = [];
+      var n = 0;
+      while (n < plan.beats.length && plan.beats[n].start <= now) n++;
+      var i = 0;
+      while (i < n) {
+        var e = entries[i];
+        if (e.type === 'turn') {
+          // The turn's parts up to the next turn (or what has appeared).
+          var j = i + 1;
+          while (j < n && entries[j].type !== 'turn') j++;
+          var closed = turnClosed(i) && e.end === 'completed';
+          if (closed) foldTurn(out, i, j); else liveRange(out, i + 1, j);
+          if (turnClosed(i) && !closed) {
+            var foot = footnote(e);
+            if (foot) out.push(footPart(i, foot));
+          }
+          i = j;
+        } else {
+          var k = i + 1;
+          while (k < n && entries[k].type !== 'turn') k++;
+          liveRange(out, i, k);
+          i = k;
+        }
+      }
+      return out;
+    }
+
+    function partOf(i) {
+      var e = entries[i];
+      var b = plan.beats[i];
+      var done = now >= b.end;
+      switch (e.type) {
+        case 'user': return { key: 'u' + i, sig: '1', build: function () { return bubbleRow(e); } };
+        case 'reply': {
+          var parts = [];
+          if (e.think) {
+            var tActive = now < b.think;
+            var tText = tActive ? prefix(e.think, (now - b.start) / Math.max(1, b.think - b.start)) : e.think;
+            parts.push({ key: 'k' + i, sig: (tActive ? 'a' : 'd') + tText.length + (openKeys['k' + i] ? 'o' : ''), build: function () { return thinkRow('k' + i, tText, tActive, b.think - b.start); } });
+          }
+          var body = e.plain || e.text;
+          if (body.trim() || (done && e.cut)) {
+            var shown = done ? body : now < b.think ? '' : prefix(body, (now - b.think) / Math.max(1, b.end - b.think));
+            if (shown || done) parts.push({ key: 'r' + i, sig: (done ? 'd' : 's') + shown.length, build: function () { return replyRow(e, shown, !done, done, null); } });
+          }
+          return parts;
+        }
+        case 'tool': return { key: 't' + i, sig: (done ? 'd' : 'r') + (openKeys['t' + i] ? 'o' : ''), build: function () { return toolRow('t' + i, e, !done); } };
+        case 'notice': return { key: 'n' + i, sig: '1', build: function () { return noticeRow(e); } };
+        case 'command': return { key: 'c' + i, sig: '1', build: function () { return commandRow(e); } };
+        default: return null;
+      }
+    }
+
+    function liveRange(out, from, to) {
+      for (var i = from; i < to; i++) {
+        var p = partOf(i);
+        if (!p) continue;
+        if (Array.isArray(p)) p.forEach(function (x) { out.push(x); }); else out.push(p);
+      }
+    }
+
+    function foldTurn(out, ti, to) {
+      // As the app's list: a turn folds only when it is one prompt's whole
+      // turn (a message sent while it ran keeps it open).
+      var prompts = 0;
+      for (var u = ti + 1; u < to; u++) if (entries[u].type === 'user') prompts++;
+      var foot = footnote(entries[ti]);
+      if (prompts > 1) {
+        liveRange(out, ti + 1, to);
+        if (foot) out.push(footPart(ti, foot));
+        return;
+      }
+      var first = ti + 1;
+      if (first < to && entries[first].type === 'user') { out.push(partOf(first)); first++; }
+      // The answer: the last reply with text, when no work follows it.
+      var answer = -1;
+      for (var i = to - 1; i >= first; i--) {
+        var e = entries[i];
+        if (e.type === 'reply' && (e.plain || e.text).trim()) { answer = i; break; }
+        if (e.type === 'tool' || e.type === 'reply') break;
+      }
+      var processEnd = answer < 0 ? to : answer;
+      var procParts = [];
+      var kept = [];
+      var tools = 0, messages = 0, thoughts = 0;
+      for (var k = first; k < processEnd; k++) {
+        var en = entries[k];
+        if (en.type === 'user' || en.type === 'command') { kept.push(k); continue; }
+        if (en.type === 'tool') tools++;
+        if (en.type === 'reply') { if ((en.plain || en.text).trim()) messages++; if (en.think) thoughts++; }
+        var p = partOf(k);
+        if (!p) continue;
+        if (Array.isArray(p)) p.forEach(function (x) { procParts.push(x); }); else procParts.push(p);
+      }
+      var answerThink = answer >= 0 && !!entries[answer].think;
+      if (answerThink) thoughts++;
+      var keptParts = kept.map(function (k) { return partOf(k); }).filter(Boolean);
+      if (tools === 0 && messages === 0 && procParts.length + (answerThink ? 1 : 0) <= 1) {
+        // A plain answer: its thinking pill is one line already.
+        procParts.forEach(function (x) { out.push(x); });
+        keptParts.forEach(function (x) { out.push(x); });
+        if (answer >= 0) {
+          if (answerThink) out.push(thinkPart(answer));
+          out.push(answerPart(answer, foot));
+        } else if (foot) out.push(footPart(ti, foot));
+        return;
+      }
+      if (answerThink) procParts.push(thinkPart(answer));
+      var key = 'f' + ti;
+      var sig = 'f' + procParts.length + (openKeys[key] ? 'o' : '') + procParts.map(function (p) { return p.key + p.sig; }).join(',');
+      out.push({
+        key: key, sig: sig, build: function () {
+          return foldRow(key, tools, messages, thoughts, procParts.map(function (p) { return p.build(); }));
+        }
+      });
+      keptParts.forEach(function (x) { out.push(x); });
+      if (answer >= 0) out.push(answerPart(answer, foot));
+      else if (foot) out.push(footPart(ti, foot));
+    }
+
+    function thinkPart(i) {
+      var e = entries[i];
+      return { key: 'k' + i, sig: 'd' + (openKeys['k' + i] ? 'o' : ''), build: function () { return thinkRow('k' + i, e.think, false, 0); } };
+    }
+
+    function footPart(ti, foot) {
+      return { key: 'ft' + ti, sig: foot, build: function () { var r = el('div', 'dv-row'); r.appendChild(el('div', 'dv-foot-note', foot)); return r; } };
+    }
+
+    function answerPart(i, foot) {
+      var e = entries[i];
+      return { key: 'r' + i, sig: 'a' + (foot || ''), build: function () { return replyRow(e, e.plain || e.text, false, true, foot); } };
+    }
+
+    // ── Dock ──
+    function renderDock() {
+      var todos = null, goal = null, running = false;
+      var n = 0;
+      while (n < plan.beats.length && plan.beats[n].start <= now) {
+        var e = entries[n];
+        if (e.type === 'turn') { todos = null; if (!turnClosed(n)) running = true; }
+        else if (e.type === 'todos') todos = e.items;
+        else if (e.type === 'goal') goal = e.text ? e : null;
+        n++;
+      }
+      var sig = JSON.stringify([todos, goal && goal.text, goal && goal.phase, running, todoOpen]);
+      if (dock.dataset.sig === sig) return;
+      dock.dataset.sig = sig;
+      dock.textContent = '';
+      dock.hidden = !(todos && todos.length) && !goal;
+      if (todos && todos.length) {
+        var done = todos.filter(function (t) { return t.status === 'completed'; }).length;
+        var cur = todos.filter(function (t) { return t.status === 'in_progress'; })[0] || todos.filter(function (t) { return t.status !== 'completed'; })[0];
+        var row = el('div', 'dv-dock-row');
+        row.setAttribute('role', 'button');
+        row.tabIndex = 0;
+        var g = el('span', 'dv-glyph');
+        g.style.background = 'var(--dv-t6)';
+        g.style.color = 'var(--dv-o6)';
+        g.appendChild(icon('plan'));
+        row.appendChild(g);
+        row.appendChild(el('b', null, done + '/' + todos.length));
+        row.appendChild(el('span', 'dv-detail', done === todos.length ? tr('allDone') : ((running && cur.status === 'in_progress') ? tr('now') : tr('next')) + cur.text));
+        row.appendChild(icon('chevron', 'dv-chev'));
+        row.addEventListener('click', function () { todoOpen = !todoOpen; renderDock(); });
+        dock.appendChild(row);
+        if (todoOpen) {
+          var ul = el('ul', 'dv-todos');
+          todos.forEach(function (t) {
+            ul.appendChild(el('li', t.status === 'completed' ? 'dv-done' : t.status === 'in_progress' ? 'dv-now' : null, t.text));
+          });
+          dock.appendChild(ul);
+        }
+      }
+      if (goal) {
+        var gr = el('div', 'dv-dock-row');
+        var gg = el('span', 'dv-glyph');
+        gg.style.background = 'var(--dv-t5)';
+        gg.style.color = 'var(--dv-o5)';
+        gg.appendChild(icon('flag'));
+        gr.appendChild(gg);
+        gr.appendChild(el('b', null, tr('goal')));
+        gr.appendChild(el('span', 'dv-detail', goal.text.replace(/\s+/g, ' ')));
+        var phase = { paused: tr('paused'), blocked: tr('blocked'), complete: tr('achieved') }[goal.phase];
+        if (phase) gr.appendChild(el('span', 'dv-state' + (goal.phase === 'blocked' ? ' dv-bad' : ''), phase));
+        dock.appendChild(gr);
+      }
+    }
+
+    function render() {
+      var want = model();
+      var keep = {};
+      var prev = null;
+      want.forEach(function (w) {
+        keep[w.key] = 1;
+        var have = rows[w.key];
+        if (!have || have.sig !== w.sig) {
+          var node = w.build();
+          if (!animate || have) node.classList.add('dv-quiet');
+          if (have) list.replaceChild(node, have.el);
+          rows[w.key] = have = { el: node, sig: w.sig };
+        }
+        var next = prev ? prev.nextSibling : list.firstChild;
+        if (next !== have.el) list.insertBefore(have.el, next);
+        prev = have.el;
+      });
+      Object.keys(rows).forEach(function (k) {
+        if (!keep[k]) { if (rows[k].el.parentNode) rows[k].el.parentNode.removeChild(rows[k].el); delete rows[k]; }
+      });
+      renderDock();
+      setClock();
+      if (follow) window.scrollTo(0, document.documentElement.scrollHeight);
+    }
+
+    function tick(ts) {
+      raf = 0;
+      if (!playing) return;
+      var dt = lastTick ? Math.min(250, ts - lastTick) : 16;
+      lastTick = ts;
+      now = Math.min(duration, now + dt * speed);
+      animate = true;
+      render();
+      if (now >= duration) { playing = false; setPlayIcon(); return; }
+      raf = requestAnimationFrame(tick);
+    }
+
+    function play() {
+      if (now >= duration) { now = 0; follow = true; window.scrollTo(0, 0); }
+      playing = true;
+      lastTick = 0;
+      setPlayIcon();
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+
+    function pause() {
+      playing = false;
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      setPlayIcon();
+    }
+
+    function seekTo(ms) {
+      now = clamp(ms, 0, duration);
+      animate = false;
+      render();
+      setPlayIcon();
+    }
+
+    function showAll() {
+      pause();
+      follow = false;
+      seekTo(duration);
+      setPlayIcon();
+    }
+
+    playBtn.addEventListener('click', function () { if (playing) pause(); else play(); });
+    speedBtn.addEventListener('click', function () {
+      speed = speed === 1 ? 2 : speed === 2 ? 4 : 1;
+      speedBtn.textContent = speed + '×';
+    });
+    seek.addEventListener('input', function () { follow = true; seekTo(Number(seek.value)); });
+    allBtn.addEventListener('click', function () { showAll(); window.scrollTo(0, 0); });
+    window.addEventListener('scroll', function () {
+      var gapPx = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+      follow = gapPx < 80;
+    }, { passive: true });
+    function onKey(ev) {
+      if (ev.target && /INPUT|TEXTAREA|BUTTON|A/.test(ev.target.tagName)) return;
+      if (ev.key === ' ') { ev.preventDefault(); if (playing) pause(); else play(); }
+    }
+    document.addEventListener('keydown', onKey);
+
+    setPlayIcon();
+    render();
+    if (opts.autoplay !== false && duration > 0) setTimeout(play, 500);
+    else if (duration <= 0) showAll();
+
+    return {
+      play: play, pause: pause, seek: seekTo, showAll: showAll,
+      get time() { return now; }, get duration() { return duration; },
+      destroy: function () { pause(); document.removeEventListener('keydown', onKey); host.textContent = ''; }
+    };
+  }
+
+  function lightbox(url) {
+    var box = el('div', 'dv-lightbox');
+    var im = el('img');
+    im.src = url;
+    im.alt = '';
+    box.appendChild(im);
+    box.addEventListener('click', function () { box.remove(); });
+    document.addEventListener('keydown', function esc(ev) { if (ev.key === 'Escape') { box.remove(); document.removeEventListener('keydown', esc); } });
+    (document.querySelector('.dv') || document.body).appendChild(box);
+  }
+
+
+  function fileName(title) {
+    var base = textPrefix(String(title || tr('chat')).replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').trim(), 40) || tr('chat');
+    return base + '.dshgo';
+  }
+
+  function card(host, heading, text, button) {
+    host.textContent = '';
+    var page = el('div', 'dv');
+    var c = el('section', 'dv-open-card');
+    c.appendChild(el('h1', null, heading));
+    if (text) c.appendChild(el('p', null, text));
+    if (button) c.appendChild(button);
+    page.appendChild(c);
+    host.appendChild(page);
+    return c;
+  }
+
+  /** 「查看对话」: pick a `.dshgo` file or drop one anywhere on the page. */
+  function opener(host, opts) {
+    opts = opts || {};
+    var input = el('input');
+    input.type = 'file';
+    input.accept = '.dshgo,application/vnd.dshgo+json,application/json';
+    input.hidden = true;
+    var pick = el('button', 'dv-btn dv-primary', tr('pickFile'));
+    pick.type = 'button';
+    pick.addEventListener('click', function () { input.click(); });
+    var c = card(host, tr('viewChat'), tr('pickHint'), pick);
+    c.appendChild(input);
+    var error = el('p', 'dv-error');
+    error.hidden = true;
+    c.appendChild(error);
+    async function take(file) {
+      if (!file) return;
+      if (file.size > 32 * 1024 * 1024) { error.textContent = tr('fileTooLarge'); error.hidden = false; return; }
+      try {
+        var text = await file.text();
+        var opened = await openFile(text);
+        mount(host, opened.conversation, { assets: opened.assets, fileText: text, download: opts.download });
+        document.title = opened.conversation.title + ' · dsh-go';
+        detachDrop();
+      } catch (e) {
+        error.textContent = errorText(e);
+        error.hidden = false;
+      }
+    }
+    input.addEventListener('change', function () { take(input.files && input.files[0]); });
+    var shade = null;
+    var depth = 0;
+    function enter(ev) { ev.preventDefault(); depth++; if (!shade) { shade = el('div', 'dv-drop', tr('drop')); host.firstChild.appendChild(shade); } }
+    function over(ev) { ev.preventDefault(); }
+    function leave() { depth = Math.max(0, depth - 1); if (!depth && shade) { shade.remove(); shade = null; } }
+    function drop(ev) {
+      ev.preventDefault();
+      depth = 0;
+      if (shade) { shade.remove(); shade = null; }
+      take(ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]);
+    }
+    function detachDrop() {
+      document.removeEventListener('dragenter', enter);
+      document.removeEventListener('dragover', over);
+      document.removeEventListener('dragleave', leave);
+      document.removeEventListener('drop', drop);
+    }
+    document.addEventListener('dragenter', enter);
+    document.addEventListener('dragover', over);
+    document.addEventListener('dragleave', leave);
+    document.addEventListener('drop', drop);
+  }
+
+  /** Starts whichever page this is: the file inside it (the exported page),
+   *  a hosted link, or the file opener. */
+  async function boot(host) {
+    host = host || document.getElementById('dv-root');
+    var data = document.getElementById('dshgo-data');
+    var embedded = data ? data.textContent.trim() : '';
+    try {
+      // The exported page has the file here; the template's own marker is
+      // split so filling it in can't touch this line.
+      if (embedded && embedded !== '__DSHGO_' + 'DATA__') {
+        var opened = await openFile(embedded, { trust: true });
+        mount(host, opened.conversation, { assets: opened.assets, fileText: embedded });
+        return;
+      }
+      var path = /\/c\/([A-Za-z0-9]{6,32})\/?$/.exec(location.pathname);
+      if (path) {
+        document.title = tr('viewerTitle');
+        var key = new URLSearchParams(location.hash.replace(/^#/, '')).get('k');
+        if (!key) throw new Error('key');
+        card(host, tr('opening'), null, null);
+        var hosted = await openHosted(path[1], key);
+        document.title = hosted.conversation.title + ' · dsh-go';
+        mount(host, hosted.conversation, {
+          assets: hosted.assets,
+          fileText: hosted.fileText,
+          // The app opens the same link (the key stays in the fragment).
+          appLink: 'dshgo://' + location.host + location.pathname + location.hash
+        });
+        return;
+      }
+      document.title = tr('viewerTitle');
+      opener(host);
+    } catch (e) {
+      var dl = el('a', 'dv-btn dv-secondary', tr('download'));
+      dl.href = 'https://github.com/ccch1mneyyy/dsh-go/releases/latest';
+      dl.rel = 'noopener';
+      card(host, errorText(e), null, dl);
+    }
+  }
+
+  /** An error's short text. */
+  function errorText(e) {
+    var m = String(e && e.message);
+    return m === 'newer' ? tr('errorNewer')
+      : m === 'browser' ? tr('errorBrowser')
+      : m === 'kind' ? tr('errorKind')
+      : m === 'gone' ? tr('errorGone')
+      : m === 'network' ? tr('errorNetwork')
+      : m === 'key' ? tr('errorKey')
+      : tr('errorFormat');
+  }
+
+  root.DshgoViewer = {
+    decodeCode: decodeCode,
+    readEnvelope: readEnvelope,
+    readConversation: readConversation,
+    readAssets: readAssets,
+    openFile: openFile,
+    decryptHosted: decryptHosted,
+    openHosted: openHosted,
+    opener: opener,
+    boot: boot,
+    timeline: timeline,
+    mount: mount,
+    markdown: markdown,
+    errorText: errorText,
+    PACE: PACE
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+DshgoViewer.boot();
+</script>
+</body>
+</html>
