@@ -52,12 +52,22 @@
       </section>
 
       <div class="post-filter" role="group" aria-label="筛选">
-        <button type="button" data-f="all" aria-pressed="true">全部<small>23</small></button>
+        <button type="button" data-f="all" aria-pressed="true">全部<small>24</small></button>
         <button type="button" data-f="post" aria-pressed="false">文章<small>16</small></button>
         <button type="button" data-f="site" aria-pressed="false">站点更新<small>7</small></button>
+        <button type="button" data-f="dsh" aria-pressed="false">dsh-go<small>1</small></button>
       </div>
 
       <section class="timeline">
+        <article data-kind="dsh">
+          <time datetime="2026-12-02">2026-12-02</time>
+          <div>
+            <p class="post-cat">dsh-go</p>
+            <h2>华为ICT省赛网络赛道真题与视频检索</h2>
+            <p>DSH Go 对话记录：网络赛道真题与讲解视频的检索整理。</p>
+            <a href="dsh-go/huawei-ict-network.html">阅读全文</a>
+          </div>
+        </article>
         <article data-kind="post">
           <time datetime="2026-11-23">2026-11-23</time>
           <div>
@@ -286,7 +296,7 @@
       function fromHash() {
         var h = decodeURIComponent(location.hash.slice(1));
         if (h.indexOf("c=") === 0) apply("all", h.slice(2));
-        else apply(h === "post" || h === "site" ? h : "all");
+        else apply(h === "post" || h === "site" || h === "dsh" ? h : "all");
       }
       bs.forEach(function (b) {
         b.addEventListener("click", function () {
