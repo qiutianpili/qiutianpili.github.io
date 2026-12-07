@@ -263,6 +263,47 @@
       .x-am p { margin: 0; color: var(--text-secondary); font-size: var(--size-small); }
       .x-am .links { margin: 0; }
       @media (max-width: 599px) { .x-am { grid-template-columns: auto minmax(0, 1fr); } .x-am .links { grid-column: 1 / -1; } }
+
+      /* Liquid glass cards (2026-12-07): transparent frosted glass over the line background */
+      :root {
+        --lg-bg: light-dark(rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.05));
+        --lg-bg-hover: light-dark(rgb(255 255 255 / 0.26), rgb(255 255 255 / 0.09));
+        --lg-edge: light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.14));
+        --lg-hi: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.22));
+        --lg-lo: light-dark(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.04));
+        --lg-sh: light-dark(rgb(31 38 135 / 0.08), rgb(0 0 0 / 0.35));
+        --lg-sh-hover: light-dark(rgb(31 38 135 / 0.13), rgb(0 0 0 / 0.45));
+        --lg-blur: blur(14px) saturate(1.8);
+      }
+      .x-am, #posts .cards > .x-post, .x-work, .foot nav a, #music .btn, #posts .btn, #projects .btn {
+        position: relative;
+        isolation: isolate;
+        background: var(--lg-bg);
+        -webkit-backdrop-filter: var(--lg-blur);
+        backdrop-filter: var(--lg-blur);
+        border: 1px solid var(--lg-edge);
+        box-shadow: inset 0 1px 0 var(--lg-hi), inset 0 -1px 0 var(--lg-lo), 0 8px 32px var(--lg-sh);
+        transition: background 300ms var(--ease-out), box-shadow 300ms var(--ease-out), transform 300ms var(--ease-out);
+      }
+      .x-am::after, #posts .cards > .x-post::after, .x-work::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        pointer-events: none;
+        background: linear-gradient(135deg, light-dark(rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.08)) 0%, transparent 38%, transparent 70%, light-dark(rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.03)) 100%);
+      }
+      .x-am:hover, #posts .cards > .x-post:hover, .x-work:hover, .foot nav a:hover, #music .btn:hover, #posts .btn:hover, #projects .btn:hover {
+        background: var(--lg-bg-hover);
+        box-shadow: inset 0 1px 0 var(--lg-hi), inset 0 -1px 0 var(--lg-lo), 0 12px 40px var(--lg-sh-hover);
+      }
+      .x-work::before { opacity: 0.45; }
+      .x-work:hover::before { opacity: 0.75; }
+      .x-work__icon { background: light-dark(rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.08)); border-color: var(--lg-edge); }
+      @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        .x-am, #posts .cards > .x-post, .x-work, .foot nav a, #music .btn, #posts .btn, #projects .btn { background: var(--mat-agent); }
+      }
     </style>
     <link rel="canonical" href="https://20610728.xyz/">
   <meta property="og:type" content="website">
