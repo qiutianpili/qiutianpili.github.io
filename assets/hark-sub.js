@@ -16,8 +16,12 @@
   if (!/^\/ns(\/|$)/.test(location.pathname) && !doc.querySelector("link[href*='liquid-glass.css']")) {
     var lg = doc.createElement("link");
     lg.rel = "stylesheet";
-    lg.href = "/assets/liquid-glass.css?v=2612072150";
+    lg.href = "/assets/liquid-glass.css?v=2612072200";
     (doc.head || root).appendChild(lg);
+    var gt = doc.createElement("script");
+    gt.src = "/assets/glass-tilt.js?v=2612072200";
+    gt.defer = true;
+    (doc.head || root).appendChild(gt);
   }
 
   if (opt.noTheme === undefined) {

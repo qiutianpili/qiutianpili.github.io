@@ -119,6 +119,22 @@ header.x-bar .x-brand__mark { width: 40px; height: 40px; }
 .hs-panel { left: auto !important; right: 10px !important; transform: translateX(calc(100% + 20px)) !important; }
 .hs-open .hs-panel { transform: none !important; }
 
+/* ---- press + tilt on hover (driven by /assets/glass-tilt.js) ---- */
+.lg-tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(0.975) !important;
+  transition: transform 140ms ease-out, background-color 300ms ease, box-shadow 300ms ease !important;
+  background-image:
+    radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.1)), transparent 65%),
+    var(--lg-grad) !important;
+  box-shadow: inset 0 1px 0 var(--lg-hi), inset 0 -1px 0 var(--lg-lo), 0 4px 16px var(--lg-sh-hover) !important;
+  will-change: transform;
+}
+.lg-tilt.lg-press {
+  transform: perspective(900px) rotateX(calc(var(--rx, 0deg) * 1.4)) rotateY(calc(var(--ry, 0deg) * 1.4)) scale(0.95) !important;
+  box-shadow: inset 0 1px 0 var(--lg-hi), inset 0 -1px 0 var(--lg-lo), 0 2px 8px var(--lg-sh-hover) !important;
+}
+@media (prefers-reduced-motion: reduce) { .lg-tilt, .lg-tilt.lg-press { transform: none !important; } }
+
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .x-am, .x-work, .cards > div, .x-bar .x-pill, .home-fab, .post-card, .tool-card, .resource-card, .friend-card,
   .doc .link-grid a.tile, .doc .card-row > div { background-color: var(--mat-agent) !important; }

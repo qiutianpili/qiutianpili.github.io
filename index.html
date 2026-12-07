@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="assets/fonts/geist.css" />
     <link rel="stylesheet" href="hark.css" />
     <link rel="stylesheet" href="hark-hero.css" />
-    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612072150" />
+    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612072200" />
     <style>
       /* Floating header: three separate glass pills with gaps between them */
       .x-bar {
@@ -505,22 +505,9 @@
           items.forEach(function (el) { io.observe(el); });
         }
 
-        if (reduce || !window.matchMedia("(hover: hover)").matches) return;
-        [].slice.call(document.querySelectorAll(".x-work")).forEach(function (card) {
-          card.addEventListener("pointermove", function (ev) {
-            var r = card.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
-            card.style.setProperty("--mx", x * 100 + "%");
-            card.style.setProperty("--my", y * 100 + "%");
-            card.style.setProperty("--ry", (x - 0.5) * 6 + "deg");
-            card.style.setProperty("--rx", (0.5 - y) * 6 + "deg");
-          });
-          card.addEventListener("pointerleave", function () {
-            card.style.removeProperty("--rx");
-            card.style.removeProperty("--ry");
-          });
-        });
       })();
     </script>
+    <script src="/assets/glass-tilt.js?v=2612072200" defer></script>
     <script src="/assets/inapp-guide.js?v=2610242330" defer></script>
 </body>
 </html>
