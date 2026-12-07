@@ -414,7 +414,7 @@
     run: function (v) { pos(v.w); need(v.e); var ml = v.w * 33 + v.e / 30 * 350; return { big: ["每日建议饮水", f(ml / 1000, 1) + " L"], kv: [["约合 250 ml 杯", f(ml / 250, 0) + " 杯"]], note: "《中国居民膳食指南》建议成人每天饮水 1.5–1.7 L，天热或运动多时适当增加。" }; } });
 
   /* ======================= 数学计算 ======================= */
-  add({ cat: "math", id: "standard", name: "常规 / 科学计算器", desc: "加减乘除、三角、对数、阶乘，支持键盘输入", href: "/hark/calculator.html", fields: [], run: function () {} });
+  add({ cat: "math", id: "standard", name: "常规 / 科学计算器", desc: "加减乘除、三角、对数、阶乘，支持键盘输入", href: "/proj/calculator.html", fields: [], run: function () {} });
 
   add({ cat: "math", id: "percentage", name: "百分比计算器", desc: "求百分之几、占比、变化率、增减后的值", kw: "百分数 涨幅",
     fields: [

@@ -486,7 +486,7 @@
     } });
 
   /* ======================= 生活实用 ======================= */
-  add({ cat: "life", id: "kinship-title", name: "亲戚称呼计算器", desc: "爸爸的妈妈的弟弟叫什么？一键算出称呼", kw: "亲戚 称呼 过年", href: "/hark/calculator.html", fields: [], run: function () {} });
+  add({ cat: "life", id: "kinship-title", name: "亲戚称呼计算器", desc: "爸爸的妈妈的弟弟叫什么？一键算出称呼", kw: "亲戚 称呼 过年", href: "/proj/calculator.html", fields: [], run: function () {} });
 
   add({ cat: "life", id: "pet-age", name: "猫狗年龄换算", desc: "猫咪、狗狗年龄相当于人类几岁", kw: "猫 狗 宠物 年龄",
     fields: [{ k: "p", l: "宠物", t: "sel", o: ["猫", "小型犬", "中型犬", "大型犬"] }, { k: "a", l: "宠物年龄", u: "岁", v: 3 }],
