@@ -46,6 +46,8 @@
   background-color: var(--lg-bg-hover) !important;
   box-shadow: var(--lg-shadow-hover) !important;
 }
+/* hero Now button: glass like Any Music, but no shadow (user 2026-12-07) */
+.hero .callout .btn, .hero .callout .btn:hover { box-shadow: none !important; }
 /* the coloured glow inside project cards stays, softer */
 .x-work::before { opacity: 0.45; }
 .x-work:hover::before { opacity: 0.75; }
