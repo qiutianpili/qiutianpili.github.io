@@ -27,7 +27,7 @@
 .post-card, .tool-card, .resource-card, .friend-card, .empty-state, .profile-panel,
 .cx-card, .feature-card, .mode-card, .sv-card, .x-card, .calc,
 /* ---- navigation ---- */
-.x-bar .x-pill, .home-fab, .foot nav a,
+.x-bar .x-pill, .home-fab, .foot nav a, .x-search__box,
 /* ---- homepage section buttons ---- */
 #music .btn, #posts .btn, #projects .btn {
   background-color: var(--lg-bg) !important;
@@ -115,6 +115,12 @@ header.x-bar .x-brand__mark { width: 40px; height: 40px; }
   header.x-bar { gap: 6px; }
   header.x-bar .x-links a { min-height: 34px; }
 }
+/* keep page content clear of the right dock (and the home button under it) */
+body { padding-right: calc(env(safe-area-inset-right, 0px) + 76px) !important; }
+@media (max-width: 760px) {
+  body { padding-right: calc(env(safe-area-inset-right, 0px) + 66px) !important; }
+  body { --gutter: 8px; } /* the dock gutter already gives breathing room */
+}
 /* side panel slides in from the right, next to the dock */
 .hs-panel { left: auto !important; right: 10px !important; transform: translateX(calc(100% + 20px)) !important; }
 .hs-open .hs-panel { transform: none !important; }
@@ -140,5 +146,6 @@ header.x-bar .x-brand__mark { width: 40px; height: 40px; }
   .doc .link-grid a.tile, .doc .card-row > div { background-color: var(--mat-agent) !important; }
 }
 @media print {
-  header.x-bar { display: none !important; }
+  header.x-bar, .x-search { display: none !important; }
+  body { padding: 0 !important; }
 }

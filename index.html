@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="assets/fonts/geist.css" />
     <link rel="stylesheet" href="hark.css" />
     <link rel="stylesheet" href="hark-hero.css" />
-    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612072200" />
+    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612072230" />
     <style>
       /* Floating header: three separate glass pills with gaps between them */
       .x-bar {
@@ -113,13 +113,17 @@
 
 
       /* Site search */
-      .x-search { position: relative; max-width: 560px; margin-top: 4px; }
-      .x-search__box { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 8px 0 18px; border-radius: var(--r-pill); border: 1px solid var(--stroke-primary); background: var(--fill-primary-on); color: var(--text-secondary); transition: box-shadow var(--dur-quick) ease; }
+      /* search dock: round button on the left edge, expands into a box on focus */
+      body:has(#siteSearch) { padding-left: calc(env(safe-area-inset-left, 0px) + 76px); }
+      .x-search { position: fixed; z-index: 44; left: calc(env(safe-area-inset-left, 0px) + 14px); top: 50%; transform: translateY(-50%); margin: 0; }
+      .x-search__box { box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 0; width: 50px; height: 50px; padding: 0; border-radius: var(--r-pill); border: 1px solid var(--stroke-primary); background: var(--fill-primary-on); color: var(--text-primary); cursor: pointer; overflow: hidden; transition: width 240ms ease, padding 240ms ease, box-shadow var(--dur-quick) ease; }
+      .x-search.is-open .x-search__box { width: min(380px, calc(100vw - 110px)); padding: 0 8px 0 16px; justify-content: flex-start; gap: 10px; cursor: text; }
       .x-search__box:focus-within { box-shadow: 0 0 0 2px var(--fill-primary); }
       .x-search__box svg { flex: none; }
-      .x-search input { flex: 1; min-width: 0; height: 50px; border: 0; background: transparent; color: var(--text-primary); font: var(--type-body); outline: none; }
+      .x-search input { flex: 0 0 0; width: 0; min-width: 0; opacity: 0; height: 48px; padding: 0; border: 0; background: transparent; color: var(--text-primary); font: var(--type-body); outline: none; }
       .x-search input::-webkit-search-cancel-button { display: none; }
-      .x-search kbd { flex: none; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--stroke-secondary); font: var(--type-caption); color: var(--text-tertiary, var(--text-secondary)); }
+      .x-search.is-open input { flex: 1; opacity: 1; }
+      .x-search kbd { display: none; flex: none; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--stroke-secondary); font: var(--type-caption); color: var(--text-tertiary, var(--text-secondary)); }
       .x-search__pop { position: fixed; z-index: 60; box-sizing: border-box; padding: 8px; border-radius: var(--r-l); border: 1px solid var(--stroke-primary); background: var(--fill-primary-on); box-shadow: var(--hark-shadow, 0 12px 40px rgba(0,0,0,.18)); overflow-y: auto; overscroll-behavior: contain; }
       .x-search__pop p { margin: 4px 10px 6px; font: var(--type-caption); color: var(--text-secondary); }
       .x-search__pop ul { list-style: none; margin: 0; padding: 0; }
@@ -127,7 +131,14 @@
       .x-search__pop a:hover, .x-search__pop a.is-on { background: var(--hover-wash); }
       .x-search__pop b { display: block; font: var(--type-label); }
       .x-search__pop small { display: block; margin-top: 2px; font: var(--type-small); color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      @media (max-width: 760px) { .x-search kbd { display: none; } }
+      @media (min-width: 761px) { .x-search.is-open kbd { display: inline-block; } }
+      @media (max-width: 760px) {
+        body:has(#siteSearch) { padding-left: calc(env(safe-area-inset-left, 0px) + 58px); }
+        .x-search { left: calc(env(safe-area-inset-left, 0px) + 8px); }
+        .x-search__box { width: 44px; height: 44px; }
+        .x-search.is-open .x-search__box { width: calc(100vw - 86px); }
+      }
+      @media (prefers-reduced-motion: reduce) { .x-search__box { transition: none; } }
 
       /* Hero buttons */
       .hero .links { margin-top: 6px; }
@@ -289,6 +300,17 @@
         </nav>
         <button class="x-pill x-theme" id="theme-btn" type="button" aria-label="切换深浅色"></button>
       </header>
+      <div class="x-search" id="siteSearch" role="search">
+        <label class="x-search__box" title="搜索本站（/）">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="ssQ" type="search" placeholder="搜索文章、工具、项目…" aria-label="搜索本站" autocomplete="off" enterkeyhint="search" aria-controls="ssPop" aria-expanded="false">
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+        <div class="x-search__pop" id="ssPop" hidden>
+          <p id="ssHead">最新文章</p>
+          <ul id="ssRes"></ul>
+        </div>
+      </div>
 
       <main class="main">
         <section class="hero">
@@ -296,17 +318,6 @@
             <p class="hero__eyebrow">Personal site</p>
             <h1>把常用工具、记录和小作品整理到一个清爽入口。</h1>
             <p class="hero__sub">这里是秋天霹雳的 GitHub Pages 主页。页面保持静态部署，打开即用，后续可以继续扩展成博客、资源库或作品集。</p>
-            <div class="x-search" id="siteSearch" role="search">
-              <label class="x-search__box">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                <input id="ssQ" type="search" placeholder="搜索文章、工具、项目…" aria-label="搜索本站" autocomplete="off" enterkeyhint="search" aria-controls="ssPop" aria-expanded="false">
-                <kbd aria-hidden="true">/</kbd>
-              </label>
-              <div class="x-search__pop" id="ssPop" hidden>
-                <p id="ssHead">最新文章</p>
-                <ul id="ssRes"></ul>
-              </div>
-            </div>
             <div class="links">
               <a class="btn" href="/posts.html">查看文章</a>
               <a class="btn" href="https://space.bilibili.com/399766872" target="_blank" rel="noopener">Bilibili</a>
@@ -418,9 +429,10 @@
           head.textContent = v ? (rows.length ? "搜索结果" : "") : "最新文章";
           head.hidden = !head.textContent;
           res.innerHTML = SiteSearch.html(rows, v);
-          on = -1; pop.hidden = false; place(); q.setAttribute("aria-expanded", "true");
+          on = -1; pop.hidden = false; place(); setTimeout(place, 260); q.setAttribute("aria-expanded", "true");
         }
-        function hide() { pop.hidden = true; q.setAttribute("aria-expanded", "false"); }
+        function hide() { pop.hidden = true; wrap.classList.remove("is-open"); q.setAttribute("aria-expanded", "false"); }
+        q.addEventListener("focus", function () { wrap.classList.add("is-open"); });
         function mark(n) {
           var a = res.querySelectorAll("a"); if (!a.length) return;
           on = (n + a.length) % a.length;
