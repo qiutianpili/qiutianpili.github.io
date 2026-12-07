@@ -102,7 +102,7 @@
     label();
     if (doc.querySelector("header.x-bar") && !doc.querySelector("script[src*='hark-side.js']")) {
       var sd = doc.createElement("script");
-      sd.src = "/assets/hark-side.js?v=2610101300";
+      sd.src = "/assets/hark-side.js?v=2612072210";
       doc.head.appendChild(sd);
     }
     // interactive line background (skip pages with their own backdrop)

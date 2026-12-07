@@ -13,21 +13,16 @@
       ["/posts.html#c=教程", "教程"],
       ["/posts.html#c=学习资料", "学习资料"],
       ["/posts.html#c=Linux 笔记", "Linux 笔记"],
+      ["/posts.html#dsh", "dsh-go"],
       ["/posts.html#site", "站点更新"]
     ]],
     ["项目", [
       ["/hark/", "全部项目"],
-      ["/calc/", "计算器中心"],
-      ["/hark/#互动小作品", "互动小作品"],
-      ["https://music.20610728.xyz/", "Any Music"],
-      ["/sri/", "性压抑指数测评"]
-    ]],
-    ["资源", [
-      ["/assist.html", "资源中心"],
-      ["/download.html", "下载"],
-      ["/videos/", "视频"],
-      ["/help/main.html", "帮助中心"],
-      ["/friends.html", "友链"]
+      ["/hark/#工具", "工具"],
+      ["/hark/#测评", "测评"],
+      ["/hark/#小作品", "小作品"],
+      ["/hark/#资源", "资源"],
+      ["/hark/#收藏", "收藏"]
     ]]
   ];
 
@@ -89,11 +84,8 @@
   // "本页": what this page holds
   function here() {
     var items = [], title = "本页";
-    if (path === "/") {
-      title = "主页";
-      [["music", "Any Music"], ["posts", "最近文章"], ["projects", "项目"]].forEach(function (s) {
-        if (doc.getElementById(s[0])) items.push(["#" + s[0], s[1], true]);
-      });
+    if (path === "/" || path === "/hark") {
+      return ""; // the site groups already cover these pages
     } else if (path === "/calc" && window.CX && window.CX.cats) {
       title = "计算器分类";
       items.push(["#/", "全部计算器", true]);
