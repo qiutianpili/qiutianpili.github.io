@@ -142,6 +142,7 @@
 
       /* Hero buttons */
       .hero .links { margin-top: 6px; }
+      .hero__sub--hi { font-weight: 600; font-size: clamp(17px, 1.6vw, 20px); margin: 0; }
 
       /* Quick strip */
       .x-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -316,12 +317,8 @@
         <section class="hero">
           <div class="hero__copy">
             <p class="hero__eyebrow">Personal site</p>
-            <h1>把常用工具、记录和小作品整理到一个清爽入口。</h1>
-            <p class="hero__sub">这里是秋天霹雳的 GitHub Pages 主页。页面保持静态部署，打开即用，后续可以继续扩展成博客、资源库或作品集。</p>
-            <div class="links">
-              <a class="btn" href="/posts.html">查看文章</a>
-              <a class="btn" href="https://space.bilibili.com/399766872" target="_blank" rel="noopener">Bilibili</a>
-            </div>
+            <h1>qiutianpili | Blog</h1>
+            <p class="hero__sub hero__sub--hi">Welcome!</p>
           </div>
           <aside class="callout" aria-label="Now">
             <p class="callout__head"><span class="chip chip--solid">Now</span></p>
@@ -455,7 +452,7 @@
     </script>
     <script src="hark.js"></script>
     <script src="/assets/hark-side.js?v=2612072210"></script>
-    <script src="/assets/line-field.js?v=2611302150"></script>
+    <script src="/assets/rainbow-fluid.js?v=2612072250"></script>
     <script>
       (function () {
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
