@@ -142,6 +142,9 @@
 
       /* Hero buttons */
       .hero .links { margin-top: 6px; }
+      .head__row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+      .head__row h2 { margin: 0; }
+      .head__row .btn { flex: none; }
       .hero__sub--hi { font-weight: 600; font-size: clamp(17px, 1.6vw, 20px); margin: 0; }
 
       /* Quick strip */
@@ -342,7 +345,7 @@
         <section class="section" id="posts">
           <div class="head x-reveal">
             <p class="head__eyebrow">最近文章</p>
-            <h2>最近更新的教程和资料。</h2>
+            <div class="head__row"><h2>最近更新的教程和资料。</h2><a class="btn" href="/posts.html">更多文章</a></div>
           </div>
           <div class="cards">
             <div class="x-post x-reveal">
@@ -364,13 +367,12 @@
               <div class="links"><a class="btn" href="dryitem/uninstall-wsl-completely.html">阅读</a></div>
             </div>
           </div>
-          <div class="links x-reveal"><a class="btn" href="/posts.html">更多文章</a></div>
         </section>
 
         <section class="section" id="projects">
           <div class="head x-reveal">
             <p class="head__eyebrow">项目</p>
-            <h2>工具、小作品和资源，一个入口。</h2>
+            <div class="head__row"><h2>工具、小作品和资源，一个入口。</h2><a class="btn" href="/hark/">全部项目</a></div>
           </div>
           <div class="x-works">
             <a class="x-work x-work--sun x-reveal" href="/calc/">
@@ -394,7 +396,6 @@
               <span class="x-work__go" aria-hidden="true">↗</span>
             </a>
           </div>
-          <div class="links x-reveal"><a class="btn" href="/hark/">全部项目</a></div>
         </section>
       </main>
 
