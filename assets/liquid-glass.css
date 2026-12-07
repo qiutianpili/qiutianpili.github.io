@@ -65,17 +65,35 @@
   box-shadow: inset 0 1px 0 var(--lg-hi), 0 20px 60px var(--lg-sh-hover) !important;
 }
 
-/* ---- navigation on the right edge ---- */
-header.x-bar .x-links {
-  position: fixed;
+/* ---- side dock: every header control stacked on the right edge (iPhone-style side dock) ---- */
+header.x-bar, header.x-bar.hs-on {
+  position: fixed !important;
   z-index: 45;
   top: 50%;
   right: calc(env(safe-area-inset-right, 0px) + 14px);
+  left: auto;
   transform: translateY(-50%);
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 0 !important;
+  width: auto;
+  max-height: calc(100vh - 24px);
+  pointer-events: none;
+}
+header.x-bar > * { flex: none; margin: 0 !important; }
+header.x-bar .hs-btn { order: 1; }
+header.x-bar .x-brand { order: 2; display: grid !important; place-items: center; padding: 4px !important; }
+header.x-bar .x-brand__text { display: none !important; }
+header.x-bar .x-links { order: 3; }
+header.x-bar .x-theme { order: 4; }
+header.x-bar .x-links {
+  position: static;
   flex-direction: column;
   gap: 4px;
   max-width: none;
-  max-height: calc(100vh - 160px);
+  max-height: calc(100vh - 260px);
   overflow-x: hidden;
   overflow-y: auto;
   padding: 6px;
@@ -83,19 +101,28 @@ header.x-bar .x-links {
   justify-self: auto;
 }
 header.x-bar .x-links a { justify-content: center; min-height: 44px; padding: 0 14px; }
-header.x-bar .x-theme { grid-column: -2 / -1; justify-self: end; }
+header.x-bar .hs-btn, header.x-bar .x-theme { width: 50px !important; height: 50px !important; }
+header.x-bar .x-brand__mark { width: 40px; height: 40px; }
 @media (max-width: 760px) {
-  header.x-bar .x-links { right: calc(env(safe-area-inset-right, 0px) + 8px); padding: 4px; gap: 2px; border-radius: 22px; }
-  header.x-bar .x-links a { min-height: 42px; padding: 0 10px; font-size: 13px; }
+  header.x-bar, header.x-bar.hs-on { right: calc(env(safe-area-inset-right, 0px) + 8px); gap: 8px; }
+  header.x-bar .hs-btn, header.x-bar .x-theme { width: 44px !important; height: 44px !important; }
+  header.x-bar .x-brand__mark { width: 34px; height: 34px; }
+  header.x-bar .x-links { padding: 4px; gap: 2px; border-radius: 22px; }
+  header.x-bar .x-links a { min-height: 40px; padding: 0 9px; font-size: 13px; }
 }
-@media (max-height: 420px) and (orientation: landscape) {
-  header.x-bar .x-links { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 78px); transform: none; }
+@media (max-height: 520px) {
+  header.x-bar .x-brand { display: none !important; }
+  header.x-bar { gap: 6px; }
+  header.x-bar .x-links a { min-height: 34px; }
 }
+/* side panel slides in from the right, next to the dock */
+.hs-panel { left: auto !important; right: 10px !important; transform: translateX(calc(100% + 20px)) !important; }
+.hs-open .hs-panel { transform: none !important; }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .x-am, .x-work, .cards > div, .x-bar .x-pill, .home-fab, .post-card, .tool-card, .resource-card, .friend-card,
   .doc .link-grid a.tile, .doc .card-row > div { background-color: var(--mat-agent) !important; }
 }
 @media print {
-  header.x-bar .x-links { position: static; transform: none; flex-direction: row; }
+  header.x-bar { display: none !important; }
 }

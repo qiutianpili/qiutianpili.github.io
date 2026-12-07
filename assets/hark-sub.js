@@ -16,7 +16,7 @@
   if (!/^\/ns(\/|$)/.test(location.pathname) && !doc.querySelector("link[href*='liquid-glass.css']")) {
     var lg = doc.createElement("link");
     lg.rel = "stylesheet";
-    lg.href = "/assets/liquid-glass.css?v=2612072140";
+    lg.href = "/assets/liquid-glass.css?v=2612072150";
     (doc.head || root).appendChild(lg);
   }
 
