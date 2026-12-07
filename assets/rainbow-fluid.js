@@ -1,6 +1,6 @@
-/* Rainbow fluid background for 20610728.xyz (homepage).
-   A fixed canvas at z-index -1: soft rainbow colour fields drift, swirl and slowly shift hue,
-   and one extra field follows the pointer. Rendered tiny and blurred, so it is cheap.
+/* Rainbow fluid layer for the homepage hero card (20610728.xyz).
+   A canvas inside .hero, under its scrim, at 25% opacity: soft rainbow colour fields drift,
+   swirl and slowly shift hue, and one extra field follows the pointer over the card. Rendered tiny and blurred, so it is cheap.
    Follows the site theme (data-theme / system); still frame under prefers-reduced-motion;
    pauses on hidden tabs. */
 (function () {
@@ -17,14 +17,12 @@
   var st = doc.createElement("style");
   st.id = "rainbow-fluid-css";
   st.textContent =
-    "#rainbow-fluid{position:fixed;inset:-8%;width:116%;height:116%;z-index:-1;pointer-events:none;" +
-    "filter:blur(28px) saturate(1.15);transform:translateZ(0)}" +
-    "html{background:#f4f2fa}html[data-theme=dark]{background:#0c0b12}" +
-    "@media (prefers-color-scheme:dark){html:not([data-theme=light]){background:#0c0b12}}" +
-    "body{background:transparent!important}";
+    "#rainbow-fluid{position:absolute;inset:-12%;width:124%;height:124%;z-index:-2;pointer-events:none;" +
+    "opacity:.25;filter:blur(22px) saturate(1.15);transform:translateZ(0)}";
   doc.head.appendChild(st);
 
-  var ctx = cv.getContext("2d", { alpha: false });
+  var ctx = cv.getContext("2d");
+  var host = null;
   var W = 0, H = 0, t = Math.random() * 100, last = 0, running = false;
   var px = 0.5, py = 0.4, tx = 0.5, ty = 0.4, pAmp = 0, pTarget = 0;
 
@@ -44,8 +42,9 @@
     return th === "dark" || (th !== "light" && mqDark.matches);
   }
   function resize() {
-    W = Math.max(24, Math.ceil(innerWidth * 1.16 / SCALE));
-    H = Math.max(24, Math.ceil(innerHeight * 1.16 / SCALE));
+    var r = host.getBoundingClientRect();
+    W = Math.max(24, Math.ceil(r.width * 1.24 / SCALE));
+    H = Math.max(24, Math.ceil(r.height * 1.24 / SCALE));
     cv.width = W; cv.height = H;
     draw();
   }
@@ -61,9 +60,7 @@
   function draw() {
     if (!W) return;
     var d = dark(), m = Math.max(W, H), shift = t * 9;
-    ctx.globalCompositeOperation = "source-over";
-    ctx.fillStyle = d ? "#0c0b12" : "#f6f4fb";
-    ctx.fillRect(0, 0, W, H);
+    ctx.clearRect(0, 0, W, H);
     ctx.globalCompositeOperation = "source-over";
     for (var i = 0; i < F.length; i++) {
       var f = F[i];
@@ -93,14 +90,17 @@
   }
   function stop() { running = false; }
 
-  addEventListener("pointermove", function (e) {
-    if (e.pointerType === "touch") return;
-    tx = (e.clientX + innerWidth * 0.08) / (innerWidth * 1.16);
-    ty = (e.clientY + innerHeight * 0.08) / (innerHeight * 1.16);
-    pTarget = 1;
-  }, { passive: true });
-  doc.addEventListener("pointerleave", function () { pTarget = 0; });
-  addEventListener("resize", resize);
+  function bind() {
+    host.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      var r = host.getBoundingClientRect();
+      tx = (e.clientX - r.left + r.width * 0.12) / (r.width * 1.24);
+      ty = (e.clientY - r.top + r.height * 0.12) / (r.height * 1.24);
+      pTarget = 1;
+    }, { passive: true });
+    host.addEventListener("pointerleave", function () { pTarget = 0; });
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(host); else addEventListener("resize", resize);
+  }
   doc.addEventListener("visibilitychange", function () { doc.hidden ? stop() : start(); });
   var re = function () { draw(); };
   (mqDark.addEventListener ? mqDark.addEventListener("change", re) : mqDark.addListener(re));
@@ -108,6 +108,11 @@
   new MutationObserver(re).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   (mqCalm.addEventListener ? mqCalm.addEventListener("change", function () { stop(); start(); }) : 0);
 
-  function mount() { doc.body.insertBefore(cv, doc.body.firstChild); resize(); start(); }
+  function mount() {
+    host = doc.querySelector(".hero");
+    if (!host) return;
+    host.insertBefore(cv, host.firstChild);
+    bind(); resize(); start();
+  }
   if (doc.body) mount(); else doc.addEventListener("DOMContentLoaded", mount);
 })();
