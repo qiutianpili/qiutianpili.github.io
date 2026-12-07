@@ -201,12 +201,11 @@ img, video { height: auto; }
   transition: box-shadow 300ms var(--ease-out), transform var(--dur-quick) var(--ease-out);
 }
 .doc .link-grid a.tile::after {
-  content: "\2197";
+  content: "\2192";
   position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
   color: var(--text-secondary);
   transition: transform var(--dur-quick) var(--ease-out);
 }
-.doc .link-grid a.tile[href$=".html"]::after, .doc .link-grid a.tile[data-local]::after { content: "\2192"; }
 .doc .link-grid a.tile:hover { box-shadow: var(--hark-shadow); transform: translateY(-2px); }
 .doc .link-grid a.tile:hover::after { color: var(--text-primary); }
 .doc .tile b { display: block; font: var(--type-body-strong); }

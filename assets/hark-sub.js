@@ -56,13 +56,13 @@
 
   // One navigation for the whole site. Every static .hark-bar nav is rewritten to this list,
   // so editing it here updates every page (the homepage copies it by hand in index.html).
-  var NAV = [["/", "首页"], ["/posts.html", "文章"], ["/hark/", "项目"]];
+  var NAV = [["/", "首页"], ["/posts.html", "文章"], ["/proj/", "项目"]];
   // which nav item a page belongs to
   function section(p) {
     if (p === "/") return "/";
     if (p === "/404") return "";
     if (/^\/(posts|dryitem\/|linux\/|claude-deepseek-apikey|mgtest)/.test(p)) return "/posts.html";
-    return "/hark/";
+    return "/proj/";
   }
   var sec = section(path);
   function navHTML() {
@@ -102,7 +102,7 @@
     label();
     if (doc.querySelector("header.x-bar") && !doc.querySelector("script[src*='hark-side.js']")) {
       var sd = doc.createElement("script");
-      sd.src = "/assets/hark-side.js?v=2612072210";
+      sd.src = "/assets/hark-side.js?v=2612072300";
       doc.head.appendChild(sd);
     }
     // interactive line background (skip pages with their own backdrop)

@@ -17,12 +17,12 @@
       ["/posts.html#site", "站点更新"]
     ]],
     ["项目", [
-      ["/hark/", "全部项目"],
-      ["/hark/#工具", "工具"],
-      ["/hark/#测评", "测评"],
-      ["/hark/#小作品", "小作品"],
-      ["/hark/#资源", "资源"],
-      ["/hark/#收藏", "收藏"]
+      ["/proj/", "全部项目"],
+      ["/proj/#工具", "工具"],
+      ["/proj/#测评", "测评"],
+      ["/proj/#小作品", "小作品"],
+      ["/proj/#资源", "资源"],
+      ["/proj/#收藏", "收藏"]
     ]]
   ];
 
@@ -84,7 +84,7 @@
   // "本页": what this page holds
   function here() {
     var items = [], title = "本页";
-    if (path === "/" || path === "/hark") {
+    if (path === "/" || path === "/proj" || path === "/hark") {
       return ""; // the site groups already cover these pages
     } else if (path === "/calc" && window.CX && window.CX.cats) {
       title = "计算器分类";
