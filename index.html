@@ -133,10 +133,11 @@
       .x-search__pop small { display: block; margin-top: 2px; font: var(--type-small); color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       @media (min-width: 761px) { .x-search.is-open kbd { display: inline-block; } }
       @media (max-width: 760px) {
-        body:has(#siteSearch) { padding-left: calc(env(safe-area-inset-left, 0px) + 58px); }
-        .x-search { left: calc(env(safe-area-inset-left, 0px) + 8px); }
-        .x-search__box { width: 44px; height: 44px; }
-        .x-search.is-open .x-search__box { width: calc(100vw - 86px); }
+        /* phones: search sits at the top of the right dock column, so the left edge gives its room back to content */
+        body:has(#siteSearch) { padding-left: 0; }
+        .x-search { left: auto; right: calc(env(safe-area-inset-right, 0px) + 13px); top: calc(env(safe-area-inset-top, 0px) + 10px); transform: none; }
+        .x-search__box { width: 44px; height: 44px; margin-left: auto; }
+        .x-search.is-open .x-search__box { width: calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); }
       }
       @media (prefers-reduced-motion: reduce) { .x-search__box { transition: none; } }
 
