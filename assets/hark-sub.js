@@ -12,6 +12,14 @@
   var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : { matches: false };
   var KEY = "hark-theme";
 
+  // liquid glass cards + right-edge navigation, every page except /ns/
+  if (!/^\/ns(\/|$)/.test(location.pathname) && !doc.querySelector("link[href*='liquid-glass.css']")) {
+    var lg = doc.createElement("link");
+    lg.rel = "stylesheet";
+    lg.href = "/assets/liquid-glass.css?v=2612072140";
+    (doc.head || root).appendChild(lg);
+  }
+
   if (opt.noTheme === undefined) {
     try {
       var saved = localStorage.getItem(KEY);

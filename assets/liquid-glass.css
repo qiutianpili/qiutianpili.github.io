@@ -1,0 +1,101 @@
+/* Liquid glass for 20610728.xyz (2026-12-07).
+   Transparent frosted cards and navigation over the line background, site-wide.
+   Loaded by index.html directly and injected by hark-sub.js on every other page (not /ns/).
+   Also moves the top navigation (.x-links) to a vertical pill on the right edge.
+   light-dark() only takes colours, so shadows use colour variables. */
+:root {
+  --lg-bg: light-dark(rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.05));
+  --lg-bg-hover: light-dark(rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.09));
+  --lg-bg-strong: light-dark(rgb(255 255 255 / 0.42), rgb(40 40 44 / 0.42));
+  --lg-sheen: light-dark(rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.07));
+  --lg-sheen-2: light-dark(rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.03));
+  --lg-edge: light-dark(rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.14));
+  --lg-hi: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.22));
+  --lg-lo: light-dark(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.04));
+  --lg-sh: light-dark(rgb(31 38 135 / 0.08), rgb(0 0 0 / 0.35));
+  --lg-sh-hover: light-dark(rgb(31 38 135 / 0.14), rgb(0 0 0 / 0.45));
+  --lg-blur: blur(14px) saturate(1.8);
+  --lg-grad: linear-gradient(135deg, var(--lg-sheen) 0%, transparent 38%, transparent 70%, var(--lg-sheen-2) 100%);
+  --lg-shadow: inset 0 1px 0 var(--lg-hi), inset 0 -1px 0 var(--lg-lo), 0 8px 32px var(--lg-sh);
+  --lg-shadow-hover: inset 0 1px 0 var(--lg-hi), inset 0 -1px 0 var(--lg-lo), 0 12px 40px var(--lg-sh-hover);
+}
+
+/* ---- cards ---- */
+.x-am, #posts .cards > .x-post, .x-work, .x-tile, .hero > .callout,
+.cards > div, .step__panel,
+.doc .card-row > div, .doc .link-grid a.tile,
+.post-card, .tool-card, .resource-card, .friend-card, .empty-state, .profile-panel,
+.cx-card, .feature-card, .mode-card, .sv-card, .x-card, .calc,
+/* ---- navigation ---- */
+.x-bar .x-pill, .home-fab, .foot nav a,
+/* ---- homepage section buttons ---- */
+#music .btn, #posts .btn, #projects .btn {
+  background-color: var(--lg-bg) !important;
+  background-image: var(--lg-grad) !important;
+  -webkit-backdrop-filter: var(--lg-blur) !important;
+  backdrop-filter: var(--lg-blur) !important;
+  border: 1px solid var(--lg-edge) !important;
+  box-shadow: var(--lg-shadow) !important;
+  transition: background-color 300ms ease, box-shadow 300ms ease, transform 300ms ease;
+}
+.x-am:hover, #posts .cards > .x-post:hover, .x-work:hover, .x-tile:hover,
+.doc .link-grid a.tile:hover, .post-card:hover, .tool-card:hover, .resource-card:hover, .friend-card:hover,
+.cx-card:hover, .feature-card:hover, .mode-card:hover, .sv-card:hover, .x-card:hover,
+.x-bar .x-pill:hover, .home-fab:hover, .foot nav a:hover,
+#music .btn:hover, #posts .btn:hover, #projects .btn:hover {
+  background-color: var(--lg-bg-hover) !important;
+  box-shadow: var(--lg-shadow-hover) !important;
+}
+/* the coloured glow inside project cards stays, softer */
+.x-work::before { opacity: 0.45; }
+.x-work:hover::before { opacity: 0.75; }
+.x-work__icon, .tile__icon { background: light-dark(rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.08)) !important; border-color: var(--lg-edge) !important; }
+
+/* active nav item and brand mark stay solid for contrast */
+.x-bar .x-links a[aria-current="page"], .x-bar .x-links a[aria-current="true"] { background: var(--fill-primary); color: var(--text-primary-on); }
+:root a.home-fab, :root a.home-fab:link, :root a.home-fab:visited { color: var(--text-primary) !important; }
+
+/* side panel: glass, a little denser so the list stays readable */
+.hs-panel {
+  background-color: var(--lg-bg-strong) !important;
+  background-image: var(--lg-grad) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.8) !important;
+  backdrop-filter: blur(24px) saturate(1.8) !important;
+  border: 1px solid var(--lg-edge) !important;
+  box-shadow: inset 0 1px 0 var(--lg-hi), 0 20px 60px var(--lg-sh-hover) !important;
+}
+
+/* ---- navigation on the right edge ---- */
+header.x-bar .x-links {
+  position: fixed;
+  z-index: 45;
+  top: 50%;
+  right: calc(env(safe-area-inset-right, 0px) + 14px);
+  transform: translateY(-50%);
+  flex-direction: column;
+  gap: 4px;
+  max-width: none;
+  max-height: calc(100vh - 160px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 26px;
+  justify-self: auto;
+}
+header.x-bar .x-links a { justify-content: center; min-height: 44px; padding: 0 14px; }
+header.x-bar .x-theme { grid-column: -2 / -1; justify-self: end; }
+@media (max-width: 760px) {
+  header.x-bar .x-links { right: calc(env(safe-area-inset-right, 0px) + 8px); padding: 4px; gap: 2px; border-radius: 22px; }
+  header.x-bar .x-links a { min-height: 42px; padding: 0 10px; font-size: 13px; }
+}
+@media (max-height: 420px) and (orientation: landscape) {
+  header.x-bar .x-links { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 78px); transform: none; }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .x-am, .x-work, .cards > div, .x-bar .x-pill, .home-fab, .post-card, .tool-card, .resource-card, .friend-card,
+  .doc .link-grid a.tile, .doc .card-row > div { background-color: var(--mat-agent) !important; }
+}
+@media print {
+  header.x-bar .x-links { position: static; transform: none; flex-direction: row; }
+}
