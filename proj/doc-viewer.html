@@ -210,10 +210,11 @@
           msg("正在打开…");
           try {
             if (it.kind === "docx") {
-              await need("jszip.min.js"); await need("docx-preview.min.js?v=2612082330");
+              await need("jszip.min.js"); await need("docx-preview.min.js?v=2612090100");
               const box = document.createElement("div"); box.className = "x-docx";
               await window.docx.renderAsync(it.file, box, null, { inWrapper: true, ignoreLastRenderedPageBreak: true, breakPages: true, experimental: true });
               if (id !== renderId) return;
+              sanitize(box);
               view.innerHTML = ""; view.appendChild(box);
             } else if (it.kind === "sheet") {
               await need("xlsx.full.min.js");
@@ -441,9 +442,81 @@
         $("demoBtn").onclick = () => Promise.all(["sample.docx", "sample.xlsx"].map((n) => fetch("doc-samples/" + n).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => new File([b], "示例" + n.slice(6), { type: b.type }))))
           .then(add).catch(() => toast("示例文件加载失败"));
 
+        // ---- 链接安全：文档里的链接只放行 http(s)、mailto 和页内 #锚点 ----
+        // docx 的外部超链接会被 docx-preview 原样写进 a.href；javascript:/data:/vbscript:/file: 等一律去掉 href。
+        const XLINK = "http://www.w3.org/1999/xlink";
+        function linkInfo(raw) {
+          if (raw == null) return null;
+          const s = String(raw).trim();
+          if (!s) return null;
+          if (s.charAt(0) === "#") return { anchor: s };
+          let u; try { u = new URL(s, location.href); } catch (e) { return null; }
+          if (u.protocol === "http:" || u.protocol === "https:") {
+            if (u.origin === location.origin && u.pathname === location.pathname && u.search === location.search) return u.hash ? { anchor: u.hash } : null;
+            return { ext: u.href, same: u.origin === location.origin };
+          }
+          if (u.protocol === "mailto:") return { mail: u.href };
+          return null;
+        }
+        const setAttr = (el, k, v) => { if (el.getAttribute(k) !== v) el.setAttribute(k, v); };
+        function fixLink(a) {
+          const raw = a.hasAttribute("href") ? a.getAttribute("href") : a.getAttributeNS(XLINK, "href");
+          if (raw == null) return;
+          const info = linkInfo(raw);
+          if (a.hasAttributeNS(XLINK, "href")) a.removeAttributeNS(XLINK, "href");
+          if (!info) {
+            a.removeAttribute("href"); a.removeAttribute("target");
+            setAttr(a, "data-unsafe-link", ""); setAttr(a, "title", "已移除不安全的链接");
+            return;
+          }
+          if (info.anchor) { setAttr(a, "href", info.anchor); a.removeAttribute("target"); return; }
+          setAttr(a, "href", info.ext || info.mail);
+          setAttr(a, "rel", "noopener noreferrer");
+          if (info.ext && !info.same) setAttr(a, "target", "_blank");
+          else if (!info.ext) a.removeAttribute("target");
+        }
+        function fixFrame(f) {
+          if (f.classList.contains("x-frame")) return; // 本页自己的 PDF 预览
+          if (f.getAttribute("sandbox") !== "") {
+            f.setAttribute("sandbox", "");
+            if (f.hasAttribute("srcdoc")) f.srcdoc = f.getAttribute("srcdoc"); // 重新加载，沙箱才生效
+            else if (f.hasAttribute("src")) f.removeAttribute("src");
+          }
+        }
+        function sanitize(root) {
+          if (!root || !root.querySelectorAll) return;
+          if (root.matches && root.matches("a, area")) fixLink(root);
+          [].forEach.call(root.querySelectorAll("a, area"), fixLink);
+          if (root.matches && root.matches("iframe")) fixFrame(root);
+          [].forEach.call(root.querySelectorAll("iframe"), fixFrame);
+          [].forEach.call(root.querySelectorAll("object, embed, script, base, form"), (x) => x.parentNode && x.parentNode.removeChild(x));
+        }
+        if (window.MutationObserver) {
+          new MutationObserver((recs) => {
+            recs.forEach((r) => {
+              if (r.type === "attributes") { if (r.target.matches && r.target.matches("a, area")) fixLink(r.target); if (r.target.tagName === "IFRAME") fixFrame(r.target); }
+              else [].forEach.call(r.addedNodes, (n) => { if (n.nodeType === 1) sanitize(n); });
+            });
+          }).observe(view, { childList: true, subtree: true, attributes: true, attributeFilter: ["href", "srcdoc", "src", "sandbox"] });
+        }
+        // 兜底：捕获阶段拦截文档区域里任何不安全链接的点击
+        function guardClick(e) {
+          const a = e.target && e.target.closest ? e.target.closest("a, area") : null;
+          if (!a || !view.contains(a)) return;
+          const raw = a.hasAttribute("href") ? a.getAttribute("href") : a.getAttributeNS(XLINK, "href");
+          if (raw == null) return;
+          if (!linkInfo(raw)) { e.preventDefault(); e.stopPropagation(); fixLink(a); toast("已拦截不安全的链接"); }
+          else fixLink(a);
+        }
+        document.addEventListener("click", guardClick, true);
+        document.addEventListener("auxclick", guardClick, true);
+
         // 其他页面（如 NameSearcher 面板）用 window.open 打开本页后，通过 postMessage 把文件传进来：
         //   收到 {type:"doc-viewer:ready"} 后发送 {type:"doc-viewer:file", name, mime, data: ArrayBuffer|Blob}
+        // 只接受本站和 NameSearcher 的来源
+        const MSG_ORIGINS = [location.origin, "https://20610728.xyz", "https://www.20610728.xyz", "https://ns.20610728.xyz", "https://qiutianpili.github.io"];
         addEventListener("message", (e) => {
+          if (MSG_ORIGINS.indexOf(e.origin) < 0) return;
           const d = e.data;
           if (!d || d.type !== "doc-viewer:file" || !(d.data || d.files)) return;
           const files = (Array.isArray(d.files) ? d.files : [d]).filter((x) => x && x.data);
