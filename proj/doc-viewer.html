@@ -514,9 +514,11 @@
         // 其他页面（如 NameSearcher 面板）用 window.open 打开本页后，通过 postMessage 把文件传进来：
         //   收到 {type:"doc-viewer:ready"} 后发送 {type:"doc-viewer:file", name, mime, data: ArrayBuffer|Blob}
         // 只接受本站和 NameSearcher 的来源
-        const MSG_ORIGINS = [location.origin, "https://20610728.xyz", "https://www.20610728.xyz", "https://ns.20610728.xyz", "https://qiutianpili.github.io"];
+        //   AstrBot 面板（astrbot.辜梦雪.top）；在 AstrBot 的沙箱 iframe 里来源是 "null"，只认打开/嵌入本页的那个窗口
+        const MSG_ORIGINS = [location.origin, "https://20610728.xyz", "https://www.20610728.xyz", "https://ns.20610728.xyz", "https://qiutianpili.github.io", "https://astrbot.xn--10v144fl2e.top"];
         addEventListener("message", (e) => {
-          if (MSG_ORIGINS.indexOf(e.origin) < 0) return;
+          const fromHost = !!e.source && (e.source === window.opener || (window.parent !== window && e.source === window.parent));
+          if (MSG_ORIGINS.indexOf(e.origin) < 0 && !(e.origin === "null" && fromHost)) return;
           const d = e.data;
           if (!d || d.type !== "doc-viewer:file" || !(d.data || d.files)) return;
           const files = (Array.isArray(d.files) ? d.files : [d]).filter((x) => x && x.data);
