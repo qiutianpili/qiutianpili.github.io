@@ -114,8 +114,27 @@ header.x-bar .x-brand__mark { width: 40px; height: 40px; }
 }
 @media (max-height: 520px) {
   header.x-bar .x-brand { display: none !important; }
-  header.x-bar { gap: 6px; }
+  header.x-bar, header.x-bar.hs-on { gap: 6px; }
+  header.x-bar .x-links { max-height: none; overflow: visible; }
   header.x-bar .x-links a { min-height: 34px; }
+}
+/* very short viewports (page zoom 400%+ on desktop, landscape phones): the dock
+   turns into one compact row in the top-right corner so every control stays visible */
+@media (max-height: 360px) {
+  header.x-bar, header.x-bar.hs-on {
+    top: calc(env(safe-area-inset-top, 0px) + 6px);
+    right: calc(env(safe-area-inset-right, 0px) + 6px);
+    transform: none;
+    flex-direction: row;
+    gap: 4px;
+    max-height: none;
+    max-width: calc(100vw - 12px);
+  }
+  header.x-bar .x-links { flex-direction: row; padding: 3px; gap: 0; border-radius: 18px; overflow: visible; }
+  header.x-bar .x-links a { min-height: 28px; padding: 0 7px; font-size: 12px; }
+  header.x-bar .hs-btn, header.x-bar .x-theme { width: 34px !important; height: 34px !important; }
+  header.x-bar .hs-btn svg, header.x-bar .x-theme svg { width: 16px; height: 16px; }
+  body { padding-right: 0 !important; padding-top: 44px !important; }
 }
 /* keep page content clear of the right dock (and the home button under it) */
 body { padding-right: calc(env(safe-area-inset-right, 0px) + 76px) !important; }

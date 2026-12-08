@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="assets/fonts/geist.css" />
     <link rel="stylesheet" href="hark.css" />
     <link rel="stylesheet" href="hark-hero.css" />
-    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612072245" />
+    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082100" />
     <style>
       /* Floating header: three separate glass pills with gaps between them */
       .x-bar {
@@ -143,6 +143,14 @@
         .x-search { left: auto; right: calc(env(safe-area-inset-right, 0px) + 13px); top: calc(env(safe-area-inset-top, 0px) + 10px); transform: none; }
         .x-search__box { width: 44px; height: 44px; margin-left: auto; }
         .x-search.is-open .x-search__box { width: calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); }
+      }
+      /* very short viewports (zoom 400%+): dock becomes a top-right row, so search moves to the top-left corner */
+      @media (max-height: 360px) {
+        .x-search { left: calc(env(safe-area-inset-left, 0px) + 6px); right: auto; top: calc(env(safe-area-inset-top, 0px) + 6px); transform: none; }
+        .x-search__box { width: 34px; height: 34px; margin-left: 0; }
+        .x-search input { height: 32px; }
+        .x-search.is-open .x-search__box { width: calc(100vw - 12px); }
+        body:has(#siteSearch) { padding-left: 0; }
       }
       @media (prefers-reduced-motion: reduce) { .x-search__box { transition: none; } }
 
