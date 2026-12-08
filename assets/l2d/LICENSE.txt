@@ -19,3 +19,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+Model: Hakurei Reimu (models/reimu/), Live2D model from the mobile game
+Touhou Cannonball (東方キャノンボール), (c) 上海アリス幻樂団 / Aniplex / Quatro A.
+Taken from the community archive github.com/n0099/TouhouCannonBall-Live2d-Models.
+Used non-commercially as a fan work; all rights belong to their owners.

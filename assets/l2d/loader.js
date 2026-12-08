@@ -32,16 +32,17 @@
 
   function start() {
     var s = document.createElement("script");
-    s.src = BASE + "l2d-widget.min.js?v=2612082140";
+    s.src = BASE + "l2d-widget.min.js?v=2612082150";
     s.async = true;
-    s.onload = function () {
+    s.onload = create;
+    function create() {
       if (!window.L2D_WIDGET) return;
       var w = window.L2D_WIDGET.createWidget({
         model: {
-          path: BASE + "models/cat-black/model.json",
+          path: BASE + "models/reimu/reimu.model3.json",
           scale: 1,
           tips: {
-            welcomeMessage: ["欢迎来到秋天霹雳的小站～", "你好呀，随便逛逛吧！"],
+            welcomeMessage: ["欢迎来到秋天霹雳的小站～", "博丽神社欢迎你～"],
             messages: ["累了就休息一下吧", "记得喝水哦", "点右侧的菜单可以找到全部文章和项目", "看到喜欢的工具可以收藏起来～"],
             duration: 4000,
             interval: 9000
@@ -62,7 +63,7 @@
       if (get() && w && w.sleep) {
         setTimeout(function () { w.sleep(); watchWake(); }, 50);
       }
-    };
+    }
     document.head.appendChild(s);
   }
 

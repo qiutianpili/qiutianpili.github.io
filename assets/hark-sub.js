@@ -42,7 +42,7 @@
   // Live2D desk pet (desktop only; the loader itself bails out on phones)
   if (!/^\/(ns|sri)(\/|$)/.test(location.pathname) && !doc.querySelector("script[src*='l2d/loader.js']")) {
     var l2 = doc.createElement("script");
-    l2.src = "/assets/l2d/loader.js?v=2612082140";
+    l2.src = "/assets/l2d/loader.js?v=2612082150";
     l2.defer = true;
     (doc.head || root).appendChild(l2);
   }
