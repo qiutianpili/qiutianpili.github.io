@@ -29,7 +29,7 @@
 /* ---- navigation ---- */
 .x-bar .x-pill, .home-fab, .foot nav a, .x-search__box,
 /* ---- homepage section buttons ---- */
-#cloud .btn, #music .btn, #posts .btn, #projects .btn, .hero .callout .btn {
+#cloud .btn, #posts .btn, #projects .btn, .hero .callout .btn {
   background-color: var(--lg-bg) !important;
   background-image: var(--lg-grad) !important;
   -webkit-backdrop-filter: var(--lg-blur) !important;
@@ -42,7 +42,7 @@
 .doc .link-grid a.tile:hover, .post-card:hover, .tool-card:hover, .resource-card:hover, .friend-card:hover,
 .cx-card:hover, .feature-card:hover, .mode-card:hover, .sv-card:hover, .x-card:hover,
 .x-bar .x-pill:hover, .home-fab:hover, .foot nav a:hover,
-#cloud .btn:hover, #music .btn:hover, #posts .btn:hover, #projects .btn:hover, .hero .callout .btn:hover {
+#cloud .btn:hover, #posts .btn:hover, #projects .btn:hover, .hero .callout .btn:hover {
   background-color: var(--lg-bg-hover) !important;
   box-shadow: var(--lg-shadow-hover) !important;
 }

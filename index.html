@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="assets/fonts/geist.css" />
     <link rel="stylesheet" href="hark.css" />
     <link rel="stylesheet" href="hark-hero.css" />
-    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082230" />
+    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082235" />
     <style>
       /* Floating header: three separate glass pills with gaps between them */
       .x-bar {
@@ -294,6 +294,7 @@
       .x-am .links { margin: 0; }
       .x-am__icon--mono { box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / 0), rgb(255 255 255 / 0.16)), 0 4px 14px rgb(0 0 0 / 0.22); }
       #cloud { display: grid; gap: 12px; }
+      #cloud > * + * { margin-top: 0; }
       @media (max-width: 599px) { .x-am { grid-template-columns: auto minmax(0, 1fr); } .x-am .links { grid-column: 1 / -1; } }
 
     </style>
@@ -365,9 +366,6 @@
             </div>
             <div class="links"><a class="btn" href="https://pic.20610728.xyz/" target="_blank" rel="noopener">打开小图床</a></div>
           </div>
-        </section>
-
-        <section class="section" id="music">
           <div class="x-am x-reveal">
             <img class="x-am__icon" src="assets/anymusic.png" alt="" width="56" height="56">
             <div>
