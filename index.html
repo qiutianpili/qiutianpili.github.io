@@ -2,6 +2,7 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
+<script src="/assets/legacy.js?v=2612082330"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>秋天霹雳 | 个人主页</title>
     <meta name="description" content="秋天霹雳的个人主页，收集文章、工具、下载和日常项目。" />
@@ -12,10 +13,10 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
     <link rel="stylesheet" href="assets/fonts/geist.css" />
-    <link rel="stylesheet" href="hark.css" />
-    <link rel="stylesheet" href="hark-hero.css" />
-    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082235" />
-    <style>
+    <link rel="stylesheet" href="hark.css?v=2612082330" />
+    <link rel="stylesheet" href="hark-hero.css?v=2612082330" />
+    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082330" />
+    <style>:root{--ldL:initial;--ldD: ;}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ldL: ;--ldD:initial;}}:root[data-theme="dark"]{--ldL: ;--ldD:initial;}
       /* Floating header: three separate glass pills with gaps between them */
       .x-bar {
         position: sticky;
@@ -100,6 +101,7 @@
         width: 16px; height: 16px;
         border-radius: 50%;
         box-shadow: inset 0 0 0 1.5px currentColor;
+        background: linear-gradient(to right, var(--ldL, currentColor) var(--ldD, transparent) 50%, var(--ldL, transparent) var(--ldD, currentColor) 50%);
         background: linear-gradient(to right, light-dark(currentColor, transparent) 50%, light-dark(transparent, currentColor) 50%);
       }
       .section, .hero, .x-strip { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 84px); }
@@ -120,9 +122,13 @@
       /* Site search */
       /* search dock: round button on the left edge, expands into a box on focus */
       body:has(#siteSearch) { padding-left: calc(env(safe-area-inset-left, 0px) + 76px); }
+      @supports not (color: light-dark(#000, #fff)) {
+        body.lg-search { padding-left: calc(env(safe-area-inset-left, 0px) + 76px);
+        }
+}
       .x-search { position: fixed; z-index: 44; left: calc(env(safe-area-inset-left, 0px) + 14px); top: 50%; transform: translateY(-50%); margin: 0; }
       .x-search__box { box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 0; width: 50px; height: 50px; padding: 0; border-radius: var(--r-pill); border: 1px solid var(--stroke-primary); background: var(--fill-primary-on); color: var(--text-primary); cursor: pointer; overflow: hidden; transition: width 240ms ease, padding 240ms ease, box-shadow var(--dur-quick) ease; }
-      .x-search.is-open .x-search__box { width: min(380px, calc(100vw - 110px)); padding: 0 8px 0 16px; justify-content: flex-start; gap: 10px; cursor: text; }
+      .x-search.is-open .x-search__box { width: 380px; width: min(380px, calc(100vw - 110px)); padding: 0 8px 0 16px; justify-content: flex-start; gap: 10px; cursor: text; }
       .x-search__box:focus-within { box-shadow: 0 0 0 2px var(--fill-primary); }
       .x-search__box svg { flex: none; }
       .x-search input { flex: 0 0 0; width: 0; min-width: 0; opacity: 0; height: 48px; padding: 0; border: 0; background: transparent; color: var(--text-primary); font: var(--type-body); outline: none; }
@@ -140,6 +146,10 @@
       @media (max-width: 760px) {
         /* phones: search sits at the top of the right dock column, so the left edge gives its room back to content */
         body:has(#siteSearch) { padding-left: 0; }
+        @supports not (color: light-dark(#000, #fff)) {
+                body.lg-search { padding-left: 0;
+                }
+        }
         .x-search { left: auto; right: calc(env(safe-area-inset-right, 0px) + 13px); top: calc(env(safe-area-inset-top, 0px) + 10px); transform: none; }
         .x-search__box { width: 44px; height: 44px; margin-left: auto; }
         .x-search.is-open .x-search__box { width: calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); }
@@ -151,6 +161,10 @@
         .x-search input { height: 32px; }
         .x-search.is-open .x-search__box { width: calc(100vw - 12px); }
         body:has(#siteSearch) { padding-left: 0; }
+        @supports not (color: light-dark(#000, #fff)) {
+                body.lg-search { padding-left: 0;
+                }
+        }
       }
       @media (prefers-reduced-motion: reduce) { .x-search__box { transition: none; } }
 
@@ -159,7 +173,7 @@
       .head__row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
       .head__row h2 { margin: 0; }
       .head__row .btn { flex: none; }
-      .hero__sub--hi { font-weight: 600; font-size: clamp(17px, 1.6vw, 20px); margin: 0; }
+      .hero__sub--hi { font-weight: 600; font-size: 20px; font-size: clamp(17px, 1.6vw, 20px); margin: 0; }
 
       /* Quick strip */
       .x-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -207,6 +221,10 @@
       .x-work::before {
         content: "";
         position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
         inset: 0;
         z-index: -1;
         background:
@@ -253,7 +271,8 @@
         opacity: 0;
         transition: transform var(--dur-quick) var(--ease-out), opacity var(--dur-quick) ease;
       }
-      .x-work:hover .x-work__go, .x-work:focus-visible .x-work__go { transform: scale(1); opacity: 1; }
+      .x-work:hover .x-work__go { transform: scale(1); opacity: 1; }
+      .x-work:focus-visible .x-work__go { transform: scale(1); opacity: 1; }
       @keyframes x-bob { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-6px) rotate(6deg); } }
       @media (max-width: 760px) {
         .x-works { grid-template-columns: minmax(0, 1fr); }
@@ -292,7 +311,7 @@
       .x-am h3 { margin: 0 0 4px; font-size: var(--size-title); }
       .x-am p { margin: 0; color: var(--text-secondary); font-size: var(--size-small); }
       .x-am .links { margin: 0; }
-      .x-am__icon--mono { box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / 0), rgb(255 255 255 / 0.16)), 0 4px 14px rgb(0 0 0 / 0.22); }
+      .x-am__icon--mono { box-shadow: 0 0 0 1px var(--ldL, rgb(0 0 0 / 0)) var(--ldD, rgb(255 255 255 / 0.16)), 0 4px 14px rgb(0 0 0 / 0.22); box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / 0), rgb(255 255 255 / 0.16)), 0 4px 14px rgb(0 0 0 / 0.22); }
       #cloud { display: grid; gap: 12px; }
       #cloud > * + * { margin-top: 0; }
       @media (max-width: 599px) { .x-am { grid-template-columns: auto minmax(0, 1fr); } .x-am .links { grid-column: 1 / -1; } }
@@ -486,10 +505,10 @@
       })();
     </script>
     <script src="hark.js"></script>
-    <script src="/assets/l2d/loader.js?v=2612082150" defer></script>
-    <script src="/assets/hark-side.js?v=2612072300"></script>
-    <script src="/assets/line-field.js?v=2611302150"></script>
-    <script src="/assets/rainbow-fluid.js?v=2612072300"></script>
+    <script src="/assets/l2d/loader.js?v=2612082330" defer></script>
+    <script src="/assets/hark-side.js?v=2612082330"></script>
+    <script src="/assets/line-field.js?v=2612082330"></script>
+    <script src="/assets/rainbow-fluid.js?v=2612082330"></script>
     <script>
       (function () {
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -554,6 +573,6 @@
       })();
     </script>
     <script src="/assets/glass-tilt.js?v=2612072200" defer></script>
-    <script src="/assets/inapp-guide.js?v=2610242330" defer></script>
+    <script src="/assets/inapp-guide.js?v=2612082330" defer></script>
 </body>
 </html>

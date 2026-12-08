@@ -2,16 +2,17 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
+<script src="/assets/legacy.js?v=2612082330"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Miku 甩葱舞</title>
   <meta name="description" content="跟着 Ievan Polkka 一起甩葱的 Miku 互动小作品。">
-    <link rel="stylesheet" href="hark.css" />
-    <link rel="stylesheet" href="hark-hero.css" />
+    <link rel="stylesheet" href="hark.css?v=2612082330" />
+    <link rel="stylesheet" href="hark-hero.css?v=2612082330" />
     <style>
-      .x-app{position:fixed;inset:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;background:linear-gradient(160deg,#39c5bb 0%,#8fd6e0 45%,#f7a8c8 100%);font-family:var(--sans)}
-      .x-title{margin:max(16px,env(safe-area-inset-top)) 0 0;font:var(--type-title);color:#0b3b38;text-shadow:0 1px 10px rgba(255,255,255,.6);z-index:2}
+      .x-app{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;background:linear-gradient(160deg,#39c5bb 0%,#8fd6e0 45%,#f7a8c8 100%);font-family:var(--sans)}
+      .x-title{margin:16px 0 0;margin:max(16px,env(safe-area-inset-top)) 0 0;font:var(--type-title);color:#0b3b38;text-shadow:0 1px 10px rgba(255,255,255,.6);z-index:2}
       .x-stage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
-      .x-miku{height:min(100%,120vw);max-height:620px;aspect-ratio:380/430;cursor:pointer;-webkit-tap-highlight-color:transparent}
+      .x-miku{height:100%;height:min(100%,120vw);max-height:620px;aspect-ratio:380/430;cursor:pointer;-webkit-tap-highlight-color:transparent}
       .x-miku svg{width:100%;height:100%;overflow:visible;display:block}
       .x-miku.is-jump{animation:x-jump .8s var(--ease-out)}
       @keyframes x-jump{0%{transform:none}45%{transform:translateY(-22%) rotate(200deg)}100%{transform:translateY(0) rotate(360deg)}}
@@ -20,16 +21,18 @@
       .x-note{position:absolute;bottom:-40px;color:#0b3b38;opacity:0;font-size:28px;pointer-events:none;animation:x-float linear infinite;z-index:0}
       @keyframes x-float{0%{transform:translateY(0) rotate(-10deg);opacity:0}15%{opacity:.8}100%{transform:translateY(-110vh) rotate(20deg);opacity:0}}
       .x-paused .x-note{animation-play-state:paused}
-      .x-start{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;min-height:var(--tap);padding:18px 36px;border:0;border-radius:var(--r-pill);background:var(--fill-primary);color:var(--text-primary-on);font:var(--type-heading);box-shadow:var(--hark-shadow);cursor:pointer;z-index:3}
-      .x-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;margin:0 12px max(14px,env(safe-area-inset-bottom));padding:8px 14px;border-radius:var(--r-l);background:var(--mat-regular);backdrop-filter:var(--hark-blur);-webkit-backdrop-filter:var(--hark-blur);box-shadow:var(--hark-shadow);color:var(--text-primary);z-index:2}
+      .x-start{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;margin:auto;width:max-content;height:max-content;min-height:var(--tap);padding:18px 36px;border:0;border-radius:var(--r-pill);background:var(--fill-primary);color:var(--text-primary-on);font:var(--type-heading);box-shadow:var(--hark-shadow);cursor:pointer;z-index:3}
+      .lg-legacy .x-miku{height:72vh;max-height:620px;width:63.6vh;max-width:100%}
+      .lg-legacy .x-start{top:50%;left:50%;right:auto;bottom:auto;margin:0;height:auto;transform:translate(-50%,-50%);white-space:nowrap}
+      .x-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;margin:0 12px 14px;margin:0 12px max(14px,env(safe-area-inset-bottom));padding:8px 14px;border-radius:var(--r-l);background:var(--mat-regular);backdrop-filter:var(--hark-blur);-webkit-backdrop-filter:var(--hark-blur);box-shadow:var(--hark-shadow);color:var(--text-primary);z-index:2}
       .x-bar .btn{min-height:var(--tap);min-width:80px;justify-content:center}
       .x-speed{display:flex;align-items:center;gap:8px;font:var(--type-label);min-height:var(--tap)}
       .x-speed input{width:130px;height:var(--tap);accent-color:#39c5bb}
       .x-speed output{min-width:3.2em;font-variant-numeric:tabular-nums}
     </style>
-    <link rel="stylesheet" href="/assets/hark-sub.css?v=2612072245" />
-    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082235">
-  <script src="/assets/hark-sub.js?v=2612082235" data-no-theme data-fab="top" defer></script>
+    <link rel="stylesheet" href="/assets/hark-sub.css?v=2612082330" />
+    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082330">
+  <script src="/assets/hark-sub.js?v=2612082330" data-no-theme data-fab="top" defer></script>
     <link rel="canonical" href="https://20610728.xyz/proj/miku.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="秋天霹雳">

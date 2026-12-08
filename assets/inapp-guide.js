@@ -14,7 +14,7 @@
   function css() {
     var s = document.createElement("style");
     s.textContent =
-      ".iag{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);opacity:0;transition:opacity .2s}" +
+      ".iag{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);opacity:0;transition:opacity .2s}" +
       ".iag.on{opacity:1}" +
       ".iag__arw{position:fixed;top:8px;right:14px;width:84px;height:84px;color:#fff}" +
       ".iag__c{width:100%;max-width:420px;margin:0 12px calc(12px + env(safe-area-inset-bottom));background:#15151b;color:#ececf1;border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:24px 20px 18px;font:15px/1.6 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;transform:translateY(16px);transition:transform .2s}" +

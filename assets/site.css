@@ -41,13 +41,17 @@ p { text-wrap: pretty; }
 .page-shell {
   max-width: var(--page-max);
   margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
   padding-inline: var(--gutter);
+  padding-top: 12px;
+  padding-bottom: 24px;
   padding-block: 12px 24px;
 }
-.content-page { max-width: 980px; margin: 0 auto clamp(40px, 6vw, 72px); }
+.content-page { max-width: 980px; margin: 0 auto 72px; margin: 0 auto clamp(40px, 6vw, 72px); }
 
 /* Title block */
-.page-title { margin: clamp(32px, 6vw, 64px) 0 clamp(24px, 3vw, 36px); }
+.page-title { margin: 64px 0 36px; margin: clamp(32px, 6vw, 64px) 0 clamp(24px, 3vw, 36px); }
 .page-title h1 { font: var(--type-display); letter-spacing: -0.01em; margin-bottom: 14px; }
 .page-title p { color: var(--text-secondary); font-size: var(--size-prose); line-height: 1.6; max-width: 62ch; margin: 0; }
 .eyebrow, .tag, .panel-kicker {
@@ -84,7 +88,7 @@ h3 { font: var(--type-body-strong); margin-bottom: 8px; }
 .button.primary:hover { box-shadow: inset 0 0 0 100px var(--hover-wash-primary-on); }
 .button.secondary { background: var(--fill-primary-on); color: var(--text-primary); }
 @media (pointer: coarse), (max-width: 599px) {
-  .button, .inline-links a, .post-card a { min-height: var(--tap); padding-inline: 16px; }
+  .button, .inline-links a, .post-card a { min-height: var(--tap); padding-left: 16px; padding-right: 16px; padding-inline: 16px; }
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .hero-actions.center { justify-content: center; }
@@ -193,12 +197,15 @@ h3 { font: var(--type-body-strong); margin-bottom: 8px; }
 .redirect-page {
   display: grid;
   min-height: calc(100vh - 140px);
+  min-height: calc(100vh - 140px);
   min-height: calc(100dvh - 140px);
   place-items: center;
   padding: 24px 0;
 }
 .empty-state {
+  width: 620px;
   width: min(620px, 100%);
+  padding: 48px;
   padding: clamp(28px, 5vw, 48px);
   text-align: center;
 }

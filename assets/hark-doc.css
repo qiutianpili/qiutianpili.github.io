@@ -18,11 +18,11 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-wrap: break-word;
 }
-body > .hark-bar { margin-bottom: clamp(24px, 4vw, 44px); }
+body > .hark-bar { margin-bottom: 44px; margin-bottom: clamp(24px, 4vw, 44px); }
 
 /* Typography */
 .doc h1, .doc-title { font: var(--type-display); letter-spacing: -0.01em; margin: 0 0 14px; }
-.doc h2 { font: var(--type-title); margin: clamp(40px, 6vw, 60px) 0 14px; padding-top: clamp(22px, 3vw, 30px); border-top: 1px solid var(--stroke-secondary); }
+.doc h2 { font: var(--type-title); margin: 60px 0 14px; margin: clamp(40px, 6vw, 60px) 0 14px; padding-top: 30px; padding-top: clamp(22px, 3vw, 30px); border-top: 1px solid var(--stroke-secondary); }
 .doc h3 { font: var(--type-heading); margin: 28px 0 10px; }
 .doc h4 { font: var(--type-body-strong); font-size: var(--size-prose); margin: 0 0 8px; }
 .doc p { margin: 0 0 14px; }
@@ -31,7 +31,7 @@ body > .hark-bar { margin-bottom: clamp(24px, 4vw, 44px); }
 .doc .lead, .doc .subtitle { color: var(--text-secondary); font: var(--type-lede); font-style: normal; margin: 0; }
 .doc a:not(.btn) { color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--stroke-primary); text-underline-offset: 3px; }
 .doc a:not(.btn):hover { text-decoration-color: currentColor; }
-.doc-head { margin: 0 0 clamp(20px, 3vw, 32px); }
+.doc-head { margin: 0 0 32px; margin: 0 0 clamp(20px, 3vw, 32px); }
 .doc-eyebrow { font: var(--type-label); color: var(--text-secondary); margin: 0 0 12px; }
 
 /* Code */
@@ -88,6 +88,7 @@ img, video { height: auto; }
 }
 .doc .card-row {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 12px;
   margin: 22px 0 28px;
@@ -145,7 +146,7 @@ img, video { height: auto; }
 }
 .hark-word td, .hark-word th { border-color: var(--stroke-primary) !important; }
 .hark-word img { height: auto !important; }
-.hark-word td span, .hark-word th span { font-size: max(13px, 1em) !important; }
+.hark-word td span, .hark-word th span { font-size: 13px !important; font-size: max(13px, 1em) !important; }
 .hark-word td p, .hark-word th p { font-size: 13px; }
 .hark-word body a:not(.home-fab, .hark-bar a) { color: inherit; text-decoration-color: var(--stroke-primary); text-underline-offset: 3px; }
 /* Word code blocks */
@@ -179,6 +180,7 @@ img, video { height: auto; }
 /* Link lists (help / mchack / kiku / works) */
 .doc .link-grid {
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
   gap: 12px;
   margin: 0 0 24px;

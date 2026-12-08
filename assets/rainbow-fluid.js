@@ -17,7 +17,7 @@
   var st = doc.createElement("style");
   st.id = "rainbow-fluid-css";
   st.textContent =
-    "#rainbow-fluid{position:absolute;inset:-12%;width:124%;height:124%;z-index:-2;pointer-events:none;" +
+    "#rainbow-fluid{position:absolute;top:-12%;left:-12%;inset:-12%;width:124%;height:124%;z-index:-2;pointer-events:none;" +
     "opacity:.25;filter:blur(22px) saturate(1.15);transform:translateZ(0)}";
   doc.head.appendChild(st);
 

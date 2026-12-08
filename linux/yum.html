@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+<script src="/assets/legacy.js?v=2612082330"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Linux yum 命令核心指南 | 秋天霹雳</title>
   <meta name="description" content="Linux yum 命令核心指南：安装、更新、查询、仓库与缓存管理。">
@@ -10,15 +11,16 @@
   <link rel="apple-touch-icon" href="/assets/icons/p/package-180.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="../assets/fonts/geist.css" />
-  <link rel="stylesheet" href="/assets/hark-sub.css?v=2612072245">
-  <link rel="stylesheet" href="/assets/hark-doc.css?v=2612072310">
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082235">
-  <script src="/assets/hark-sub.js?v=2612082235"></script>
+  <link rel="stylesheet" href="/assets/hark-sub.css?v=2612082330">
+  <link rel="stylesheet" href="/assets/hark-doc.css?v=2612082330">
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082330">
+  <script src="/assets/hark-sub.js?v=2612082330"></script>
   <style>
-    .container > header { margin: 0 0 clamp(20px, 3vw, 32px); }
+    .container > header { margin: 0 0 32px; margin: 0 0 clamp(20px, 3vw, 32px); }
     .container > p:first-of-type { font-size: var(--size-prose); }
     .feature-section, .mode-section {
       display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
       gap: 12px;
       margin: 22px 0 28px;

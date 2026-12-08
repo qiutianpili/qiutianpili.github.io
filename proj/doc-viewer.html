@@ -2,14 +2,15 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
+<script src="/assets/legacy.js?v=2612082330"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>在线文档查看器</title>
   <meta name="description" content="在线文档查看器：拖入 Word、Excel、PDF、图片、CSV、TXT 文件直接在浏览器里查看，不上传任何文件。">
-    <link rel="stylesheet" href="hark.css" />
-    <link rel="stylesheet" href="hark-hero.css" />
+    <link rel="stylesheet" href="hark.css?v=2612082330" />
+    <link rel="stylesheet" href="hark-hero.css?v=2612082330" />
     <style>
-      html, body { overflow-x: clip; }
-      .x-app { height: calc(100dvh - 52px); min-height: 460px; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; min-width: 0; }
+      html, body { overflow-x: hidden; overflow-x: clip; }
+      .x-app { height: calc(100vh - 52px); height: calc(100dvh - 52px); min-height: 460px; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; min-width: 0; }
       .x-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
       .x-head > * { min-width: 0; }
       .x-head h1 { font: var(--type-heading); margin: 0; margin-right: auto; }
@@ -27,11 +28,11 @@
       .x-cb:hover { background: var(--hover-wash); }
       .x-zoom { font: var(--type-small); font-variant-numeric: tabular-nums; color: var(--text-secondary); min-width: 44px; text-align: center; }
       .x-view { min-height: 0; overflow: auto; position: relative; }
-      .x-drop { position: absolute; inset: 16px; border: 2px dashed var(--stroke-primary); border-radius: var(--r-m); display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; cursor: pointer; padding: 16px; font: var(--type-body-strong); color: var(--text-primary); }
+      .x-drop { position: absolute; top: 16px; right: 16px; bottom: 16px; left: 16px; inset: 16px; border: 2px dashed var(--stroke-primary); border-radius: var(--r-m); display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; cursor: pointer; padding: 16px; font: var(--type-body-strong); color: var(--text-primary); }
       .x-drop small { font: var(--type-small); color: var(--text-secondary); max-width: 34em; }
       .x-drop::before { content: "+"; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font: var(--type-title); background: var(--fill-secondary); }
       body.is-dragging .x-stage { outline: 3px solid var(--fill-system-orange); outline-offset: -3px; }
-      .x-msg { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 24px; font: var(--type-body); color: var(--text-secondary); }
+      .x-msg { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; display: grid; place-content: center; text-align: center; padding: 24px; font: var(--type-body); color: var(--text-secondary); }
       /* docx */
       .x-docx { transform-origin: top center; }
       .x-docx .docx-wrapper { background: transparent !important; padding: 20px 12px !important; }
@@ -40,7 +41,7 @@
       .x-tabs { display: flex; gap: 4px; padding: 6px 8px; overflow-x: auto; border-top: 1px solid var(--stroke-secondary); background: var(--fill-tertiary); scrollbar-width: thin; }
       .x-tabs button { flex: none; height: 32px; padding: 0 12px; border: 1px solid var(--stroke-secondary); border-radius: var(--r-pill); background: transparent; color: var(--text-primary); font: var(--type-small); cursor: pointer; }
       .x-tabs button[aria-selected="true"] { background: var(--fill-primary); color: var(--fill-primary-on, #fff); border-color: transparent; }
-      .x-sheet { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+      .x-sheet { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
       .x-grid { overflow: auto; background: #fff; color: #111; }
       .x-grid table { border-collapse: collapse; font: 13px/1.45 var(--sans, sans-serif); transform-origin: top left; }
       .x-grid th, .x-grid td { border: 1px solid #d9d9d9; padding: 3px 8px; white-space: pre; vertical-align: top; max-width: 420px; overflow: hidden; text-overflow: ellipsis; }
@@ -51,11 +52,11 @@
       .x-grid td.n { text-align: right; font-variant-numeric: tabular-nums; }
       .x-more { padding: 10px; font: var(--type-small); color: #666; }
       /* image */
-      .x-img { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; background-color: var(--fill-tertiary); background-image: linear-gradient(45deg, rgba(128,128,128,.12) 25%, transparent 25%, transparent 75%, rgba(128,128,128,.12) 75%), linear-gradient(45deg, rgba(128,128,128,.12) 25%, transparent 25%, transparent 75%, rgba(128,128,128,.12) 75%); background-size: 20px 20px; background-position: 0 0, 10px 10px; }
+      .x-img { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; background-color: var(--fill-tertiary); background-image: linear-gradient(45deg, rgba(128,128,128,.12) 25%, transparent 25%, transparent 75%, rgba(128,128,128,.12) 75%), linear-gradient(45deg, rgba(128,128,128,.12) 25%, transparent 25%, transparent 75%, rgba(128,128,128,.12) 75%); background-size: 20px 20px; background-position: 0 0, 10px 10px; }
       .x-img.is-grab { cursor: grabbing; }
       .x-img img { position: absolute; left: 0; top: 0; max-width: none; max-height: none; transform-origin: center center; will-change: transform; image-rendering: auto; -webkit-user-drag: none; pointer-events: none; }
       /* pdf / text */
-      .x-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+      .x-frame { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
       .x-text { margin: 0; padding: 20px 24px; min-height: 100%; box-sizing: border-box; background: #fff; color: #111; font: 13px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
       .x-side { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); border: 1px solid var(--stroke-primary); border-radius: var(--r-l); overflow: hidden; }
       .x-side header { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--stroke-secondary); font: var(--type-label); }
@@ -88,9 +89,9 @@
         .x-app, .x-body, .x-stage, .x-view { height: auto !important; overflow: visible !important; border: 0 !important; display: block !important; }
       }
     </style>
-    <link rel="stylesheet" href="/assets/hark-sub.css?v=2612072245" />
-    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082235">
-  <script src="/assets/hark-sub.js?v=2612082235" defer></script>
+    <link rel="stylesheet" href="/assets/hark-sub.css?v=2612082330" />
+    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082330">
+  <script src="/assets/hark-sub.js?v=2612082330" defer></script>
     <link rel="canonical" href="https://20610728.xyz/proj/doc-viewer.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="秋天霹雳">
@@ -209,7 +210,7 @@
           msg("正在打开…");
           try {
             if (it.kind === "docx") {
-              await need("jszip.min.js"); await need("docx-preview.min.js");
+              await need("jszip.min.js"); await need("docx-preview.min.js?v=2612082330");
               const box = document.createElement("div"); box.className = "x-docx";
               await window.docx.renderAsync(it.file, box, null, { inWrapper: true, ignoreLastRenderedPageBreak: true, breakPages: true, experimental: true });
               if (id !== renderId) return;

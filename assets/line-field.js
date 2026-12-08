@@ -14,7 +14,7 @@
   var ctx = cv.getContext("2d");
   cv.setAttribute("aria-hidden", "true");
   cv.className = "line-field";
-  cv.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block";
+  cv.style.cssText = "position:fixed;top:0;left:0;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block";
 
   var mqDark = matchMedia("(prefers-color-scheme: dark)");
   var mqCalm = matchMedia("(prefers-reduced-motion: reduce)");

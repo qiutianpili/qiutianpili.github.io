@@ -13,10 +13,10 @@
   var KEY = "hark-theme";
 
   // liquid glass cards + right-edge navigation, every page except /ns/
-  if (!/^\/ns(\/|$)/.test(location.pathname) && !doc.querySelector("link[href*='liquid-glass.css']")) {
+  if (!/^\/ns(\/|$)/.test(location.pathname) && !doc.querySelector("link[href*='liquid-glass.css?v=2612082330']")) {
     var lg = doc.createElement("link");
     lg.rel = "stylesheet";
-    lg.href = "/assets/liquid-glass.css?v=2612082235";
+    lg.href = "/assets/liquid-glass.css?v=2612082330";
     (doc.head || root).appendChild(lg);
     var gt = doc.createElement("script");
     gt.src = "/assets/glass-tilt.js?v=2612072200";
@@ -40,9 +40,9 @@
   } catch (e) {}
 
   // Live2D desk pet (desktop only; the loader itself bails out on phones)
-  if (!/^\/(ns|sri)(\/|$)/.test(location.pathname) && !doc.querySelector("script[src*='l2d/loader.js']")) {
+  if (!/^\/(ns|sri)(\/|$)/.test(location.pathname) && !doc.querySelector("script[src*='l2d/loader.js?v=2612082330']")) {
     var l2 = doc.createElement("script");
-    l2.src = "/assets/l2d/loader.js?v=2612082150";
+    l2.src = "/assets/l2d/loader.js?v=2612082330";
     l2.defer = true;
     (doc.head || root).appendChild(l2);
   }
@@ -123,15 +123,15 @@
       b.addEventListener("click", toggle);
     });
     label();
-    if (doc.querySelector("header.x-bar") && !doc.querySelector("script[src*='hark-side.js']")) {
+    if (doc.querySelector("header.x-bar") && !doc.querySelector("script[src*='hark-side.js?v=2612082330']")) {
       var sd = doc.createElement("script");
-      sd.src = "/assets/hark-side.js?v=2612072300";
+      sd.src = "/assets/hark-side.js?v=2612082330";
       doc.head.appendChild(sd);
     }
     // interactive line background (skip pages with their own backdrop)
-    if (!/^\/ns(\/|$)/.test(path) && !doc.querySelector("script[src*='line-field.js']")) {
+    if (!/^\/ns(\/|$)/.test(path) && !doc.querySelector("script[src*='line-field.js?v=2612082330']")) {
       var lf = doc.createElement("script");
-      lf.src = "/assets/line-field.js?v=2611302150";
+      lf.src = "/assets/line-field.js?v=2612082330";
       doc.head.appendChild(lf);
     }
     if (!isHome && opt.fab !== "off" && !doc.querySelector(".home-fab")) {

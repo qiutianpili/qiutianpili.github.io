@@ -2,14 +2,15 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
+<script src="/assets/legacy.js?v=2612082330"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>本地音乐播放器</title>
   <meta name="description" content="本地音乐播放器：把 MP3 拖进来直接播放，不上传任何文件。">
-    <link rel="stylesheet" href="hark.css" />
-    <link rel="stylesheet" href="hark-hero.css" />
+    <link rel="stylesheet" href="hark.css?v=2612082330" />
+    <link rel="stylesheet" href="hark-hero.css?v=2612082330" />
     <style>
       html, body { height: 100%; }
-      .x-app { min-height: 100dvh; padding-block: 12px 16px; grid-template-rows: auto 1fr auto; }
+      .x-app { min-height: 100vh; min-height: 100dvh; padding-top: 12px; padding-bottom: 16px; padding-block: 12px 16px; grid-template-rows: auto 1fr auto; }
       .x-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
       .x-top h1 { font: var(--type-heading); margin: 0; flex: 1; }
       .x-note { font: var(--type-caption); color: var(--text-secondary); margin: 0; }
@@ -22,7 +23,7 @@
       .x-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; min-height: 0; }
       .x-card { background: var(--fill-tertiary); border-radius: var(--r-l); padding: 20px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
       .x-now { display: flex; gap: 16px; align-items: center; }
-      .x-cover { width: 120px; aspect-ratio: 1; flex: none; border-radius: var(--r-m); object-fit: cover; background: linear-gradient(135deg, var(--chart-1, #8aa), var(--chart-3, #a8c)); }
+      .x-cover { width: 120px; height: 120px; aspect-ratio: 1; flex: none; border-radius: var(--r-m); object-fit: cover; background: linear-gradient(135deg, var(--chart-1, #8aa), var(--chart-3, #a8c)); }
       .x-meta { min-width: 0; }
       .x-title { font: var(--type-title); margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .x-sub { font: var(--type-body); color: var(--text-secondary); margin: 4px 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -37,7 +38,7 @@
       .x-sel { min-height: var(--tap); border-radius: var(--r-s); border: 1px solid var(--stroke-primary); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-label); padding: 0 10px; }
       .x-listhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
       .x-listhead h2 { font: var(--type-label); color: var(--text-secondary); margin: 0; }
-      .x-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; max-height: 60dvh; display: grid; gap: 2px; }
+      .x-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; max-height: 60vh; max-height: 60dvh; display: grid; gap: 2px; }
       .x-list li { display: flex; align-items: center; gap: 10px; border-radius: var(--r-s); padding-left: 12px; min-height: var(--tap); cursor: pointer; }
       .x-list li:hover { box-shadow: inset 0 0 0 100px var(--hover-wash); }
       .x-list li.is-on { background: var(--fill-primary-on); }
@@ -45,7 +46,7 @@
       .x-list li.is-on .x-n { font-weight: var(--weight-medium); }
       .x-list .x-n small { display: block; font: var(--type-caption); color: var(--text-secondary); }
       .x-list .x-d { font: var(--type-caption); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
-      .x-drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; border: 2px dashed var(--stroke-primary); border-radius: var(--r-xl); min-height: 60dvh; padding: 24px; cursor: pointer; font: var(--type-heading); }
+      .x-drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; border: 2px dashed var(--stroke-primary); border-radius: var(--r-xl); min-height: 60vh; min-height: 60dvh; padding: 24px; cursor: pointer; font: var(--type-heading); }
       .x-drop svg { width: 48px; height: 48px; fill: var(--text-secondary); }
       body.is-drag .x-drop, body.is-drag .x-grid { outline: 2px dashed var(--fill-primary); outline-offset: 6px; border-radius: var(--r-xl); }
       [hidden] { display: none !important; }
@@ -56,9 +57,9 @@
         .x-list { max-height: none; }
       }
     </style>
-    <link rel="stylesheet" href="/assets/hark-sub.css?v=2612072245" />
-    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082235">
-  <script src="/assets/hark-sub.js?v=2612082235" data-no-theme defer></script>
+    <link rel="stylesheet" href="/assets/hark-sub.css?v=2612082330" />
+    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082330">
+  <script src="/assets/hark-sub.js?v=2612082330" data-no-theme defer></script>
     <link rel="canonical" href="https://20610728.xyz/proj/music-player.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="秋天霹雳">

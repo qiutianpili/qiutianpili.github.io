@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+<script src="/assets/legacy.js?v=2612082330"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>毛概复习资料（客观题） | 秋天霹雳</title>
   <meta name="description" content="毛概客观题 249 道：单选 117、多选 72、判断 60，附正确答案，可点选自测。">
@@ -10,10 +11,10 @@
   <link rel="apple-touch-icon" href="/assets/icons/p/quiz-180.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="/assets/fonts/geist.css">
-  <link rel="stylesheet" href="/assets/hark-sub.css?v=2612072245">
-  <link rel="stylesheet" href="/assets/hark-doc.css?v=2612072310">
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082235">
-  <script src="/assets/hark-sub.js?v=2612082235"></script>
+  <link rel="stylesheet" href="/assets/hark-sub.css?v=2612082330">
+  <link rel="stylesheet" href="/assets/hark-doc.css?v=2612082330">
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082330">
+  <script src="/assets/hark-sub.js?v=2612082330"></script>
   <style>
     .doc h2 small.qz-count { margin-left: 10px; font: var(--type-small); color: var(--text-tertiary); }
     .qz-bar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 84px); z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; margin: 0 0 8px; border-radius: 20px; background: var(--mat-agent); -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur); border: 1px solid var(--stroke-secondary); }
@@ -25,8 +26,12 @@
     .qz-o button { width: 100%; text-align: left; min-height: 42px; padding: 8px 14px; border-radius: 14px; border: 1px solid var(--stroke-secondary); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-body); cursor: pointer; }
     .qz-o button:hover { box-shadow: inset 0 0 0 100px var(--hover-wash); }
     .qz-o button.sel { border-color: var(--fill-primary); box-shadow: inset 0 0 0 1px var(--fill-primary); }
-    .qz-o button.ok { border-color: var(--fill-system-green, #34c759); background: color-mix(in srgb, var(--fill-system-green, #34c759) 14%, transparent); }
-    .qz-o button.bad { border-color: var(--fill-system-red, #ff3b30); background: color-mix(in srgb, var(--fill-system-red, #ff3b30) 12%, transparent); }
+    .qz-o button.ok { border-color: var(--fill-system-green, #34c759); background: rgba(52, 199, 89, 0.14); }
+    @supports (color: color-mix(in srgb, red, blue)) {
+ .qz-o button.ok { background: color-mix(in srgb, var(--fill-system-green, #34c759) 14%, transparent); } }
+    .qz-o button.bad { border-color: var(--fill-system-red, #ff3b30); background: rgba(255, 59, 48, 0.12); }
+    @supports (color: color-mix(in srgb, red, blue)) {
+ .qz-o button.bad { background: color-mix(in srgb, var(--fill-system-red, #ff3b30) 12%, transparent); } }
     .qz-a { display: none; margin: 10px 0 0; font: var(--type-small); color: var(--text-secondary); }
     .qz.done .qz-a, .show-all .qz-a { display: block; }
     .qz-sub { display: none; margin-top: 8px; }

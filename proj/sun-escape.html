@@ -2,15 +2,16 @@
 <html lang="zh-CN" data-theme="dark">
   <head>
     <meta charset="utf-8" />
+<script src="/assets/legacy.js?v=2612082330"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <title>太阳出逃 · 互动引力</title>
   <meta name="description" content="太阳出逃：拖动太阳甩出太阳系，长按制造引力井的互动小作品。">
-    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark.css?v=2612082330" />
     <style>
       :root { --x-glass: rgb(18 18 24 / 0.58); --x-stroke: rgb(245 245 247 / 0.16); }
       html, body { height: 100%; overflow: hidden; background: #05060a; }
       body { color: #f5f5f7; font: var(--type-body); touch-action: none; overscroll-behavior: none; }
-      #sky { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+      #sky { position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
       #sky.is-drag { cursor: grabbing; }
       .x-panel {
         position: fixed; top: 12px; left: 12px; z-index: 5; width: 268px; max-width: calc(100vw - 24px);
@@ -57,10 +58,12 @@
       }
       .x-hint.is-gone { opacity: 0; }
       .x-end {
-        position: fixed; inset: 0; z-index: 6; display: none; place-content: center; justify-items: center; gap: 14px;
+        position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 6; display: none; place-content: center; justify-items: center; gap: 14px;
         text-align: center; padding: 24px; background: radial-gradient(60% 60% at 50% 50%, rgb(5 6 10 / 0.72), rgb(5 6 10 / 0.3));
         backdrop-filter: blur(2px);
       }
+      @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+ .x-end { background: radial-gradient(60% 60% at 50% 50%, rgba(5, 6, 10, 0.86), rgba(5, 6, 10, 0.86)); } }
       .x-end.is-on { display: grid; animation: xfade 1200ms var(--ease-out) both; }
       @keyframes xfade { from { opacity: 0 } to { opacity: 1 } }
       .x-end h2 { font: var(--type-title); color: #f5f5f7; }
@@ -72,9 +75,9 @@
       }
       @media (prefers-reduced-motion: reduce) { .x-hint { transition: none; } }
     </style>
-    <link rel="stylesheet" href="/assets/hark-sub.css?v=2612072245" />
-    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082235">
-  <script src="/assets/hark-sub.js?v=2612082235" data-no-theme defer></script>
+    <link rel="stylesheet" href="/assets/hark-sub.css?v=2612082330" />
+    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082330">
+  <script src="/assets/hark-sub.js?v=2612082330" data-no-theme defer></script>
     <link rel="canonical" href="https://20610728.xyz/proj/sun-escape.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="秋天霹雳">

@@ -1,3 +1,4 @@
+:root{--ldL:initial;--ldD: ;}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ldL: ;--ldD:initial;}}:root[data-theme="dark"]{--ldL: ;--ldD:initial;}
 /* Liquid glass for 20610728.xyz (2026-12-07).
    Transparent frosted cards and navigation over the line background, site-wide.
    Loaded by index.html directly and injected by hark-sub.js on every other page (not /ns/).
@@ -18,6 +19,20 @@
   --lg-grad: linear-gradient(135deg, var(--lg-sheen) 0%, transparent 38%, transparent 70%, var(--lg-sheen-2) 100%);
   --lg-shadow: inset 0 1px 0 var(--lg-hi), inset 0 -1px 0 var(--lg-lo), 0 8px 32px var(--lg-sh);
   --lg-shadow-hover: inset 0 1px 0 var(--lg-hi), inset 0 -1px 0 var(--lg-lo), 0 12px 40px var(--lg-sh-hover);
+}
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --lg-bg: var(--ldL, rgb(255 255 255 / 0.16)) var(--ldD, rgb(255 255 255 / 0.05));
+    --lg-bg-hover: var(--ldL, rgb(255 255 255 / 0.28)) var(--ldD, rgb(255 255 255 / 0.09));
+    --lg-bg-strong: var(--ldL, rgb(255 255 255 / 0.42)) var(--ldD, rgb(40 40 44 / 0.42));
+    --lg-sheen: var(--ldL, rgb(255 255 255 / 0.42)) var(--ldD, rgb(255 255 255 / 0.07));
+    --lg-sheen-2: var(--ldL, rgb(255 255 255 / 0.16)) var(--ldD, rgb(255 255 255 / 0.03));
+    --lg-edge: var(--ldL, rgb(255 255 255 / 0.62)) var(--ldD, rgb(255 255 255 / 0.14));
+    --lg-hi: var(--ldL, rgb(255 255 255 / 0.85)) var(--ldD, rgb(255 255 255 / 0.22));
+    --lg-lo: var(--ldL, rgb(255 255 255 / 0.25)) var(--ldD, rgb(255 255 255 / 0.04));
+    --lg-sh: var(--ldL, rgb(31 38 135 / 0.08)) var(--ldD, rgb(0 0 0 / 0.35));
+    --lg-sh-hover: var(--ldL, rgb(31 38 135 / 0.14)) var(--ldD, rgb(0 0 0 / 0.45));
+  }
 }
 
 /* ---- cards ---- */
@@ -51,7 +66,7 @@
 /* the coloured glow inside project cards stays, softer */
 .x-work::before { opacity: 0.45; }
 .x-work:hover::before { opacity: 0.75; }
-.x-work__icon, .tile__icon { background: light-dark(rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.08)) !important; border-color: var(--lg-edge) !important; }
+.x-work__icon, .tile__icon { background: var(--ldL, rgb(255 255 255 / 0.45)) var(--ldD, rgb(255 255 255 / 0.08)) !important; background: light-dark(rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.08)) !important; border-color: var(--lg-edge) !important; }
 
 /* active nav item and brand mark stay solid for contrast */
 .x-bar .x-links a[aria-current="page"], .x-bar .x-links a[aria-current="true"] { background: var(--fill-primary); color: var(--text-primary-on); }
@@ -150,12 +165,15 @@ body { padding-right: calc(env(safe-area-inset-right, 0px) + 76px) !important; }
 .lg-tilt {
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(0.975) !important;
   transition: transform 140ms ease-out, background-color 300ms ease, box-shadow 300ms ease !important;
-  background-image:
-    radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.1)), transparent 65%),
+  background-image: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), var(--ldL, rgb(255 255 255 / 0.5)) var(--ldD, rgb(255 255 255 / 0.1)), transparent 65%),
     var(--lg-grad) !important;
   box-shadow: inset 0 1px 0 var(--lg-hi), inset 0 -1px 0 var(--lg-lo), 0 4px 16px var(--lg-sh-hover) !important;
   will-change: transform;
 }
+@supports (color: light-dark(#000, #fff)){.lg-tilt{
+  background-image:
+    radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.1)), transparent 65%),
+    var(--lg-grad) !important;}}
 .lg-tilt.lg-press {
   transform: perspective(900px) rotateX(calc(var(--rx, 0deg) * 1.4)) rotateY(calc(var(--ry, 0deg) * 1.4)) scale(0.95) !important;
   box-shadow: inset 0 1px 0 var(--lg-hi), inset 0 -1px 0 var(--lg-lo), 0 2px 8px var(--lg-sh-hover) !important;
@@ -190,3 +208,22 @@ header.x-bar { view-transition-name: x-dock; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* Old browsers without backdrop-filter (Chrome < 76, Firefox < 103): no frosting,
+   so the glass gets a denser tint to keep text readable over the line background. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root:root {
+    --lg-bg: var(--ldL, rgb(255 255 255 / 0.74)) var(--ldD, rgb(40 40 44 / 0.78));
+    --lg-bg-hover: var(--ldL, rgb(255 255 255 / 0.84)) var(--ldD, rgb(52 52 56 / 0.84));
+    --lg-bg-strong: var(--ldL, rgb(255 255 255 / 0.88)) var(--ldD, rgb(40 40 44 / 0.9));
+    --mat-regular: var(--ldL, rgb(255 255 255 / 0.9)) var(--ldD, rgb(29 29 31 / 0.9));
+    --mat-thin: var(--ldL, rgb(255 255 255 / 0.82)) var(--ldD, rgb(29 29 31 / 0.82));
+    --mat-agent: var(--ldL, rgb(255 255 255 / 0.95)) var(--ldD, rgb(29 29 31 / 0.94));
+  }
+}
+
+/* Old browsers without flex gap (Chrome < 84): legacy.js adds .lg-noflexgap and spaces
+   real children; pseudo-element icons need it here. */
+.lg-noflexgap .btn[target="_blank"]::after { margin-left: 6px; }
+.lg-noflexgap .chip::before { margin-right: 6px; }
+.lg-noflexgap .dot::before { margin-right: 6px; }

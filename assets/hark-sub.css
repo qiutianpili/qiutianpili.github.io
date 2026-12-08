@@ -1,3 +1,4 @@
+:root{--ldL:initial;--ldD: ;}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ldL: ;--ldD:initial;}}:root[data-theme="dark"]{--ldL: ;--ldD:initial;}
 /* Shared sub-page chrome for 20610728.xyz: Hark design tokens, the floating header (.hark-bar) and the home button (.home-fab). */
 :root {
 
@@ -86,8 +87,66 @@
   --gutter: clamp(16px, 3vw, 32px);                     /* the page's side padding */
   --tap: 44px;                                          /* the smallest touch target */
 }
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+
+    --text-primary: var(--ldL, #1d1d1f) var(--ldD, #f5f5f7);
+
+    --text-secondary: var(--ldL, #636366) var(--ldD, #a1a1a6);
+
+    --text-tertiary: var(--ldL, #1d1d1f4d) var(--ldD, #f5f5f74d);
+
+    --text-primary-on: var(--ldL, #f5f5f7) var(--ldD, #1d1d1f);
+
+    --text-secondary-on: var(--ldL, #aeaeb2) var(--ldD, #5c5c60);
+
+    --fill-primary: var(--ldL, #1d1d1f) var(--ldD, #f5f5f7);
+
+    --fill-primary-on: var(--ldL, #f5f5f7) var(--ldD, #1d1d1f);
+
+    --fill-secondary: var(--ldL, #1d1d1f80) var(--ldD, #f5f5f780);
+
+    --fill-tertiary: var(--ldL, #e8e8ea) var(--ldD, #2a2a2d);
+
+    --fill-segment: var(--ldL, #3a3a3c) var(--ldD, #e2e2e4);
+
+    --fill-system-red: var(--ldL, #da2f35) var(--ldD, #f1555b);
+
+    --transparent-primary: var(--ldL, #1d1d1f4d) var(--ldD, #f5f5f74d);
+
+    --stroke-primary: var(--ldL, #1d1d1f24) var(--ldD, #f5f5f724);
+
+    --stroke-secondary: var(--ldL, #1d1d1f12) var(--ldD, #f5f5f712);
+
+    --stroke-primary-on: var(--ldL, #f5f5f71a) var(--ldD, #1d1d1f1a);
+
+    --stroke-composer: var(--ldL, #f5f5f780) var(--ldD, #1d1d1f80);
+
+    --hover-wash: var(--ldL, #1d1d1f0d) var(--ldD, #f5f5f70d);
+
+    --hover-wash-primary-on: var(--ldL, #f9f9fa26) var(--ldD, #1d1d1f14);
+
+    --mat-regular: var(--ldL, rgb(255 255 255 / 0.56)) var(--ldD, rgb(29 29 31 / 0.55));
+
+    --mat-thin: var(--ldL, rgb(255 255 255 / 0.22)) var(--ldD, rgb(29 29 31 / 0.4));
+
+    --mat-agent: var(--ldL, rgb(255 255 255 / 0.84)) var(--ldD, rgb(29 29 31 / 0.66));
+
+    --mat-inverse: var(--fill-primary);
+
+    --size-figure: 32px;
+
+    --size-title: 32px;
+
+    --size-display: 48px;
+
+    --size-lede: 20px;
+
+    --gutter: 32px;
+  }
+}
+:root[data-theme="light"] { color-scheme: light; --ldL: initial; --ldD:  ; }
+:root[data-theme="dark"] { color-scheme: dark; --ldL:  ; --ldD: initial; }
 
 /* ---------- Floating "back to homepage" button ---------- */
 .home-fab {
@@ -110,8 +169,8 @@
 }
 :root a.home-fab, :root a.home-fab:link, :root a.home-fab:visited { color: var(--text-primary-on); background-color: var(--fill-primary); text-decoration: none; }
 .home-fab svg, .home-fab svg * { fill: none !important; stroke: currentColor !important; }
-:root[data-theme="light"] .home-fab { color-scheme: light; }
-:root[data-theme="dark"] .home-fab { color-scheme: dark; }
+:root[data-theme="light"] .home-fab { color-scheme: light; --ldL: initial; --ldD:  ; }
+:root[data-theme="dark"] .home-fab { color-scheme: dark; --ldL:  ; --ldD: initial; }
 .home-fab svg { width: 22px; height: 22px; display: block; }
 .home-fab:hover { transform: translateY(-2px) scale(1.04); box-shadow: var(--hark-shadow), 0 6px 16px rgb(0 0 0 / 0.18); }
 .home-fab:active { transform: scale(0.96); }
@@ -139,8 +198,8 @@
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
 }
-:root[data-theme="light"] .hark-bar { color-scheme: light; }
-:root[data-theme="dark"] .hark-bar { color-scheme: dark; }
+:root[data-theme="light"] .hark-bar { color-scheme: light; --ldL: initial; --ldD:  ; }
+:root[data-theme="dark"] .hark-bar { color-scheme: dark; --ldL:  ; --ldD: initial; }
 .hark-bar *, .hark-bar *::before { box-sizing: border-box; }
 .hark-bar .x-pill {
   pointer-events: auto;
@@ -210,6 +269,7 @@
   width: 16px; height: 16px;
   border-radius: 50%;
   box-shadow: inset 0 0 0 1.5px currentColor;
+  background: linear-gradient(to right, var(--ldL, currentColor) var(--ldD, transparent) 50%, var(--ldL, transparent) var(--ldD, currentColor) 50%);
   background: linear-gradient(to right, light-dark(currentColor, transparent) 50%, light-dark(transparent, currentColor) 50%);
 }
 .hark-bar :focus-visible { outline: 2px solid var(--fill-primary); outline-offset: 3px; }

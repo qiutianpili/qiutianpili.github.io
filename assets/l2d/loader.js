@@ -10,6 +10,13 @@
   if (document.documentElement.hasAttribute("data-no-l2d")) return;
   if (mq("(max-width: 760px)") || mq("(pointer: coarse)") || mq("(max-height: 520px)")) return;
 
+  // needs WebGL; old or GPU-less browsers simply go without the desk pet
+  try {
+    var glc = document.createElement("canvas"), gl = glc.getContext("webgl2") || glc.getContext("webgl");
+    if (!gl) return;
+    var lose = gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext();
+  } catch (e) { return; }
+
   var BASE = "/assets/l2d/";
   var KEY = "l2d-sleep";
   function get() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
@@ -32,7 +39,7 @@
 
   function start() {
     var s = document.createElement("script");
-    s.src = BASE + "l2d-widget.min.js?v=2612082150";
+    s.src = BASE + "l2d-widget.min.js?v=2612082330";
     s.async = true;
     s.onload = create;
     function create() {

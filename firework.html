@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+<script src="/assets/legacy.js?v=2612082330"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>烟花 | 秋天霹雳</title>
   <meta name="description" content="在浏览器里放烟花，点击屏幕即可。">
@@ -27,6 +28,10 @@
 
     .toolbar {
       position: fixed;
+      top: 18px;
+      right: 18px;
+      bottom: auto;
+      left: auto;
       inset: 18px 18px auto auto;
       display: flex;
       gap: 10px;
@@ -46,10 +51,19 @@
       backdrop-filter: blur(12px);
     }
 
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+
+      .toolbar a,
+    .toolbar button {
+            background: rgba(14, 21, 32, 0.86);
+      }
+}
+
     .hint {
       position: fixed;
       left: 18px;
       bottom: 18px;
+      max-width: 420px;
       max-width: min(420px, calc(100vw - 104px));
       padding: 14px 16px;
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -58,10 +72,17 @@
       background: rgba(14, 21, 32, 0.64);
       backdrop-filter: blur(12px);
     }
+
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+
+      .hint {
+            background: rgba(14, 21, 32, 0.86);
+      }
+}
   </style>
-    <link rel="stylesheet" href="/assets/hark-sub.css?v=2612072245" />
-    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082235">
-  <script src="/assets/hark-sub.js?v=2612082235" data-no-theme defer></script>
+    <link rel="stylesheet" href="/assets/hark-sub.css?v=2612082330" />
+    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082330">
+  <script src="/assets/hark-sub.js?v=2612082330" data-no-theme defer></script>
   <link rel="canonical" href="https://20610728.xyz/firework.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="秋天霹雳">

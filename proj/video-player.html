@@ -2,14 +2,15 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
+<script src="/assets/legacy.js?v=2612082330"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>本地视频播放器</title>
   <meta name="description" content="本地视频播放器：拖入视频即可播放，支持字幕与截图。">
-    <link rel="stylesheet" href="hark.css" />
-    <link rel="stylesheet" href="hark-hero.css" />
+    <link rel="stylesheet" href="hark.css?v=2612082330" />
+    <link rel="stylesheet" href="hark-hero.css?v=2612082330" />
     <style>
-      html, body { overflow-x: clip; }
-      .x-app { height: calc(100dvh - 52px); min-height: 460px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 12px; min-width: 0; }
+      html, body { overflow-x: hidden; overflow-x: clip; }
+      .x-app { height: calc(100vh - 52px); height: calc(100dvh - 52px); min-height: 460px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 12px; min-width: 0; }
       .x-head > * { min-width: 0; }
       .x-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
       .x-head h1 { font: var(--type-heading); margin: 0; margin-right: auto; }
@@ -28,7 +29,7 @@
       .x-drop::before { content: "+"; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font: var(--type-title); background: var(--hero-glass); border: 1px solid var(--hero-glass-stroke); }
       body.is-dragging .x-stage { outline: 3px solid var(--fill-system-orange); outline-offset: -3px; }
       .x-msg { grid-area: 1/1; place-self: center; margin: 16px; padding: 14px 18px; border-radius: var(--r-m); background: var(--hero-glass); border: 1px solid var(--hero-glass-stroke); -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur); font: var(--type-body-strong); text-align: center; }
-      .x-ctrl { position: absolute; inset: auto 0 0 0; padding: 40px 12px 8px; background: linear-gradient(to top, var(--hero-scrim-strong), transparent); transition: opacity var(--dur-quick) ease; }
+      .x-ctrl { position: absolute; top: auto; right: 0; bottom: 0; left: 0; inset: auto 0 0 0; padding: 40px 12px 8px; background: linear-gradient(to top, var(--hero-scrim-strong), transparent); transition: opacity var(--dur-quick) ease; }
       .x-stage.is-idle .x-ctrl { opacity: 0; pointer-events: none; }
       .x-seek { position: relative; display: flex; align-items: center; height: 28px; }
       .x-ctrl input[type="range"] { accent-color: var(--hero-text); width: 100%; margin: 0; height: 28px; cursor: pointer; }
@@ -69,9 +70,9 @@
         .x-side { max-height: 60vh; }
       }
     </style>
-    <link rel="stylesheet" href="/assets/hark-sub.css?v=2612072245" />
-    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082235">
-  <script src="/assets/hark-sub.js?v=2612082235" data-no-theme defer></script>
+    <link rel="stylesheet" href="/assets/hark-sub.css?v=2612082330" />
+    <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082330">
+  <script src="/assets/hark-sub.js?v=2612082330" data-no-theme defer></script>
     <link rel="canonical" href="https://20610728.xyz/proj/video-player.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="秋天霹雳">
@@ -220,7 +221,7 @@
         const togglePlay = () => { if (cur < 0) return pickVideo(); v.paused ? v.play().catch(() => {}) : v.pause(); };
         const seekBy = (s) => { if (cur < 0) return; v.currentTime = Math.max(0, Math.min(v.duration || 0, v.currentTime + s)); toast(`${s > 0 ? "快进" : "后退"} ${Math.abs(s)} 秒`); };
         const setVol = (x) => { v.volume = Math.max(0, Math.min(1, x)); v.muted = v.volume === 0; };
-        const setSpeed = (d) => { const i = Math.max(0, Math.min(SPEEDS.length - 1, SPEEDS.indexOf(v.playbackRate) + d)); v.playbackRate = SPEEDS[i] ?? 1; $("speed").value = v.playbackRate; toast(`速度 ${v.playbackRate}x`); };
+        const setSpeed = (d) => { const i = Math.max(0, Math.min(SPEEDS.length - 1, SPEEDS.indexOf(v.playbackRate) + d)); v.playbackRate = SPEEDS[i] != null ? SPEEDS[i] : 1; $("speed").value = v.playbackRate; toast(`速度 ${v.playbackRate}x`); };
 
         async function fullscreen() {
           try {
@@ -282,7 +283,7 @@
         $("fileIn").onchange = (e) => { add(e.target.files); e.target.value = ""; };
         $("subBtn").onclick = () => pick($("subIn"), "选择 .srt 或 .vtt 字幕文件…");
         $("subIn").onchange = (e) => { if (e.target.files[0]) loadSub(e.target.files[0]); e.target.value = ""; };
-        $("subToggle").onclick = () => setSub(v.textTracks[0]?.mode !== "showing");
+        $("subToggle").onclick = () => setSub(!(v.textTracks[0] && v.textTracks[0].mode === "showing"));
         $("sideBtn").onclick = () => { const c = $("body").classList.toggle("is-collapsed"); $("sideBtn").textContent = c ? "展开列表" : "收起列表"; $("sideBtn").setAttribute("aria-expanded", !c); };
         $("clear").onclick = () => { while (list.length) remove(list.length - 1); toast("列表已清空"); };
         listEl.onclick = (e) => { const rm = e.target.closest("[data-rm]"); if (rm) return remove(+rm.dataset.rm); const li = e.target.closest("li[data-i]"); if (li) load(+li.dataset.i); };
