@@ -16,13 +16,28 @@
   if (!/^\/ns(\/|$)/.test(location.pathname) && !doc.querySelector("link[href*='liquid-glass.css']")) {
     var lg = doc.createElement("link");
     lg.rel = "stylesheet";
-    lg.href = "/assets/liquid-glass.css?v=2612082100";
+    lg.href = "/assets/liquid-glass.css?v=2612082110";
     (doc.head || root).appendChild(lg);
     var gt = doc.createElement("script");
     gt.src = "/assets/glass-tilt.js?v=2612072200";
     gt.defer = true;
     (doc.head || root).appendChild(gt);
   }
+
+  var SPEC_RULES = { prerender: [{ where: { and: [
+    { href_matches: "/*" },
+    { not: { href_matches: ["/ns/*", "/sri/*", "/downloads/*", "/*.apk", "/*.mp3", "/*.mp4", "/*.pdf", "/*.zip", "/*.docx"] } },
+    { not: { selector_matches: "[download], [target=_blank], [data-no-prerender]" } }
+  ] }, eagerness: "moderate" }] };
+  // prerender same-site pages on hover/press so the view transition lands almost instantly
+  try {
+    if (!/^\/ns(\/|$)/.test(location.pathname) && HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules") && !doc.querySelector("script[type=speculationrules]")) {
+      var sr = doc.createElement("script");
+      sr.type = "speculationrules";
+      sr.textContent = JSON.stringify(SPEC_RULES);
+      (doc.head || root).appendChild(sr);
+    }
+  } catch (e) {}
 
   if (opt.noTheme === undefined) {
     try {

@@ -174,3 +174,19 @@ body { padding-right: calc(env(safe-area-inset-right, 0px) + 76px) !important; }
 /* no blue tap rectangle on touch (user 2026-12-07); keyboard focus ring kept */
 html, html * { -webkit-tap-highlight-color: transparent !important; }
 :focus:not(:focus-visible) { outline: none !important; }
+
+/* ---- smooth page-to-page transitions (cross-document View Transitions; user 2026-12-08) ----
+   Chrome/Edge 126+, Safari 18.2+; other browsers simply navigate as before.
+   The right dock and the home button keep their place while the page content cross-fades;
+   the line background stays in the root snapshot so it never paints above the content. */
+@view-transition { navigation: auto; }
+header.x-bar { view-transition-name: x-dock; }
+.home-fab { view-transition-name: home-fab; }
+::view-transition-old(root) { animation: lg-vt-out 180ms ease-in both; }
+::view-transition-new(root) { animation: lg-vt-in 280ms cubic-bezier(.2, .8, .2, 1) both; }
+::view-transition-group(x-dock), ::view-transition-group(home-fab) { animation-duration: 280ms; }
+@keyframes lg-vt-out { to { opacity: 0; } }
+@keyframes lg-vt-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
