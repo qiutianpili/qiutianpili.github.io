@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+<script src="/assets/legacy.js?v=2612082330"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>清除远程桌面连接历史记录：IP 和用户名一键清空 | 秋天霹雳</title>
+  <meta name="description" content="用 PowerShell 一键彻底清除 Windows 远程桌面（mstsc）的 IP 历史、用户名、Default.rdp、保存的凭据和跳转列表，附原脚本错误说明与手动方法。">
+  <link rel="icon" href="/assets/icons/p/rdpclean.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icons/p/rdpclean-96.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/icons/p/rdpclean-180.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="../assets/fonts/geist.css" />
+  <link rel="stylesheet" href="/assets/hark-sub.css?v=2612082330">
+  <link rel="stylesheet" href="/assets/hark-doc.css?v=2612082330">
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=2612082330">
+  <script src="/assets/hark-sub.js?v=2612082330"></script>
+  <link rel="canonical" href="https://20610728.xyz/dryitem/clear-rdp-history.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="秋天霹雳">
+  <meta property="og:title" content="清除远程桌面连接历史记录：IP 和用户名一键清空 | 秋天霹雳">
+  <meta property="og:description" content="用 PowerShell 一键彻底清除 Windows 远程桌面（mstsc）的 IP 历史、用户名、Default.rdp、保存的凭据和跳转列表，附原脚本错误说明与手动方法。">
+  <meta property="og:url" content="https://20610728.xyz/dryitem/clear-rdp-history.html">
+  <meta property="og:image" content="https://20610728.xyz/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <header class="x-bar hark-bar">
+      <a class="x-pill x-brand" href="/" aria-label="秋天霹雳 首页">
+        <span class="x-brand__mark" aria-hidden="true">Q</span>
+        <span class="x-brand__text"><b>秋天霹雳</b><small>20610728.xyz</small></span>
+      </a>
+      <nav class="x-pill x-links" aria-label="站点导航">
+        <a href="/">首页</a>
+        <a href="/posts.html">文章</a>
+        <a href="/proj/">项目</a>
+      </nav>
+      <button class="x-pill x-theme" type="button" data-theme-toggle aria-label="切换深浅色"></button>
+    </header>
+  <main class="doc">
+    <header class="doc-head">
+      <p class="doc-eyebrow">教程 · Windows</p>
+      <h1>清除远程桌面连接历史记录</h1>
+    </header>
+
+    <p class="lead">远程桌面（<code>mstsc</code>）会在好几个地方记住连过的 IP 和用户名，只删注册表 MRU 不够。下面的脚本一次清掉全部：</p>
+    <ul>
+      <li><b>计算机下拉框的 IP 历史</b>：注册表 <code>Terminal Server Client\Default</code> 里的 <code>MRU0</code>～<code>MRU9</code>。</li>
+      <li><b>每台服务器记住的用户名</b>：<code>Terminal Server Client\Servers</code> 下的子项（<code>UsernameHint</code>）。</li>
+      <li><b>允许过本地设备重定向的主机</b>：<code>Terminal Server Client\LocalDevices</code> 里的值。</li>
+      <li><b>上一次连接的地址和用户名</b>：“文档”里隐藏的 <code>Default.rdp</code>。</li>
+      <li><b>保存的密码</b>：凭据管理器里 <code>TERMSRV/</code> 开头的凭据。</li>
+      <li><b>任务栏 / 开始菜单跳转列表</b>：右键远程桌面图标看到的最近连接。</li>
+    </ul>
+
+    <h2>脚本</h2>
+<pre><code># 清除 Windows 远程桌面（mstsc）全部历史记录：IP、用户名、保存的凭据、跳转列表
+$base = "HKCU:\Software\Microsoft\Terminal Server Client"
+
+# 1. 计算机下拉框里的 IP 历史（MRU0～MRU9）
+$default = "$base\Default"
+if (Test-Path $default) {
+    (Get-Item $default).GetValueNames() |
+        Where-Object { $_ -like "MRU*" } |
+        ForEach-Object { Remove-ItemProperty -Path $default -Name $_ -ErrorAction SilentlyContinue }
+}
+
+# 2. 每台服务器记住的用户名（Servers 下的子项）
+$servers = "$base\Servers"
+if (Test-Path $servers) {
+    Get-ChildItem $servers | Remove-Item -Recurse -Force
+}
+
+# 3. 允许过本地设备重定向的主机记录
+$devices = "$base\LocalDevices"
+if (Test-Path $devices) {
+    (Get-Item $devices).GetValueNames() |
+        Where-Object { $_ } |
+        ForEach-Object { Remove-ItemProperty -Path $devices -Name $_ -ErrorAction SilentlyContinue }
+}
+
+# 4. 默认连接文件 Default.rdp（隐藏文件，记着上一次的地址和用户名）
+$rdp = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "Default.rdp"
+if (Test-Path $rdp) {
+    Remove-Item $rdp -Force
+}
+
+# 5. 凭据管理器里保存的远程桌面密码（TERMSRV/...）
+cmdkey /list | Select-String "TERMSRV/\S+" -AllMatches |
+    ForEach-Object { $_.Matches.Value } |
+    Sort-Object -Unique |
+    ForEach-Object { cmdkey /delete:$_ | Out-Null }
+
+# 6. 任务栏 / 开始菜单的远程桌面跳转列表
+$jump = "$env:APPDATA\Microsoft\Windows\Recent\AutomaticDestinations\1bc392b8e104a00e.automaticDestinations-ms"
+if (Test-Path $jump) {
+    Remove-Item $jump -Force
+}
+
+Write-Host "远程桌面历史记录清理完成！"</code></pre>
+
+    <h2>原脚本的问题</h2>
+    <ul>
+      <li><code>Get-ItemProperty $default | Select-Object -ExpandProperty PSObject</code> 得到的是<b>一个</b>对象，<code>ForEach-Object</code> 只循环一次，<code>$_.Name</code> 也不是注册表值名，所以 <b>MRU 一条都没删</b>。改用 <code>(Get-Item $default).GetValueNames()</code> 直接取值名。</li>
+      <li>只清了 <code>Default</code> 和 <code>Servers</code>，<code>Default.rdp</code>、保存的凭据和跳转列表里仍会留下 IP 和用户名，已补上。</li>
+    </ul>
+
+    <h2>怎么运行</h2>
+    <ol>
+      <li>先<b>关闭所有远程桌面窗口</b>，否则 mstsc 退出时会把历史再写回去。</li>
+      <li>直接粘贴到 PowerShell 里回车；或保存为 <code>clear-rdp-history.ps1</code> 后运行：</li>
+    </ol>
+    <pre><code>powershell -ExecutionPolicy Bypass -File .\clear-rdp-history.ps1</code></pre>
+    <ul>
+      <li>只改当前用户的数据，<b>不需要管理员</b>；要清哪个账户就用哪个账户运行。</li>
+      <li>重新打开 <code>mstsc</code>：下拉框为空，“显示选项”里用户名为空，右键任务栏图标也没有最近连接。</li>
+      <li>自己另存的 <code>.rdp</code> 文件不会动，不需要就手动删除。</li>
+    </ul>
+
+    <h2>手动清理</h2>
+    <ol>
+      <li><code>Win + R</code> 输入 <code>regedit</code>，打开 <code>HKEY_CURRENT_USER\Software\Microsoft\Terminal Server Client</code>。</li>
+      <li><code>Default</code>：删掉 <code>MRU</code> 开头的值。</li>
+      <li><code>Servers</code>：删掉下面所有子项。</li>
+      <li><code>LocalDevices</code>：删掉里面的主机值。</li>
+      <li>在“文档”里显示隐藏文件，删除 <code>Default.rdp</code>。</li>
+      <li>控制面板 → <b>凭据管理器</b> → Windows 凭据，删掉 <code>TERMSRV/</code> 开头的条目。</li>
+    </ol>
+  </main>
+</body>
+</html>
