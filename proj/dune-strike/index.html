@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script src="/assets/legacy.js?v=2612082330"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>沙丘突击 · 浏览器爆破模式 FPS | 秋天霹雳</title>
+  <meta name="description" content="沙丘突击：致敬经典 CS 1.6 爆破模式的原创浏览器 FPS。T / CT 两队、5v5 机器人、购买菜单、C4 安放与拆除、AK / M4A1 / AWP 等武器，打开网页就能玩。">
+  <link rel="icon" href="/assets/icons/p/dunestrike.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icons/p/dunestrike-96.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/icons/p/dunestrike-180.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="canonical" href="https://20610728.xyz/proj/dune-strike/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="秋天霹雳">
+  <meta property="og:title" content="沙丘突击 · 浏览器爆破模式 FPS">
+  <meta property="og:description" content="致敬经典 CS 1.6 爆破模式的原创浏览器 FPS，5v5 机器人对战，打开网页就能玩。">
+  <meta property="og:url" content="https://20610728.xyz/proj/dune-strike/">
+  <meta property="og:image" content="https://20610728.xyz/proj/dune-strike/cover.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css?v=2612101600">
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="hud" style="display:none"></div>
+
+  <div id="menu" class="screen">
+    <div class="card">
+      <div class="brand"><b>沙丘突击</b><span>DUNE STRIKE</span></div>
+      <p class="tag">致敬经典爆破模式的原创浏览器 FPS · 地图「沙丘要塞」</p>
+      <div class="grid">
+        <label>恐怖分子人数<input id="m_t" type="number" min="1" max="5" step="1"></label>
+        <label>反恐精英人数<input id="m_ct" type="number" min="1" max="5" step="1"></label>
+        <label>机器人难度<select id="m_diff"><option value="low">低</option><option value="mid">中</option><option value="high">高</option></select></label>
+        <label>胜利回合数<input id="m_wins" type="number" min="1" max="16" step="1"></label>
+        <label>鼠标灵敏度 <em id="m_sensv"></em><input id="m_sens" type="range" min="0.3" max="5" step="0.05"></label>
+        <label>音量 <em id="m_volv"></em><input id="m_vol" type="range" min="0" max="1" step="0.01"></label>
+        <label>画质<select id="m_quality"><option value="high">高（柔和阴影）</option><option value="low">低（老电脑）</option></select><small id="m_qnote"></small></label>
+        <label class="chk"><input id="m_fs" type="checkbox" checked>开局自动全屏（防止 Ctrl+W 关掉页面）</label>
+      </div>
+      <p class="pick">选择阵营（人数包含你自己）</p>
+      <div class="teams">
+        <button class="team team--t" data-team="T"><b>恐怖分子</b><small>T · AK-47 · 携带 C4</small></button>
+        <button class="team team--ct" data-team="CT"><b>反恐精英</b><small>CT · M4A1 · 拆除炸弹</small></button>
+        <button class="team team--auto" data-team="auto"><b>自动分配</b><small>随机一边</small></button>
+      </div>
+      <details class="keys"><summary>按键说明</summary>
+        <ul>
+          <li><b>WASD</b> 移动　<b>空格</b> 跳　<b>Ctrl / V</b> 蹲　<b>Shift</b> 静步</li>
+          <li><b>左键</b> 开火　<b>右键</b> 消音器 / 开镜 / 三连发 / 重刀　<b>R</b> 换弹　<b>F</b> 检视</li>
+          <li><b>1-5</b> 切换武器　<b>Q</b> 上一把　<b>G</b> 丢枪　<b>E</b> 拆包　<b>B</b> 购买（B-4-2 = AK）</li>
+          <li><b>, .</b> 买主 / 副武器子弹　<b>Tab</b> 计分板　<b>Z X C</b> 无线电　<b>Esc</b> 暂停与设置</li>
+          <li>T 拿 C4 到 A / B 包点，选 5 号位按住左键 3 秒安放；CT 按住 E 拆除（10 秒，拆弹器 5 秒）</li>
+        </ul>
+      </details>
+      <p class="foot"><a href="/proj/#游戏">返回项目</a> · <a href="/">首页</a> · 原创几何与程序化音效，不包含任何 Valve 素材</p>
+    </div>
+  </div>
+
+  <div id="pause" class="screen" style="display:none">
+    <div class="card card--sm">
+      <div class="brand"><b>暂停</b><span>PAUSED</span></div>
+      <div class="grid grid--1">
+        <label>鼠标灵敏度 <em id="p_sensv"></em><input id="p_sens" type="range" min="0.3" max="5" step="0.05"></label>
+        <label>音量 <em id="p_volv"></em><input id="p_vol" type="range" min="0" max="1" step="0.01"></label>
+        <label>机器人难度（下回合生效）<select id="p_diff"><option value="low">低</option><option value="mid">中</option><option value="high">高</option></select></label>
+      </div>
+      <div class="row">
+        <button id="p_resume" class="btn btn--main">继续游戏</button>
+        <button id="p_restart" class="btn">重新开始</button>
+        <button id="p_quit" class="btn">返回主菜单</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="over" class="screen" style="display:none">
+    <div class="card card--sm">
+      <div class="brand"><b id="o_title">比赛结束</b></div>
+      <p id="o_sub" class="tag"></p>
+      <div class="row"><button id="o_again" class="btn btn--main">再来一局</button><button id="o_menu" class="btn">主菜单</button></div>
+    </div>
+  </div>
+
+  <button id="resume" class="resume" style="display:none">点击继续</button>
+
+  <div id="mobile" class="screen" style="display:none">
+    <div class="card card--sm">
+      <div class="brand"><b>请用电脑打开</b><span>DESKTOP ONLY</span></div>
+      <p class="tag">沙丘突击需要键盘和鼠标（指针锁定），手机和平板上没法操作。请在电脑浏览器里打开这个页面。</p>
+      <div class="row"><a class="btn btn--main" href="/proj/#游戏">返回项目</a><a class="btn" href="?force=1">仍然打开</a></div>
+    </div>
+  </div>
+  <div id="nogl" class="screen" style="display:none">
+    <div class="card card--sm">
+      <div class="brand"><b>无法启动</b><span>WEBGL</span></div>
+      <p class="tag">浏览器没有开启 WebGL（显卡加速）。请在浏览器设置里打开“硬件加速”后重试。</p>
+      <div class="row"><a class="btn btn--main" href="/proj/#游戏">返回项目</a></div>
+    </div>
+  </div>
+  <noscript><p class="noscript">需要开启 JavaScript 才能运行游戏。</p></noscript>
+  <script src="game.js?v=2612101600"></script>
+</body>
+</html>

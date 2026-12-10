@@ -123,9 +123,9 @@
       b.addEventListener("click", toggle);
     });
     label();
-    if (doc.querySelector("header.x-bar") && !doc.querySelector("script[src*='hark-side.js?v=2612082330']")) {
+    if (doc.querySelector("header.x-bar") && !doc.querySelector("script[src*='hark-side.js?v=2612101500']")) {
       var sd = doc.createElement("script");
-      sd.src = "/assets/hark-side.js?v=2612082330";
+      sd.src = "/assets/hark-side.js?v=2612101500";
       doc.head.appendChild(sd);
     }
     // interactive line background (skip pages with their own backdrop)

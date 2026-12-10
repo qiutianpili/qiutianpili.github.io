@@ -242,6 +242,8 @@
       .x-work--assist { --tint: var(--fill-system-green); }
       .x-work--friends { --tint: var(--fill-system-orange); }
       .x-work--sv { --tint: var(--fill-system-red); }
+      .x-work--game { --tint: var(--fill-system-red); }
+      .x-work--wide { grid-column: 1 / -1; }
       .x-work__icon {
         width: 72px; height: 72px;
         display: grid;
@@ -422,6 +424,19 @@
           </div>
         </section>
 
+        <section class="section" id="games">
+          <div class="head x-reveal">
+            <p class="head__eyebrow">游戏</p>
+            <div class="head__row"><h2>打开网页，直接开打。</h2><a class="btn" href="/proj/#游戏">全部游戏</a></div>
+          </div>
+          <div class="x-works">
+            <a class="x-work x-work--game x-work--wide x-reveal" href="/proj/dune-strike/">
+              <span class="x-work__icon" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="6"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/><circle cx="12" cy="12" r=".6"/></svg></span></span>
+              <div><h3>沙丘突击</h3><p>致敬 CS 1.6 爆破模式的原创浏览器 FPS：T / CT 两队、5v5 机器人、购买菜单、安放与拆除 C4。需要电脑键盘和鼠标。</p></div>
+              <span class="x-work__go" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
         <section class="section" id="projects">
           <div class="head x-reveal">
             <p class="head__eyebrow">项目</p>
@@ -460,7 +475,7 @@
         </nav>
       </footer>
     </div>
-    <script src="/assets/site-search.js?v=2612092330"></script>
+    <script src="/assets/site-search.js?v=2612101500"></script>
     <script>
       (function () {
         var wrap = document.getElementById("siteSearch"), q = document.getElementById("ssQ"), pop = document.getElementById("ssPop"), res = document.getElementById("ssRes"), head = document.getElementById("ssHead"), on = -1;
@@ -506,7 +521,7 @@
     </script>
     <script src="hark.js"></script>
     <script src="/assets/l2d/loader.js?v=2612082330" defer></script>
-    <script src="/assets/hark-side.js?v=2612082330"></script>
+    <script src="/assets/hark-side.js?v=2612101500"></script>
     <script src="/assets/line-field.js?v=2612082330"></script>
     <script src="/assets/rainbow-fluid.js?v=2612082330"></script>
     <script>
