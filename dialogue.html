@@ -293,6 +293,13 @@
     .sender { display: block; margin-bottom: 3px; color: var(--tg-blue-dark); font-size: 11px; font-weight: 700; }
     .from-a .sender { color: var(--out-label); }
     .bubble-text { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .translation {
+      display: block;
+      margin-top: 4px;
+      color: var(--caption);
+      font-size: 12px;
+      line-height: 1.6;
+    }
     .message-info { position: absolute; right: 9px; bottom: 4px; display: flex; align-items: center; gap: 3px; color: #8da0ac; font-size: 10px; }
     .from-a .message-info { color: var(--out-label); }
     .checks { width: 14px; height: 12px; fill: currentColor; }
@@ -584,72 +591,72 @@
         id: 'hotel', title: '酒店预订房间', short: 'Sunny Hotel · room reservation', avatar: 'HR', time: '09:41', words: 'A 87词 / B 87词', date: 'Conversation 01',
         messages: [
           { type: 'image', image: 'assets/dialogue/hotel.jpg', alt: 'Sunny Hotel 前台与秘书通话场景', caption: '场景图 · Sunny Hotel room reservation' },
-          ['A', 'Thank you for calling the Sunny Hotel front desk, and how may I assist you today?'],
-          ['B', "Hello, I am calling as Mr. Brown's secretary to book a comfortable room for him."],
-          ['A', 'It is my pleasure to help you make a reservation for him right now.'],
-          ['B', 'He will stay for three nights, so we would really prefer a quiet non-smoking room.'],
-          ['A', 'I can confirm three nights for him, and a clean, bright non-smoking room is available.'],
-          ['B', 'That is wonderful news, and could you tell me what time guests need to check out?'],
-          ['A', 'Check-out is at noon, though our staff can safely store his luggage after that.'],
-          ['B', 'Could the hotel also call a taxi to the airport when he checks out?'],
-          ['A', 'Yes, we can gladly call a reliable taxi to take him to the airport.'],
-          ['B', 'I really appreciate that, so could you please email me the final booking confirmation?'],
-          ['A', 'Sure, I will email those details shortly, and we look forward to welcoming him.'],
-          ['B', 'I am truly grateful for your patient help, so have a pleasant afternoon.']
+          ['A', 'Thank you for calling the Sunny Hotel front desk, and how may I assist you today?', '您好，感谢您致电阳光酒店前台。请问有什么可以帮您的？'],
+          ['B', "Hello, I am calling as Mr. Brown's secretary to book a comfortable room for him.", '您好，我是布朗先生的秘书，想为他预订一间舒适的客房。'],
+          ['A', 'It is my pleasure to help you make a reservation for him right now.', '很高兴为您服务，我这就帮布朗先生办理预订。'],
+          ['B', 'He will stay for three nights, so we would really prefer a quiet non-smoking room.', '他要住三晚，我们希望能订一间安静的无烟房。'],
+          ['A', 'I can confirm three nights for him, and a clean, bright non-smoking room is available.', '好的，三晚都可以安排。我们正好有一间干净明亮的无烟房。'],
+          ['B', 'That is wonderful news, and could you tell me what time guests need to check out?', '那太好了！请问客人最晚几点需要退房？'],
+          ['A', 'Check-out is at noon, though our staff can safely store his luggage after that.', '退房时间是中午十二点。退房后，我们也可以为他妥善保管行李。'],
+          ['B', 'Could the hotel also call a taxi to the airport when he checks out?', '他退房时，酒店能帮忙叫辆出租车送他去机场吗？'],
+          ['A', 'Yes, we can gladly call a reliable taxi to take him to the airport.', '当然可以，我们会联系一位可靠的出租车司机送他去机场。'],
+          ['B', 'I really appreciate that, so could you please email me the final booking confirmation?', '太感谢了！麻烦您把最终的预订确认函发到我的邮箱，好吗？'],
+          ['A', 'Sure, I will email those details shortly, and we look forward to welcoming him.', '没问题，我稍后就把预订详情发到您的邮箱。期待布朗先生的光临！'],
+          ['B', 'I am truly grateful for your patient help, so have a pleasant afternoon.', '非常感谢您这么耐心地帮忙，祝您下午愉快！']
         ]
       },
       {
         id: 'movie', title: '周末一起看电影', short: 'Weekend movie plan', avatar: 'MV', time: '10:08', words: 'A 85词 / B 85词', date: 'Conversation 02',
         messages: [
           { type: 'image', image: 'assets/dialogue/movie.jpg', alt: '同学们在电影院前计划看电影', caption: '场景图 · Weekend movie outing' },
-          ['A', 'Hey, since our exams are over, do you want to watch a movie this weekend?'],
-          ['B', 'That sounds like a fantastic idea, because I really need a break from studying.'],
-          ['A', "Great, let's go on Saturday afternoon and see that exciting new science fiction movie."],
-          ['B', 'Sorry, I have a basketball game on Saturday afternoon, so how about Sunday at two?'],
-          ['A', 'Sunday at two works really well, so where do you think we should meet?'],
-          ['B', 'We could meet outside the main entrance of Star Cinema near the subway station.'],
-          ['A', 'That spot is super convenient, and I can book our tickets online later tonight.'],
-          ['B', 'Awesome, please choose seats in the middle row so we have the best view.'],
-          ['A', 'Sure, I will grab those seats and buy buttered popcorn before the movie starts.'],
-          ['B', 'You are really thoughtful, and I will happily buy you a cold drink there.'],
-          ['A', "Deal, so we will meet on Sunday at two outside Star Cinema's main entrance."],
-          ['B', "Perfect, I can't wait to relax and enjoy this great movie together on Sunday."]
+          ['A', 'Hey, since our exams are over, do you want to watch a movie this weekend?', '嘿，咱们都考完试了，这周末要不要一起去看场电影？'],
+          ['B', 'That sounds like a fantastic idea, because I really need a break from studying.', '好主意！复习了这么久，我正想放松一下呢。'],
+          ['A', "Great, let's go on Saturday afternoon and see that exciting new science fiction movie.", '太好了，那咱们周六下午去看那部新上映的科幻片吧，听说特别刺激！'],
+          ['B', 'Sorry, I have a basketball game on Saturday afternoon, so how about Sunday at two?', '不好意思，我周六下午有场篮球赛。改到周日下午两点怎么样？'],
+          ['A', 'Sunday at two works really well, so where do you think we should meet?', '周日下午两点正合适。你觉得咱们在哪儿碰头好？'],
+          ['B', 'We could meet outside the main entrance of Star Cinema near the subway station.', '咱们可以在地铁站附近那家星光影院的正门口碰头。'],
+          ['A', 'That spot is super convenient, and I can book our tickets online later tonight.', '那儿特别方便。今晚我上网把咱俩的票订了吧。'],
+          ['B', 'Awesome, please choose seats in the middle row so we have the best view.', '太棒了！记得选中间那排的座位，那儿看得最清楚。'],
+          ['A', 'Sure, I will grab those seats and buy buttered popcorn before the movie starts.', '没问题，我就订那排的座位，开场前再买份黄油爆米花。'],
+          ['B', 'You are really thoughtful, and I will happily buy you a cold drink there.', '你想得真周到！到时候我请你喝冷饮。'],
+          ['A', "Deal, so we will meet on Sunday at two outside Star Cinema's main entrance.", '一言为定！周日下午两点，星光影院正门口见。'],
+          ['B', "Perfect, I can't wait to relax and enjoy this great movie together on Sunday.", '好呀！真盼着周日快点到，咱们一起看场好电影，好好放松一下。']
         ]
       },
       {
         id: 'chengdu', title: '成都特色美食推荐', short: 'Chengdu food recommendations', avatar: 'CD', time: '11:26', words: 'A 86词 / B 86词', date: 'Conversation 03',
         messages: [
           { type: 'image', image: 'assets/dialogue/chengdu.jpg', alt: '食客在成都餐馆分享四川美食', caption: '场景图 · Sichuan food recommendations' },
-          ['A', "Hi, I'm visiting Chengdu for the first time and want to taste some local food."],
-          ['B', 'Welcome to my hometown, where you can find delicious dishes on almost every street.'],
-          ['A', 'I love rich, tasty meals with mild spice, so what dishes would you suggest?'],
-          ['B', 'Mapo tofu is made with soft tofu, beef, and chili oil, so it tastes spicy.'],
-          ['A', 'That sounds wonderful already, and is there another popular dish with much less spice?'],
-          ['B', 'Sweet and sour spare ribs use pork, sugar, and vinegar, so they taste sweet and sour.'],
-          ['A', 'Could you tell me if the mapo tofu will actually make my mouth burn?'],
-          ['B', "Don't worry, because the chef can gladly make it only mildly spicy for you."],
-          ['A', 'That makes me brave enough to finally choose mapo tofu for my dinner tonight.'],
-          ['B', 'Great choice, and remember to eat it with steamed rice to calm the heat.'],
-          ['A', "Thanks for that helpful tip, and I can't wait to enjoy this famous local dish."],
-          ['B', 'My pleasure, and I hope you love every bite of your Chengdu trip.']
+          ['A', "Hi, I'm visiting Chengdu for the first time and want to taste some local food.", '你好，我是第一次来成都，想尝尝当地的特色菜。'],
+          ['B', 'Welcome to my hometown, where you can find delicious dishes on almost every street.', '欢迎来我的家乡成都！这儿几乎每条街上都有好吃的。'],
+          ['A', 'I love rich, tasty meals with mild spice, so what dishes would you suggest?', '我喜欢味道浓郁、稍微带点辣的菜。你有什么推荐吗？'],
+          ['B', 'Mapo tofu is made with soft tofu, beef, and chili oil, so it tastes spicy.', '麻婆豆腐是用嫩豆腐、牛肉末和辣椒油做的，吃起来挺辣的。'],
+          ['A', 'That sounds wonderful already, and is there another popular dish with much less spice?', '听着就很香！还有没有也很受欢迎、但没那么辣的菜？'],
+          ['B', 'Sweet and sour spare ribs use pork, sugar, and vinegar, so they taste sweet and sour.', '糖醋排骨是用猪排骨加糖和醋做的，吃起来酸酸甜甜的。'],
+          ['A', 'Could you tell me if the mapo tofu will actually make my mouth burn?', '我想问一下，麻婆豆腐会不会辣得嘴里直冒火啊？'],
+          ['B', "Don't worry, because the chef can gladly make it only mildly spicy for you.", '别担心，跟师傅说一声，就能给你做成微辣的。'],
+          ['A', 'That makes me brave enough to finally choose mapo tofu for my dinner tonight.', '那我就敢试试了，今晚就吃麻婆豆腐！'],
+          ['B', 'Great choice, and remember to eat it with steamed rice to calm the heat.', '选得好！记得配着白米饭吃，能缓解一下辣味。'],
+          ['A', "Thanks for that helpful tip, and I can't wait to enjoy this famous local dish.", '谢谢你提醒我！我都等不及要尝尝这道当地名菜了。'],
+          ['B', 'My pleasure, and I hope you love every bite of your Chengdu trip.', '不客气，祝你这趟成都之旅吃得尽兴，样样都合胃口！']
         ]
       },
       {
         id: 'leshan', title: '周末去乐山旅游规划', short: 'Leshan weekend travel plan', avatar: 'LS', time: '12:03', words: 'A 84词 / B 84词', date: 'Conversation 04',
         messages: [
           { type: 'image', image: 'assets/dialogue/leshan.jpg', alt: '学生在咖啡馆规划乐山旅行', caption: '场景图 · Leshan weekend trip plan' },
-          ['A', "Hey, I'm planning to visit Leshan this weekend to see the famous Giant Buddha."],
-          ['B', "That's an awesome plan, because Leshan offers breathtaking views and great local street food."],
-          ['A', "I want to leave early Saturday morning, so what's the most convenient way there?"],
-          ['B', 'First, a high-speed train departs at 8:30 AM, and one ticket costs 54 yuan.'],
-          ['A', 'That sounds really fast, so could you tell me about a second travel option?'],
-          ['B', 'Sure, a bus leaves at 9:00 AM for 45 yuan, though it takes longer.'],
-          ['A', "Then I'll choose the high-speed train, and could you help me book a ticket?"],
-          ['B', "Of course, just share your passport number, and I'll finish booking it right away."],
-          ['A', "Thanks a lot, and I'm sending my passport number to your phone right now."],
-          ['B', 'Wonderful, your 8:30 AM ticket is officially confirmed, and your seat number is 12A.'],
-          ['A', "You're truly a lifesaver, and I'll bring back tasty local snacks just for you."],
-          ['B', 'What a sweet promise, so enjoy your safe, unforgettable trip to Leshan, my friend!']
+          ['A', "Hey, I'm planning to visit Leshan this weekend to see the famous Giant Buddha.", '嘿，我打算这周末去趟乐山，看看大名鼎鼎的乐山大佛。'],
+          ['B', "That's an awesome plan, because Leshan offers breathtaking views and great local street food.", '这主意太棒了！乐山风景特别美，街头小吃也很好吃。'],
+          ['A', "I want to leave early Saturday morning, so what's the most convenient way there?", '我想周六一早就出发，怎么去最方便？'],
+          ['B', 'First, a high-speed train departs at 8:30 AM, and one ticket costs 54 yuan.', '可以坐高铁，早上八点半有一趟，票价是 54 元。'],
+          ['A', 'That sounds really fast, so could you tell me about a second travel option?', '坐高铁听起来挺快的。还有别的方式可以去吗？'],
+          ['B', 'Sure, a bus leaves at 9:00 AM for 45 yuan, though it takes longer.', '有啊，早上九点有一班大巴，票价 45 元，不过路上要多花点时间。'],
+          ['A', "Then I'll choose the high-speed train, and could you help me book a ticket?", '那我还是坐高铁吧。你能帮我订张票吗？'],
+          ['B', "Of course, just share your passport number, and I'll finish booking it right away.", '当然可以，把你的护照号码发给我，我马上就能帮你订好。'],
+          ['A', "Thanks a lot, and I'm sending my passport number to your phone right now.", '太谢谢了！我这就把护照号码发到你手机上。'],
+          ['B', 'Wonderful, your 8:30 AM ticket is officially confirmed, and your seat number is 12A.', '搞定了！早上八点半的高铁票已经订好了，你的座位是 12A。'],
+          ['A', "You're truly a lifesaver, and I'll bring back tasty local snacks just for you.", '你可帮了我大忙！回来时我一定给你带点乐山的特色小吃。'],
+          ['B', 'What a sweet promise, so enjoy your safe, unforgettable trip to Leshan, my friend!', '你真有心！祝你一路平安，在乐山玩得开心，留下难忘的回忆！']
         ]
       }
     ];
@@ -929,8 +936,15 @@
         if (entry.type === 'image') {
           return `<div class="message-row from-admin"><div class="admin-media"><span class="admin-label">Dialogue Channel · 频道管理员</span><button class="photo" aria-haspopup="dialog"><img src="${entry.image}" alt="${entry.alt}"></button><div class="admin-caption">${entry.caption}</div><span class="message-info">10:08</span></div></div>`;
         }
-        const [speaker, text] = entry;
-        return `<div class="message-row ${speaker === 'A' ? 'from-a' : 'from-b'}" style="animation-delay:${Math.min(index * 18, 180)}ms"><div class="bubble"><span class="sender">${speaker === 'A' ? 'A · Speaker' : 'B · Speaker'}</span><span class="bubble-text">${text}</span><span class="message-info">10:${String(8 + index).padStart(2, '0')}${speaker === 'A' ? '<svg class="checks" viewBox="0 0 24 24" aria-label="已读"><path d="m1.8 13.1 2.8 2.8 6.3-6.3 1.4 1.4-7.7 7.7-4.2-4.2 1.4-1.4Zm7.1 0 2.8 2.8 7.7-7.7 1.4 1.4-9.1 9.1-4.2-4.2 1.4-1.4 1.4 1.4Z"/></svg>' : ''}</span></div></div>`;
+        const [speaker, text, translation] = entry;
+        return `<div class="message-row ${speaker === 'A' ? 'from-a' : 'from-b'}" style="animation-delay:${Math.min(index * 18, 180)}ms">
+          <div class="bubble">
+            <span class="sender">${speaker} · Speaker</span>
+            <span class="bubble-text" lang="en">${text}</span>
+            <small class="translation" lang="zh-CN">${translation}</small>
+            <span class="message-info">10:${String(8 + index).padStart(2, '0')}${speaker === 'A' ? '<svg class="checks" viewBox="0 0 24 24" aria-label="已读"><path d="m1.8 13.1 2.8 2.8 6.3-6.3 1.4 1.4-7.7 7.7-4.2-4.2 1.4-1.4Zm7.1 0 2.8 2.8 7.7-7.7 1.4 1.4-9.1 9.1-4.2-4.2 1.4-1.4 1.4 1.4Z"/></svg>' : ''}</span>
+          </div>
+        </div>`;
       }).join('');
       const session = sessions.get(activeId);
       session.sent.forEach(appendLocal);
