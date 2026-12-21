@@ -1,0 +1,949 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Telegram 风格英语情景对话练习页面" />
+  <title>Dialogue · Telegram Style Conversations</title>
+  <style>
+    :root {
+      --tg-blue: #2aabee;
+      --tg-blue-dark: #218dcc;
+      --tg-bg: #d9e9f5;
+      --tg-wallpaper: #dcecf7;
+      --tg-ink: #182533;
+      --tg-muted: #70808f;
+      --bubble-in: #ffffff;
+      --bubble-out: #effdde;
+      --surface: #fff;
+      --field: #f1f4f6;
+      --hover: #eaf6fd;
+      --header: var(--tg-blue);
+      --out-label: #4b8e5e;
+      --caption: #526976;
+      --border: rgba(30, 55, 75, 0.12);
+      --shadow: 0 18px 50px rgba(22, 63, 93, 0.18);
+    }
+    :root.dark {
+      color-scheme: dark;
+      --surface: #172434;
+      --field: #101c2a;
+      --hover: #253b50;
+      --header: #203449;
+      --tg-blue: #378bca;
+      --tg-blue-dark: #78c8ff;
+      --tg-ink: #eaf2fa;
+      --tg-muted: #a3b6ca;
+      --tg-wallpaper: #0d1825;
+      --bubble-in: #203144;
+      --bubble-out: #244e70;
+      --out-label: #a3d9ff;
+      --caption: #bfd1e1;
+      --border: rgba(174, 204, 231, .14);
+      --shadow: 0 18px 50px rgba(0, 0, 0, .32);
+    }
+    .dark body { background: linear-gradient(135deg, #0c1420, #172e43); }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--tg-blue-dark); outline-offset: -2px; }
+
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      color: var(--tg-ink);
+      background: linear-gradient(135deg, #b9d8ec 0%, #e8f4fb 48%, #c5e2f4 100%);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    button { font: inherit; color: inherit; cursor: pointer; }
+    .app-shell {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: clamp(12px, 3vw, 40px);
+      display: grid;
+      place-items: center;
+    }
+    .telegram {
+      width: min(1180px, 100%);
+      height: min(820px, calc(100vh - clamp(24px, 6vw, 80px)));
+      height: min(820px, calc(100dvh - clamp(24px, 6vw, 80px)));
+      display: grid;
+      grid-template-rows: minmax(0, 1fr);
+      grid-template-columns: 320px minmax(0, 1fr);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+    }
+    .sidebar-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 16px 13px;
+      border-bottom: 1px solid var(--border);
+    }
+    .menu-button, .icon-button {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      color: var(--tg-muted);
+      background: transparent;
+      cursor: pointer;
+      transition: background .18s ease, color .18s ease, transform .18s ease;
+    }
+    .menu-button:hover, .icon-button:hover, .icon-button[aria-expanded="true"] { color: var(--tg-blue-dark); background: var(--hover); }
+    .menu-button:active, .icon-button:active { transform: scale(.94); }
+    .menu-button svg, .icon-button svg { width: 21px; height: 21px; fill: currentColor; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .brand-mark {
+      width: 29px;
+      height: 29px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--tg-blue);
+    }
+    .brand-mark svg { width: 17px; height: 17px; fill: currentColor; transform: translate(-1px, 1px); }
+    .search-wrap { padding: 12px 14px 9px; }
+    .search {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px 0 37px;
+      border: 0;
+      outline: 0;
+      border-radius: 10px;
+      color: var(--tg-ink);
+      background: #f1f4f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2370808f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center;
+      font-size: 14px;
+    }
+    .search { background-color: var(--field); }
+    .chat-list {
+      margin: 0;
+      padding: 5px 8px 12px;
+      list-style: none;
+      overflow: auto;
+    }
+    .chat-item { margin: 2px 0; }
+    .chat-button {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 47px minmax(0, 1fr) auto;
+      gap: 11px;
+      align-items: center;
+      padding: 10px 10px;
+      border: 0;
+      border-radius: 11px;
+      text-align: left;
+      background: transparent;
+      cursor: pointer;
+      transition: background .18s ease;
+    }
+    .chat-button:hover { background: var(--hover); }
+    .chat-button.active { color: #fff; background: var(--tg-blue); }
+    .avatar {
+      width: 47px;
+      height: 47px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      background: linear-gradient(145deg, #7dcbf2, #398fca);
+    }
+    .chat-button:nth-child(2) .avatar { background: linear-gradient(145deg, #e5a1c7, #ac5c92); }
+    .chat-button:nth-child(3) .avatar { background: linear-gradient(145deg, #efc86d, #d98739); }
+    .chat-button:nth-child(4) .avatar { background: linear-gradient(145deg, #8ad2a8, #39a078); }
+    .chat-meta { min-width: 0; }
+    .chat-title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 700; }
+    .chat-index {
+      display: inline-flex;
+      width: 22px;
+      height: 18px;
+      align-items: center;
+      justify-content: center;
+      margin-right: 5px;
+      border-radius: 5px;
+      color: var(--tg-blue-dark);
+      background: var(--hover);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      vertical-align: 1px;
+    }
+    .chat-button.active .chat-index { color: var(--tg-blue); background: rgba(255,255,255,.88); }
+    .chat-preview { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 4px; color: var(--tg-muted); font-size: 12px; }
+    .chat-button.active .chat-preview, .chat-button.active .chat-time { color: rgba(255,255,255,.82); }
+    .chat-time { align-self: start; color: var(--tg-muted); font-size: 11px; }
+
+    .conversation {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      min-height: 0;
+      flex-direction: column;
+      background: var(--tg-wallpaper);
+    }
+    .conversation-head {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 17px;
+      color: #fff;
+      background: var(--header);
+      box-shadow: 0 1px 0 rgba(0,0,0,.06);
+    }
+    .head-person { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .head-person .avatar { width: 43px; height: 43px; background: rgba(255,255,255,.22); }
+    .head-copy { min-width: 0; }
+    .head-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; font-weight: 700; }
+    .head-status { margin-top: 3px; color: rgba(255,255,255,.82); font-size: 12px; }
+    .head-actions { display: flex; gap: 1px; }
+    .head-actions .icon-button { color: #fff; }
+    .head-actions .icon-button:hover, .head-actions .icon-button[aria-expanded="true"] { color: #fff; background: rgba(255,255,255,.15); }
+
+    .chat-area {
+      flex: 1;
+      min-height: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: 24px clamp(14px, 4vw, 55px) 28px;
+      background-color: var(--tg-wallpaper);
+      background-image: radial-gradient(rgba(64, 136, 177, .13) 1px, transparent 1px), radial-gradient(rgba(64, 136, 177, .09) 1px, transparent 1px);
+      background-position: 0 0, 12px 13px;
+      background-size: 25px 25px, 25px 25px;
+    }
+    .chat-area::-webkit-scrollbar,
+    .chat-list::-webkit-scrollbar { width: 8px; }
+    .chat-area::-webkit-scrollbar-thumb,
+    .chat-list::-webkit-scrollbar-thumb {
+      border: 2px solid transparent;
+      border-radius: 10px;
+      background: rgba(72, 126, 155, .35);
+      background-clip: padding-box;
+    }
+    .chat-area::-webkit-scrollbar-track,
+    .chat-list::-webkit-scrollbar-track { background: transparent; }
+    .date-chip {
+      width: max-content;
+      margin: 0 auto 18px;
+      padding: 5px 12px;
+      border-radius: 12px;
+      color: var(--caption);
+      background: var(--field);
+      box-shadow: 0 1px 2px rgba(47, 94, 121, .08);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .messages { display: flex; flex-direction: column; gap: 8px; }
+    .message-row { display: flex; animation: rise .28s ease both; }
+    .message-row.from-b { justify-content: flex-start; }
+    .message-row.from-a { justify-content: flex-end; }
+    .message-row.from-admin { justify-content: flex-start; }
+    .bubble {
+      position: relative;
+      max-width: min(78%, 650px);
+      padding: 9px 11px 18px;
+      border-radius: 13px;
+      color: var(--tg-ink);
+      background: var(--bubble-in);
+      box-shadow: 0 1px 1px rgba(42, 83, 106, .14);
+      font-size: 14px;
+      line-height: 1.48;
+    }
+    .from-a .bubble { background: var(--bubble-out); }
+    .from-b .bubble::before, .from-a .bubble::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 14px;
+      height: 15px;
+      background: inherit;
+    }
+    .from-b .bubble::before { left: -7px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+    .from-a .bubble::before { right: -7px; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+    .sender { display: block; margin-bottom: 3px; color: var(--tg-blue-dark); font-size: 11px; font-weight: 700; }
+    .from-a .sender { color: var(--out-label); }
+    .bubble-text { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .message-info { position: absolute; right: 9px; bottom: 4px; display: flex; align-items: center; gap: 3px; color: #8da0ac; font-size: 10px; }
+    .from-a .message-info { color: var(--out-label); }
+    .checks { width: 14px; height: 12px; fill: currentColor; }
+    .admin-media {
+      position: relative;
+      width: min(78%, 455px);
+      overflow: hidden;
+      padding: 7px 7px 25px;
+      border-radius: 13px;
+      background: var(--bubble-in);
+      box-shadow: 0 1px 1px rgba(42, 83, 106, .14);
+    }
+    .admin-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 5px 7px;
+      color: var(--tg-blue-dark);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .admin-label::before {
+      content: "✦";
+      width: 17px;
+      height: 17px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--tg-blue);
+      font-size: 10px;
+    }
+    .admin-media img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 9px;
+    }
+    .admin-caption {
+      margin: 8px 4px 0;
+      color: var(--caption);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .admin-media .message-info { right: 12px; bottom: 6px; }
+
+    .panel {
+      position: absolute;
+      color: var(--tg-ink);
+      z-index: 3;
+      padding: 7px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 28px rgba(14, 42, 65, .21);
+      animation: rise .15s ease-out;
+    }
+    #options { top: 57px; right: 12px; }
+    #theme {
+      border: 0;
+      background: transparent;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+    #theme:hover, .emoji-tabs button:hover, .emoji-grid button:hover { background: var(--hover); }
+    #theme::after {
+      content: "";
+      margin-left: 18px;
+      width: 34px;
+      height: 20px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 10px 50%, white 7px, transparent 8px) #afbdc9;
+    }
+    #theme[aria-checked="true"]::after {
+      background: radial-gradient(circle at 24px 50%, white 7px, transparent 8px) var(--tg-blue);
+    }
+    .composer {
+      position: relative;
+      flex: none;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 11px 15px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .composer-box {
+      display: flex;
+      flex: 1;
+      align-items: flex-end;
+      min-width: 0;
+      padding: 2px 4px 2px 13px;
+      border-radius: 21px;
+      background: var(--field);
+    }
+    .composer-box:focus-within { box-shadow: inset 0 0 0 1px var(--tg-blue); }
+    #draft {
+      min-width: 0;
+      flex: 1;
+      resize: none;
+      border: none;
+      outline: none;
+      padding: 8px 0;
+      margin: 0;
+      font: inherit;
+      font-size: 16px;
+      line-height: 22px;
+      max-height: min(116px, 22dvh);
+      color: inherit;
+      background: transparent;
+    }
+    #draft::placeholder, .search::placeholder { color: var(--tg-muted); }
+    .composer .icon-button { flex: none; }
+    #attach, #send { width: 42px; height: 42px; color: var(--tg-blue-dark); }
+    #send { color: #fff; background: var(--tg-blue); }
+    #send:hover { filter: brightness(.94); }
+    #send:disabled { opacity: .55; cursor: default; }
+    #emojis {
+      bottom: calc(100% + 6px);
+      right: 12px;
+      width: min(360px, calc(100% - 24px));
+      max-height: min(320px, 52vh);
+      max-height: min(320px, 52dvh);
+      display: flex;
+      flex-direction: column;
+    }
+    .emoji-tabs, .emoji-grid { display: grid; gap: 2px; }
+    .emoji-tabs { grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    .emoji-grid { grid-template-columns: repeat(auto-fit, minmax(37px, 1fr)); overflow-y: auto; overscroll-behavior: contain; padding-top: 6px; }
+    .emoji-tabs button, .emoji-grid button { background: transparent; border-radius: 9px; border: 0; padding: 0; height: 40px; }
+    .emoji-tabs button { color: var(--tg-muted); font-size: 13px; height: 32px; }
+    .emoji-tabs button[aria-pressed="true"] { background: var(--hover); color: var(--tg-blue-dark); font-weight: bold; }
+    .emoji-grid button { font-size: 24px; }
+    .emoji-grid button:is(:hover, :focus-visible) span, .animated-emoji {
+      display: inline-block;
+      transform-origin: center bottom;
+      animation: bounce .65s ease-in-out 2;
+    }
+    .animated-emoji { font-size: 40px; }
+    @keyframes bounce {
+      0%, 100% { transform: none; }
+      30% { transform: translateY(-5px) rotate(-12deg) scale(1.12); }
+      65% { transform: rotate(10deg); }
+    }
+    #attachments {
+      flex: none;
+      background: var(--surface);
+      padding: 8px 14px;
+      border-top: 1px solid var(--border);
+      color: var(--caption);
+      font-size: 12px;
+    }
+    #thumbnails { display: flex; gap: 8px; overflow-x: auto; padding-top: 6px; }
+    .thumbnail { flex: none; position: relative; }
+    .thumbnail img, .thumbnail video { display: block; width: 76px; height: min(68px, 12dvh); object-fit: cover; border-radius: 9px; }
+    .remove-file, .viewer-action {
+      border-radius: 50%;
+      color: white;
+      border: none;
+      background: rgba(10, 18, 27, .7);
+      display: grid;
+      place-items: center;
+    }
+    .remove-file { position: absolute; top: 2px; right: 2px; width: 24px; height: 24px; font-size: 18px; }
+    .local-message { min-width: 90px; padding-bottom: 21px; }
+    .photo { display: block; border: 0; padding: 0; background: transparent; border-radius: 9px; cursor: zoom-in; }
+    .admin-media .photo { width: 100%; }
+    .local-media { width: min(78%, 360px); padding: 7px 7px 21px; }
+    .local-media img, .local-media video { width: 100%; height: auto; max-height: 42vh; object-fit: contain; display: block; border-radius: 9px; }
+    .local-media .photo { width: 100%; }
+    .local-media .bubble-text { margin: 6px 4px 0; }
+    #viewer {
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      background: transparent;
+      color: white;
+      border: 0;
+    }
+    #viewer::backdrop { background: rgba(5, 12, 20, .93); }
+    #viewer[open] { display: flex; flex-direction: column; }
+    .viewer-bar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: #0e1722; }
+    #viewerTitle { flex: 1; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; font-size: 14px; }
+    .viewer-action { width: 40px; height: 40px; font-size: 24px; background: #233142; }
+    .viewer-action:hover { background: #354b62; }
+    #canvas { flex: 1; min-height: 0; overflow: auto; display: flex; padding: 12px; }
+    #fullImage { max-width: 100%; max-height: 100%; flex: none; margin: auto; cursor: zoom-in; }
+    #canvas.zoomed #fullImage { max-width: none; max-height: none; cursor: zoom-out; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 780px) {
+      .app-shell { padding: 0; }
+      .telegram { width: 100%; height: 100vh; height: 100dvh; border: 0; border-radius: 0; grid-template-columns: minmax(0, 1fr); }
+      .sidebar { display: none; }
+      .telegram.show-sidebar .sidebar { display: flex; position: absolute; z-index: 5; inset: 0 auto 0 0; width: min(86vw, 330px); box-shadow: 12px 0 32px rgba(13, 59, 91, .23); }
+      .telegram.show-sidebar .conversation::after { content: ""; position: absolute; inset: 0; z-index: 4; background: rgba(16, 44, 65, .32); }
+      .composer { padding: 8px 7px calc(8px + env(safe-area-inset-bottom)); gap: 4px; }
+      .chat-area { padding: 18px 11px 24px; }
+      .bubble { max-width: 88%; font-size: 13.5px; }
+      .head-title { font-size: 15px; }
+      .conversation-head { padding: 9px 9px 9px 5px; }
+      .head-actions .icon-button.search-action { display: none; }
+    }
+    @media (min-width: 781px) { .mobile-menu { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .message-row, .panel, .animated-emoji, .emoji-grid button span { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="telegram" id="telegramApp" aria-label="Telegram 风格对话练习">
+      <aside class="sidebar" aria-label="对话列表">
+        <div class="sidebar-top">
+          <button class="menu-button" id="desktopMenu" aria-label="菜单">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+          </button>
+          <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.2 4.3-3.1 15.2c-.2 1.1-.8 1.4-1.7.9l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1.1.5l.4-4.9 8.9-8.1c.4-.4-.1-.6-.6-.2L6 13.5l-4.7-1.5c-1-.3-1-1 .2-1.5L20 3.9c.8-.3 1.5.2 1.2.4Z"/></svg></span>Dialogue</div>
+        </div>
+        <div class="search-wrap"><input class="search" id="searchChats" type="search" placeholder="搜索对话" aria-label="搜索对话" /></div>
+        <ul class="chat-list" id="chatList"></ul>
+      </aside>
+
+      <section class="conversation">
+        <header class="conversation-head">
+          <div class="head-person">
+            <button class="icon-button mobile-menu" id="mobileMenu" aria-label="打开对话列表"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+            <span class="avatar" id="headAvatar">HR</span>
+            <div class="head-copy"><div class="head-title" id="headTitle"></div><div class="head-status">在线 · 英语情景练习</div></div>
+          </div>
+          <div class="head-actions">
+            <button class="icon-button search-action" aria-label="搜索消息"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20.7 19.3-4.4-4.4a7.5 7.5 0 1 0-1.4 1.4l4.4 4.4 1.4-1.4ZM5 10.5a5.5 5.5 0 1 1 11 0 5.5 5.5 0 0 1-11 0Z"/></svg></button>
+            <button class="icon-button" id="more" aria-label="更多选项" aria-expanded="false" aria-controls="options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+          </div>
+          <div class="panel" id="options" hidden>
+            <button id="theme" role="switch" aria-checked="false">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+              暗色模式
+            </button>
+          </div>
+        </header>
+
+        <div class="chat-area" id="chatArea" tabindex="0" role="region" aria-label="聊天记录">
+          <div class="date-chip" id="dateChip">Conversation 01</div>
+          <div class="messages" id="messages" role="log" aria-label="消息"></div>
+        </div>
+        <section id="attachments" aria-label="待发送的附件" hidden>
+          <span>仅本地预览，不会上传 · 刷新后清空</span>
+          <span id="fileError" role="alert"></span>
+          <div id="thumbnails"></div>
+        </section>
+        <div class="composer" aria-label="消息输入区">
+          <input id="files" type="file" multiple accept="image/*,video/*" hidden>
+          <button class="icon-button" id="attach" aria-label="添加本地图片或视频" title="选择图片或视频，仅本地预览"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13v-2h-6V5h-2v6H5v2h6v6h2v-6z"/></svg></button>
+          <div class="composer-box">
+            <textarea id="draft" rows="1" aria-label="输入消息" placeholder="输入消息…" title="Enter 发送，Shift + Enter 换行" autocomplete="off"></textarea>
+            <button class="icon-button" id="smile" aria-label="表情图集" aria-expanded="false" aria-controls="emojis">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9.6"/><path d="M8 14q4 5 8 0"/></g><circle cx="8.5" cy="9" r="1.3"/><circle cx="15.5" cy="9" r="1.3"/></svg>
+            </button>
+          </div>
+          <button class="icon-button" id="send" aria-label="发送消息" title="发送到本地会话" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 20 18-8L3 4v6l12 2-12 2v6Z"/></svg></button>
+          <section class="panel" id="emojis" aria-label="表情图集" hidden>
+            <div class="emoji-tabs" id="categories"></div>
+            <div class="emoji-grid" id="grid"></div>
+          </section>
+        </div>
+      </section>
+    </section>
+  </main>
+  <dialog id="viewer" aria-labelledby="viewerTitle">
+    <div class="viewer-bar">
+      <span id="viewerTitle"></span>
+      <button class="viewer-action" id="zoom" aria-label="放大图片">+</button>
+      <button class="viewer-action" id="closeViewer" aria-label="关闭图片">×</button>
+    </div>
+    <div id="canvas"><img id="fullImage" alt=""></div>
+  </dialog>
+
+  <script>
+    const conversations = [
+      {
+        id: 'hotel', title: '酒店预订房间', short: 'Sunny Hotel · room reservation', avatar: 'HR', time: '09:41', words: 'A 87词 / B 87词', date: 'Conversation 01',
+        messages: [
+          { type: 'image', image: 'assets/dialogue/hotel.jpg', alt: 'Sunny Hotel 前台与秘书通话场景', caption: '场景图 · Sunny Hotel room reservation' },
+          ['A', 'Thank you for calling the Sunny Hotel front desk, and how may I assist you today?'],
+          ['B', "Hello, I am calling as Mr. Brown's secretary to book a comfortable room for him."],
+          ['A', 'It is my pleasure to help you make a reservation for him right now.'],
+          ['B', 'He will stay for three nights, so we would really prefer a quiet non-smoking room.'],
+          ['A', 'I can confirm three nights for him, and a clean, bright non-smoking room is available.'],
+          ['B', 'That is wonderful news, and could you tell me what time guests need to check out?'],
+          ['A', 'Check-out is at noon, though our staff can safely store his luggage after that.'],
+          ['B', 'Could the hotel also call a taxi to the airport when he checks out?'],
+          ['A', 'Yes, we can gladly call a reliable taxi to take him to the airport.'],
+          ['B', 'I really appreciate that, so could you please email me the final booking confirmation?'],
+          ['A', 'Sure, I will email those details shortly, and we look forward to welcoming him.'],
+          ['B', 'I am truly grateful for your patient help, so have a pleasant afternoon.']
+        ]
+      },
+      {
+        id: 'movie', title: '周末一起看电影', short: 'Weekend movie plan', avatar: 'MV', time: '10:08', words: 'A 85词 / B 85词', date: 'Conversation 02',
+        messages: [
+          { type: 'image', image: 'assets/dialogue/movie.jpg', alt: '同学们在电影院前计划看电影', caption: '场景图 · Weekend movie outing' },
+          ['A', 'Hey, since our exams are over, do you want to watch a movie this weekend?'],
+          ['B', 'That sounds like a fantastic idea, because I really need a break from studying.'],
+          ['A', "Great, let's go on Saturday afternoon and see that exciting new science fiction movie."],
+          ['B', 'Sorry, I have a basketball game on Saturday afternoon, so how about Sunday at two?'],
+          ['A', 'Sunday at two works really well, so where do you think we should meet?'],
+          ['B', 'We could meet outside the main entrance of Star Cinema near the subway station.'],
+          ['A', 'That spot is super convenient, and I can book our tickets online later tonight.'],
+          ['B', 'Awesome, please choose seats in the middle row so we have the best view.'],
+          ['A', 'Sure, I will grab those seats and buy buttered popcorn before the movie starts.'],
+          ['B', 'You are really thoughtful, and I will happily buy you a cold drink there.'],
+          ['A', "Deal, so we will meet on Sunday at two outside Star Cinema's main entrance."],
+          ['B', "Perfect, I can't wait to relax and enjoy this great movie together on Sunday."]
+        ]
+      },
+      {
+        id: 'chengdu', title: '成都特色美食推荐', short: 'Chengdu food recommendations', avatar: 'CD', time: '11:26', words: 'A 86词 / B 86词', date: 'Conversation 03',
+        messages: [
+          { type: 'image', image: 'assets/dialogue/chengdu.jpg', alt: '食客在成都餐馆分享四川美食', caption: '场景图 · Sichuan food recommendations' },
+          ['A', "Hi, I'm visiting Chengdu for the first time and want to taste some local food."],
+          ['B', 'Welcome to my hometown, where you can find delicious dishes on almost every street.'],
+          ['A', 'I love rich, tasty meals with mild spice, so what dishes would you suggest?'],
+          ['B', 'Mapo tofu is made with soft tofu, beef, and chili oil, so it tastes spicy.'],
+          ['A', 'That sounds wonderful already, and is there another popular dish with much less spice?'],
+          ['B', 'Sweet and sour spare ribs use pork, sugar, and vinegar, so they taste sweet and sour.'],
+          ['A', 'Could you tell me if the mapo tofu will actually make my mouth burn?'],
+          ['B', "Don't worry, because the chef can gladly make it only mildly spicy for you."],
+          ['A', 'That makes me brave enough to finally choose mapo tofu for my dinner tonight.'],
+          ['B', 'Great choice, and remember to eat it with steamed rice to calm the heat.'],
+          ['A', "Thanks for that helpful tip, and I can't wait to enjoy this famous local dish."],
+          ['B', 'My pleasure, and I hope you love every bite of your Chengdu trip.']
+        ]
+      },
+      {
+        id: 'leshan', title: '周末去乐山旅游规划', short: 'Leshan weekend travel plan', avatar: 'LS', time: '12:03', words: 'A 84词 / B 84词', date: 'Conversation 04',
+        messages: [
+          { type: 'image', image: 'assets/dialogue/leshan.jpg', alt: '学生在咖啡馆规划乐山旅行', caption: '场景图 · Leshan weekend trip plan' },
+          ['A', "Hey, I'm planning to visit Leshan this weekend to see the famous Giant Buddha."],
+          ['B', "That's an awesome plan, because Leshan offers breathtaking views and great local street food."],
+          ['A', "I want to leave early Saturday morning, so what's the most convenient way there?"],
+          ['B', 'First, a high-speed train departs at 8:30 AM, and one ticket costs 54 yuan.'],
+          ['A', 'That sounds really fast, so could you tell me about a second travel option?'],
+          ['B', 'Sure, a bus leaves at 9:00 AM for 45 yuan, though it takes longer.'],
+          ['A', "Then I'll choose the high-speed train, and could you help me book a ticket?"],
+          ['B', "Of course, just share your passport number, and I'll finish booking it right away."],
+          ['A', "Thanks a lot, and I'm sending my passport number to your phone right now."],
+          ['B', 'Wonderful, your 8:30 AM ticket is officially confirmed, and your seat number is 12A.'],
+          ['A', "You're truly a lifesaver, and I'll bring back tasty local snacks just for you."],
+          ['B', 'What a sweet promise, so enjoy your safe, unforgettable trip to Leshan, my friend!']
+        ]
+      }
+    ];
+
+    const app = document.getElementById('telegramApp');
+    const chatList = document.getElementById('chatList');
+    const messages = document.getElementById('messages');
+    const headTitle = document.getElementById('headTitle');
+    const headAvatar = document.getElementById('headAvatar');
+    const dateChip = document.getElementById('dateChip');
+    const chatArea = document.getElementById('chatArea');
+    let activeId = conversations[0].id;
+    const byId = id => document.getElementById(id);
+    const draft = byId('draft');
+    const send = byId('send');
+    const viewer = byId('viewer');
+    const fullImage = byId('fullImage');
+    const canvas = byId('canvas');
+    const zoom = byId('zoom');
+    const theme = byId('theme');
+    const files = byId('files');
+    const sessions = new Map(conversations.map(chat => [chat.id, {
+      text: '', pending: [], sent: [], error: ''
+    }]));
+
+    function setDark(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      theme.setAttribute('aria-checked', String(dark));
+    }
+    try { setDark(localStorage.getItem('dialogue.theme') === 'dark'); } catch {}
+    theme.addEventListener('click', () => {
+      const dark = !document.documentElement.classList.contains('dark');
+      setDark(dark);
+      try { localStorage.setItem('dialogue.theme', dark ? 'dark' : 'light'); } catch {}
+    });
+
+    const panels = [byId('more'), byId('smile')];
+    function openPanel(trigger) {
+      for (const button of panels) {
+        const visible = trigger === button;
+        button.setAttribute('aria-expanded', String(visible));
+        byId(button.getAttribute('aria-controls')).hidden = !visible;
+      }
+    }
+    for (const button of panels) {
+      button.addEventListener('click', () => openPanel(button.getAttribute('aria-expanded') === 'true' ? null : button));
+    }
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.panel, #more, #smile')) openPanel(null);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || viewer.open) return;
+      const trigger = panels.find(button => button.getAttribute('aria-expanded') === 'true');
+      openPanel(null);
+      trigger?.focus();
+      app.classList.remove('show-sidebar');
+    });
+
+    function setZoom(enlarged) {
+      const width = fullImage.clientWidth;
+      canvas.classList.toggle('zoomed', enlarged);
+      fullImage.style.width = enlarged ? `${width * 2}px` : '';
+      zoom.textContent = enlarged ? '−' : '+';
+      zoom.setAttribute('aria-label', enlarged ? '适应窗口' : '放大图片');
+      canvas.scrollLeft = (canvas.scrollWidth - canvas.clientWidth) / 2;
+      canvas.scrollTop = (canvas.scrollHeight - canvas.clientHeight) / 2;
+    }
+    app.addEventListener('click', event => {
+      const image = event.target.closest('.photo')?.querySelector('img');
+      if (!image) return;
+      byId('viewerTitle').textContent = fullImage.alt = image.alt;
+      fullImage.src = image.src;
+      viewer.showModal();
+      setZoom(false);
+    });
+    zoom.onclick = fullImage.onclick = () => setZoom(!canvas.classList.contains('zoomed'));
+    byId('closeViewer').onclick = () => viewer.close();
+    canvas.onclick = event => { if (event.target === canvas) viewer.close(); };
+    viewer.addEventListener('close', () => fullImage.removeAttribute('src'));
+
+    const collection = {
+      '笑脸': '😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😋 😛 😜 🤪 🤓 😎 🥳 🤩 🥹 😏 🤔 🫡 🤭 🫢 🫠 😮 🤯 😳 🥺 😢 😭 😤 😡 😱 😴 🥱 🤗 🤫 😶 😷 🤠',
+      '手势': '👋 🤚 🖐️ ✋ 🖖 👌 🤌 🤏 ✌️ 🤞 🫰 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 🫶 👐 🤲 🤝 🙏 ✍️ 💅 💪 👀',
+      '自然': '🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐣 🐥 🐧 🦉 🦋 🐝 🐢 🐳 🐬 🌷 🌹 🌻 🌱 🌿 🍀 🌲 🌵 🌞 🌙 ⭐ 🌈',
+      '美食': '🍎 🍊 🍋 🍉 🍇 🍓 🍒 🍑 🥝 🍍 🥑 🌽 🌶️ 🍞 🥐 🍔 🍟 🍕 🍿 🥗 🍜 🍲 🍚 🥟 🍣 🍤 🍦 🍩 🍪 🎂 ☕ 🍵 🥤 🧋 🥛 🍫',
+      '活动': '❤️ 🧡 💛 💚 💙 💜 🩷 💕 💖 💯 🔥 ✨ 🎉 🎊 🎁 🎈 🎵 🎬 🎟️ 📸 🏀 ⚽ 🎮 🏆 🏨 🚕 🚌 🚄 ✈️ 🧳 🗺️ 🏔️ 🌏 📚 ✅ 💡'
+    };
+    const grid = byId('grid');
+    for (const [category, symbols] of Object.entries(collection)) {
+      const tab = document.createElement('button');
+      tab.textContent = category;
+      tab.onclick = () => {
+        for (const item of byId('categories').children) item.setAttribute('aria-pressed', String(item === tab));
+        grid.replaceChildren();
+        for (const symbol of symbols.split(' ')) {
+          const choice = document.createElement('button');
+          const icon = document.createElement('span');
+          icon.textContent = symbol;
+          choice.append(icon);
+          choice.onclick = () => {
+            draft.setRangeText(symbol, draft.selectionStart, draft.selectionEnd, 'end');
+            syncDraft();
+          };
+          grid.append(choice);
+        }
+        grid.scrollTop = 0;
+      };
+      byId('categories').append(tab);
+    }
+    byId('categories').firstElementChild.click();
+
+    function syncDraft() {
+      const session = sessions.get(activeId);
+      session.text = draft.value;
+      draft.style.height = 'auto';
+      draft.style.height = `${draft.scrollHeight}px`;
+      send.disabled = !session.text.trim() && !session.pending.length;
+    }
+
+    // Only blob URLs live in the current document; there is no upload endpoint.
+    function mediaNode(file, preview = false) {
+      const media = document.createElement(file.video ? 'video' : 'img');
+      media.width = file.width;
+      media.height = file.height;
+      media.src = file.url;
+      if (file.video) {
+        media.controls = !preview;
+        media.muted = preview;
+        media.playsInline = true;
+        media.preload = 'metadata';
+        media.setAttribute('aria-label', file.name);
+        return media;
+      }
+      media.alt = file.name;
+      const photo = document.createElement('button');
+      photo.className = 'photo';
+      photo.setAttribute('aria-haspopup', 'dialog');
+      photo.append(media);
+      return photo;
+    }
+
+    function showPending() {
+      const session = sessions.get(activeId);
+      const strip = byId('thumbnails');
+      strip.replaceChildren();
+      byId('attachments').hidden = !session.pending.length && !session.error;
+      byId('fileError').textContent = session.error;
+      for (const file of session.pending) {
+        const thumbnail = document.createElement('div');
+        thumbnail.className = 'thumbnail';
+        const remove = document.createElement('button');
+        remove.className = 'remove-file';
+        remove.textContent = '×';
+        remove.setAttribute('aria-label', `移除 ${file.name}`);
+        remove.onclick = () => {
+          session.pending.splice(session.pending.indexOf(file), 1);
+          URL.revokeObjectURL(file.url);
+          showPending();
+        };
+        thumbnail.append(mediaNode(file, true), remove);
+        strip.append(thumbnail);
+      }
+      syncDraft();
+    }
+
+    async function addFiles(selected) {
+      const session = sessions.get(activeId);
+      session.error = '';
+      for (const file of selected) {
+        const video = file.type.startsWith('video/');
+        const url = URL.createObjectURL(file);
+        const probe = document.createElement(video ? 'video' : 'img');
+        try {
+          await new Promise((resolve, reject) => {
+            if (!video && !file.type.startsWith('image/')) return reject();
+            probe.onerror = reject;
+            if (video) {
+              probe.preload = 'metadata';
+              probe.onloadedmetadata = resolve;
+            } else {
+              probe.onload = resolve;
+            }
+            probe.src = url;
+          });
+          session.pending.push({
+            name: file.name, url, video,
+            width: video ? probe.videoWidth : probe.naturalWidth,
+            height: video ? probe.videoHeight : probe.naturalHeight
+          });
+        } catch {
+          URL.revokeObjectURL(url);
+          session.error = '部分文件无法预览，请选择可播放的视频或图片。';
+        }
+      }
+      if (session === sessions.get(activeId)) showPending();
+    }
+    byId('attach').onclick = () => files.click();
+    files.onchange = () => {
+      const selected = Array.from(files.files);
+      files.value = '';
+      if (selected.length) addFiles(selected);
+    };
+    draft.addEventListener('paste', event => {
+      const pasted = Array.from(event.clipboardData.files);
+      if (pasted.length) {
+        event.preventDefault();
+        addFiles(pasted);
+      }
+    });
+
+    function appendLocal({ text, file, time }) {
+      const row = document.createElement('div');
+      row.className = 'message-row from-a';
+      const bubble = document.createElement('div');
+      bubble.className = file ? 'bubble local-media' : 'bubble local-message';
+      if (file) bubble.append(mediaNode(file));
+      if (text) {
+        const content = document.createElement('span');
+        content.className = 'bubble-text';
+        content.textContent = text;
+        if (/^(?:\p{Extended_Pictographic}[\uFE0F\p{Emoji_Modifier}]*\s*){1,5}$/u.test(text)) {
+          content.classList.add('animated-emoji');
+        }
+        bubble.append(content);
+      }
+      const info = document.createElement('span');
+      info.className = 'message-info';
+      info.textContent = `本地 · ${time}`;
+      bubble.append(info);
+      row.append(bubble);
+      messages.append(row);
+    }
+    function sendLocal() {
+      const session = sessions.get(activeId);
+      const text = draft.value.trim();
+      if (!text && !session.pending.length) return;
+      const time = new Date().toTimeString().slice(0, 5);
+      const batch = session.pending.length ? session.pending : [null];
+      batch.forEach((file, index) => {
+        const entry = { file, text: index === batch.length - 1 ? text : '', time };
+        session.sent.push(entry);
+        appendLocal(entry);
+      });
+      session.pending = [];
+      session.error = '';
+      draft.value = '';
+      showPending();
+      openPanel(null);
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+    draft.oninput = syncDraft;
+    draft.onkeydown = event => {
+      if (event.key === 'Enter' && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
+        event.preventDefault();
+        sendLocal();
+      }
+    };
+    send.onclick = sendLocal;
+
+    function renderList(filter = '') {
+      const query = filter.trim().toLowerCase();
+      chatList.innerHTML = conversations.map((chat, index) => {
+        const visible = !query || `${chat.title} ${chat.short}`.toLowerCase().includes(query);
+        return `<li class="chat-item" data-searchable="${visible}"><button class="chat-button ${chat.id === activeId ? 'active' : ''}" data-id="${chat.id}" aria-pressed="${chat.id === activeId}"><span class="avatar">${chat.avatar}</span><span class="chat-meta"><span class="chat-title"><span class="chat-index">${String(index + 1).padStart(2, '0')}</span>${chat.title}</span><span class="chat-preview">${chat.short}</span></span><span class="chat-time">${chat.time}</span></button></li>`;
+      }).join('');
+      chatList.querySelectorAll('[data-searchable="false"]').forEach(item => item.hidden = true);
+      chatList.querySelectorAll('.chat-button').forEach(btn => btn.addEventListener('click', () => { activeId = btn.dataset.id; render(); app.classList.remove('show-sidebar'); }));
+    }
+
+    function render() {
+      const chat = conversations.find(item => item.id === activeId);
+      if (!chat) return;
+      headTitle.textContent = chat.title;
+      headAvatar.textContent = chat.avatar;
+      dateChip.textContent = `${chat.date} · ${chat.words}`;
+      messages.innerHTML = chat.messages.map((entry, index) => {
+        if (entry.type === 'image') {
+          return `<div class="message-row from-admin"><div class="admin-media"><span class="admin-label">Dialogue Channel · 频道管理员</span><button class="photo" aria-haspopup="dialog"><img src="${entry.image}" alt="${entry.alt}"></button><div class="admin-caption">${entry.caption}</div><span class="message-info">10:08</span></div></div>`;
+        }
+        const [speaker, text] = entry;
+        return `<div class="message-row ${speaker === 'A' ? 'from-a' : 'from-b'}" style="animation-delay:${Math.min(index * 18, 180)}ms"><div class="bubble"><span class="sender">${speaker === 'A' ? 'A · Speaker' : 'B · Speaker'}</span><span class="bubble-text">${text}</span><span class="message-info">10:${String(8 + index).padStart(2, '0')}${speaker === 'A' ? '<svg class="checks" viewBox="0 0 24 24" aria-label="已读"><path d="m1.8 13.1 2.8 2.8 6.3-6.3 1.4 1.4-7.7 7.7-4.2-4.2 1.4-1.4Zm7.1 0 2.8 2.8 7.7-7.7 1.4 1.4-9.1 9.1-4.2-4.2 1.4-1.4 1.4 1.4Z"/></svg>' : ''}</span></div></div>`;
+      }).join('');
+      const session = sessions.get(activeId);
+      session.sent.forEach(appendLocal);
+      draft.value = session.text;
+      showPending();
+      renderList(document.getElementById('searchChats').value);
+      chatArea.scrollTop = 0;
+    }
+
+    document.getElementById('searchChats').addEventListener('input', event => renderList(event.target.value));
+    document.getElementById('mobileMenu').addEventListener('click', () => app.classList.toggle('show-sidebar'));
+    document.getElementById('desktopMenu').addEventListener('click', () => app.classList.toggle('show-sidebar'));
+    render();
+  </script>
+</body>
+</html>
