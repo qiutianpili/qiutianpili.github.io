@@ -57,19 +57,16 @@
 
     button { font: inherit; color: inherit; cursor: pointer; }
     .app-shell {
-      min-height: 100vh;
-      min-height: 100dvh;
-      padding: clamp(12px, 3vw, 40px);
-      display: grid;
-      place-items: center;
+      height: 100vh;
+      height: 100dvh;
+      padding: min(1.5vmin, 24px);
     }
     .telegram {
-      width: min(1180px, 100%);
-      height: min(820px, calc(100vh - clamp(24px, 6vw, 80px)));
-      height: min(820px, calc(100dvh - clamp(24px, 6vw, 80px)));
+      position: relative;
+      height: 100%;
       display: grid;
       grid-template-rows: minmax(0, 1fr);
-      grid-template-columns: 320px minmax(0, 1fr);
+      grid-template-columns: clamp(270px, 24%, 380px) minmax(0, 1fr);
       overflow: hidden;
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -218,13 +215,13 @@
       box-shadow: 0 1px 0 rgba(0,0,0,.06);
     }
     .head-person { display: flex; align-items: center; gap: 11px; min-width: 0; }
-    .head-person .avatar { width: 43px; height: 43px; background: rgba(255,255,255,.22); }
+    .head-person .avatar { flex: none; width: 43px; height: 43px; background: rgba(255,255,255,.22); }
     .head-copy { min-width: 0; }
     .head-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; font-weight: 700; }
-    .head-status { margin-top: 3px; color: rgba(255,255,255,.82); font-size: 12px; }
-    .head-actions { display: flex; gap: 1px; }
-    .head-actions .icon-button { color: #fff; }
-    .head-actions .icon-button:hover, .head-actions .icon-button[aria-expanded="true"] { color: #fff; background: rgba(255,255,255,.15); }
+    .head-status { margin-top: 3px; color: rgba(255,255,255,.82); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .head-actions { display: flex; flex: none; gap: 1px; }
+    .conversation-head .icon-button { flex: none; color: #fff; }
+    .conversation-head .icon-button:hover, .conversation-head .icon-button[aria-expanded="true"] { background: rgba(255,255,255,.15); }
 
     .chat-area {
       flex: 1;
@@ -233,7 +230,7 @@
       overflow-y: auto;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
-      padding: 24px clamp(14px, 4vw, 55px) 28px;
+      padding: 24px clamp(16px, 3vw, 55px) 28px;
       background-color: var(--tg-wallpaper);
       background-image: radial-gradient(rgba(64, 136, 177, .13) 1px, transparent 1px), radial-gradient(rgba(64, 136, 177, .09) 1px, transparent 1px);
       background-position: 0 0, 12px 13px;
@@ -252,6 +249,8 @@
     .chat-list::-webkit-scrollbar-track { background: transparent; }
     .date-chip {
       width: max-content;
+      max-width: 100%;
+      text-align: center;
       margin: 0 auto 18px;
       padding: 5px 12px;
       border-radius: 12px;
@@ -263,20 +262,20 @@
       letter-spacing: .06em;
       text-transform: uppercase;
     }
-    .messages { display: flex; flex-direction: column; gap: 8px; }
+    .messages { display: flex; flex-direction: column; gap: 8px; max-width: 1080px; margin-inline: auto; }
     .message-row { display: flex; animation: rise .28s ease both; }
     .message-row.from-b { justify-content: flex-start; }
     .message-row.from-a { justify-content: flex-end; }
     .message-row.from-admin { justify-content: flex-start; }
     .bubble {
       position: relative;
-      max-width: min(78%, 650px);
+      max-width: min(82%, 46em);
       padding: 9px 11px 18px;
       border-radius: 13px;
       color: var(--tg-ink);
       background: var(--bubble-in);
       box-shadow: 0 1px 1px rgba(42, 83, 106, .14);
-      font-size: 14px;
+      font-size: var(--dialogue-size, 14px);
       line-height: 1.48;
     }
     .from-a .bubble { background: var(--bubble-out); }
@@ -293,11 +292,12 @@
     .sender { display: block; margin-bottom: 3px; color: var(--tg-blue-dark); font-size: 11px; font-weight: 700; }
     .from-a .sender { color: var(--out-label); }
     .bubble-text { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .bubble-text[lang="en"] { font-weight: 700; }
     .translation {
       display: block;
       margin-top: 4px;
       color: var(--caption);
-      font-size: 12px;
+      font-size: max(11px, calc(1em - 2px));
       line-height: 1.6;
     }
     .message-info { position: absolute; right: 9px; bottom: 4px; display: flex; align-items: center; gap: 3px; color: #8da0ac; font-size: 10px; }
@@ -306,6 +306,7 @@
     .admin-media {
       position: relative;
       width: min(78%, 455px);
+      max-width: max(220px, 48dvh);
       overflow: hidden;
       padding: 7px 7px 25px;
       border-radius: 13px;
@@ -358,8 +359,16 @@
       box-shadow: 0 6px 28px rgba(14, 42, 65, .21);
       animation: rise .15s ease-out;
     }
-    #options { top: 57px; right: 12px; }
+    #options {
+      top: 57px;
+      right: 12px;
+      width: min(264px, calc(100% - 24px));
+      max-height: calc(100% - 65px);
+      overflow-y: auto;
+      font-size: 14px;
+    }
     #theme {
+      width: 100%;
       border: 0;
       background: transparent;
       border-radius: 10px;
@@ -367,12 +376,11 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 14px;
     }
-    #theme:hover, .emoji-tabs button:hover, .emoji-grid button:hover { background: var(--hover); }
+    #theme:hover, #resetSize:hover, .emoji-tabs button:hover, .emoji-grid button:hover { background: var(--hover); }
     #theme::after {
       content: "";
-      margin-left: 18px;
+      margin-left: auto;
       width: 34px;
       height: 20px;
       border-radius: 12px;
@@ -381,6 +389,21 @@
     #theme[aria-checked="true"]::after {
       background: radial-gradient(circle at 24px 50%, white 7px, transparent 8px) var(--tg-blue);
     }
+    .size-setting { margin-top: 4px; padding: 7px 12px 3px; border-top: 1px solid var(--border); }
+    .size-heading, .size-slider { display: flex; align-items: center; gap: 10px; }
+    .size-heading output { color: var(--caption); font-variant-numeric: tabular-nums; }
+    #resetSize {
+      margin-left: auto;
+      padding: 6px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--tg-blue-dark);
+      font-size: 13px;
+    }
+    .size-slider { color: var(--caption); font-size: 12px; }
+    .size-slider span:last-child { font-size: 21px; }
+    #fontSize { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--tg-blue); cursor: pointer; }
     .composer {
       position: relative;
       flex: none;
@@ -497,18 +520,27 @@
     #canvas.zoomed #fullImage { max-width: none; max-height: none; cursor: zoom-out; }
 
     @keyframes rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-    @media (max-width: 780px) {
+    @media (max-width: 1024px), (max-height: 640px) {
       .app-shell { padding: 0; }
-      .telegram { width: 100%; height: 100vh; height: 100dvh; border: 0; border-radius: 0; grid-template-columns: minmax(0, 1fr); }
+      .telegram { border: 0; border-radius: 0; }
+    }
+    @media (max-width: 780px) {
+      .telegram { grid-template-columns: minmax(0, 1fr); }
       .sidebar { display: none; }
       .telegram.show-sidebar .sidebar { display: flex; position: absolute; z-index: 5; inset: 0 auto 0 0; width: min(86vw, 330px); box-shadow: 12px 0 32px rgba(13, 59, 91, .23); }
       .telegram.show-sidebar .conversation::after { content: ""; position: absolute; inset: 0; z-index: 4; background: rgba(16, 44, 65, .32); }
       .composer { padding: 8px 7px calc(8px + env(safe-area-inset-bottom)); gap: 4px; }
       .chat-area { padding: 18px 11px 24px; }
-      .bubble { max-width: 88%; font-size: 13.5px; }
+      .bubble { max-width: 88%; }
       .head-title { font-size: 15px; }
       .conversation-head { padding: 9px 9px 9px 5px; }
       .head-actions .icon-button.search-action { display: none; }
+    }
+    @media (max-height: 480px) {
+      .conversation-head, .sidebar-top { min-height: 52px; padding-block: 4px; }
+      .composer { padding-block: 5px max(5px, env(safe-area-inset-bottom)); }
+      .chat-area { padding-block: 12px; }
+      #options { top: 46px; max-height: calc(100% - 54px); }
     }
     @media (min-width: 781px) { .mobile-menu { display: none; } }
     @media (prefers-reduced-motion: reduce) {
@@ -546,6 +578,18 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
               暗色模式
             </button>
+            <div class="size-setting">
+              <div class="size-heading">
+                <label for="fontSize">字体大小</label>
+                <output id="sizeValue" for="fontSize"></output>
+                <button id="resetSize" type="button">恢复默认</button>
+              </div>
+              <div class="size-slider">
+                <span aria-hidden="true">A</span>
+                <input id="fontSize" type="range" min="12" max="26" value="14" />
+                <span aria-hidden="true">A</span>
+              </div>
+            </div>
           </div>
         </header>
 
@@ -691,6 +735,29 @@
       const dark = !document.documentElement.classList.contains('dark');
       setDark(dark);
       try { localStorage.setItem('dialogue.theme', dark ? 'dark' : 'light'); } catch {}
+    });
+
+    const fontSize = byId('fontSize');
+    function applyFontSize() {
+      const atBottom = chatArea.scrollHeight - chatArea.scrollTop - chatArea.clientHeight < 2;
+      const size = `${fontSize.value}px`;
+      messages.style.setProperty('--dialogue-size', size);
+      byId('sizeValue').value = size;
+      if (atBottom) chatArea.scrollTop = chatArea.scrollHeight;
+    }
+    try {
+      const saved = Number(localStorage.getItem('dialogue.fontSize'));
+      if (Number.isInteger(saved) && saved >= fontSize.min && saved <= fontSize.max) fontSize.value = saved;
+    } catch {}
+    applyFontSize();
+    function saveFontSize() {
+      applyFontSize();
+      try { localStorage.setItem('dialogue.fontSize', fontSize.value); } catch {}
+    }
+    fontSize.addEventListener('input', saveFontSize);
+    byId('resetSize').addEventListener('click', () => {
+      fontSize.value = fontSize.defaultValue;
+      saveFontSize();
     });
 
     const panels = [byId('more'), byId('smile')];
