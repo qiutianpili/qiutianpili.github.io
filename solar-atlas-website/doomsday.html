@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020b07">
+<title>复仇者联盟：毁灭之日</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#020b07;
+  --panel:#071a12e8;
+  --panel-solid:#08170f;
+  --line:#1f5c44;
+  --line-soft:#17402f;
+  --text:#ecfff5;
+  --muted:#9ac8b1;
+  --soft:#6f9e87;
+  --mint:#6df0b0;
+  --gold:#ffd45c;
+  --gold-soft:#fff0a6;
+  --magenta:#e25b81;
+  --cyan:#53d7df;
+  --shadow:0 20px 70px #000b;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text)}
+body{font-size:18px}
+button,a{font:inherit}
+button{color:inherit;cursor:pointer}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.app{position:relative;width:100%;height:100%;isolation:isolate;background:
+  radial-gradient(circle at 50% 42%,#0a3d2a44 0,#061f1644 28%,transparent 62%),
+  linear-gradient(180deg,#020c08 0%,#03130c 52%,#020906 100%)}
+#space{position:absolute;inset:0;width:100%;height:100%;display:block}
+.topbar{position:absolute;z-index:4;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 34px;background:linear-gradient(180deg,#020b07f2,#020b0700);pointer-events:none}
+.brand{display:flex;align-items:center;gap:15px;text-shadow:0 2px 18px #000}
+.brand-mark{width:52px;height:52px;display:grid;place-items:center;border:1px solid #5ab88c;border-radius:16px;background:#0a2a1d;color:var(--mint);box-shadow:0 0 28px #4ee19b33}
+.brand-mark::before{content:"✦";font-size:29px}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint)}
+.brand h1{margin:3px 0 0;font-size:28px;line-height:1.1;letter-spacing:.03em}
+.top-actions{display:flex;align-items:center;gap:10px;pointer-events:auto}
+.back{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 17px;border:1px solid var(--line);border-radius:13px;background:#071b12cc;color:var(--text);text-decoration:none;box-shadow:0 8px 24px #0005}
+.back:hover{border-color:var(--mint);background:#0b2b1dcc}
+.badge{padding:9px 13px;border:1px solid #9a7832;border-radius:999px;background:#241b08cc;color:var(--gold-soft);font-size:14px;letter-spacing:.08em}
+.hero{position:absolute;z-index:2;left:42px;top:132px;max-width:430px;pointer-events:none;text-shadow:0 3px 26px #000}
+.hero h2{margin:8px 0 12px;font-size:clamp(38px,5vw,72px);line-height:.98;letter-spacing:-.04em}
+.hero p{margin:0;color:#b2d4c1;font-size:18px;line-height:1.55}
+.hero .rule{width:72px;height:3px;margin:18px 0;background:linear-gradient(90deg,var(--mint),transparent)}
+.panel{position:absolute;z-index:5;top:116px;right:30px;width:min(405px,calc(100vw - 60px));padding:21px;border:1px solid #1c5b42;background:linear-gradient(180deg,#071c13ed,#05140df2);border-radius:21px;box-shadow:var(--shadow),inset 0 1px #b3ffe018;backdrop-filter:blur(14px)}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line-soft)}
+.panel-head h3{margin:3px 0 0;font-size:22px}
+.status{margin:0;padding:14px 15px;border:1px solid #1b513b;border-radius:13px;background:#05120c;color:#b9e7cc;line-height:1.45;font-size:16px}
+.section-label{display:flex;justify-content:space-between;gap:14px;margin:19px 0 9px;font-size:14px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.sequence{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.sequence span{padding:8px 5px;border:1px solid #1b4936;border-radius:10px;background:#06150d;color:#6e9f84;font-size:13px;text-align:center}
+.sequence span.current{border-color:#a37c35;background:#241c0b;color:var(--gold-soft);box-shadow:0 0 18px #e4b84b16}
+.sequence span.done{border-color:#408f68;background:#0b2b1c;color:#aef8ca}
+.roles{display:grid;gap:10px}
+.role{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;width:100%;min-height:61px;padding:8px 10px 8px 15px;border:1px solid #245b43;border-radius:14px;background:#091f15;color:var(--text);text-align:left;transition:.2s ease}
+.role:hover:not(:disabled){transform:translateY(-2px);border-color:var(--mint);background:#0b2b1d}
+.role.active{border-color:var(--gold);background:linear-gradient(100deg,#30240d,#10251a);box-shadow:0 0 24px #edc04d24}
+.role .role-name{display:block;font-size:18px;font-weight:700}
+.role small{display:block;margin-top:2px;color:var(--muted);font-size:13px}
+.role .role-index{width:31px;height:31px;display:grid;place-items:center;border-radius:50%;border:1px solid #32694f;color:#a9dec0;font-size:14px}
+.role.active .role-index{border-color:var(--gold);color:var(--gold-soft);background:#664b12}
+.panel-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}
+.panel-actions button{min-height:46px;border:1px solid #2a664c;border-radius:12px;background:#0b2519}
+.panel-actions button:hover{border-color:var(--mint);background:#0d3020}
+.panel-actions .primary{border-color:#9e7d35;background:#2b210c;color:var(--gold-soft)}
+.panel-actions .primary:hover{border-color:var(--gold);background:#3c2d0f}
+.hint{margin:14px 1px 0;color:#709d87;font-size:13px;line-height:1.45}
+.telemetry{position:absolute;z-index:3;left:35px;bottom:32px;display:flex;gap:10px;align-items:center;padding:11px 15px;border:1px solid #1d503b;border-radius:12px;background:#05150de6;color:#a7d1bb;font:14px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;box-shadow:0 10px 30px #0007}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.telemetry[data-state=blocked] .dot{background:var(--gold);box-shadow:0 0 15px var(--gold)}
+.telemetry[data-state=collision] .dot{background:#ff6b77;box-shadow:0 0 15px #ff6b77}
+.legend{position:absolute;z-index:3;left:35px;bottom:82px;color:#72a188;font-size:13px;line-height:1.5}
+@media(max-width:1050px){.hero{left:26px;top:112px;max-width:340px}.hero h2{font-size:52px}.panel{top:101px;right:18px;width:350px}.topbar{padding:20px 22px}}
+@media(max-width:760px){body{font-size:16px}.topbar{padding:13px 14px}.brand-mark{width:39px;height:39px;border-radius:12px}.brand-mark::before{font-size:21px}.brand h1{font-size:18px}.eyebrow{font-size:10px}.badge{display:none}.back{min-height:38px;padding:0 11px;font-size:13px}.hero{left:16px;top:77px;max-width:245px}.hero h2{font-size:37px}.hero p{font-size:14px}.hero .rule{margin:10px 0;width:48px}.panel{top:auto;right:8px;bottom:8px;width:calc(100% - 16px);padding:14px;border-radius:17px}.panel-head{padding-bottom:10px}.panel-head h3{font-size:18px}.status{padding:9px 10px;font-size:13px}.section-label{margin:12px 0 7px;font-size:11px}.sequence{gap:5px;margin-bottom:8px}.sequence span{padding:6px 2px;font-size:10px}.roles{grid-template-columns:repeat(3,1fr);gap:6px}.role{display:block;min-height:86px;padding:8px;border-radius:11px;text-align:center}.role .role-name{font-size:13px;white-space:nowrap}.role small{font-size:10px;line-height:1.2}.role .role-index{margin:6px auto 0;width:24px;height:24px;font-size:11px}.panel-actions{margin-top:10px;gap:6px}.panel-actions button{min-height:36px;font-size:13px}.hint{margin-top:9px;font-size:11px}.telemetry{left:10px;bottom:calc(100% - 145px);padding:7px 9px;font-size:10px}.legend{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <canvas id="space" aria-label="两个地球相撞演示场景"></canvas>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div><div class="eyebrow">AVENGERS PROTOCOL</div><h1>毁灭之日</h1></div>
+    </div>
+    <div class="top-actions">
+      <span class="badge">DARK GREEN / COLLISION CONTROL</span>
+      <a class="back" href="index.html">← 返回太阳系</a>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">EARTH × EARTH</div>
+    <h2>双地球<br>相撞模拟</h2>
+    <div class="rule"></div>
+    <p>两个独立建模的地球脱离太阳系轨道，在太阳光背景下沿 45° 对角线接近。按顺序召唤角色，建立防撞场。</p>
+  </section>
+  <aside class="panel" aria-label="毁灭之日控制台">
+    <div class="panel-head">
+      <div><div class="eyebrow">COLLISION CONTROL</div><h3>角色登场控制</h3></div>
+    </div>
+    <p class="status" id="status">两个地球正在接近。进入临界距离后会自动启动三角色救援链。</p>
+    <div class="section-label"><span>上场顺序</span><span id="step-label">1 / 3</span></div>
+    <div class="sequence" aria-hidden="true">
+      <span id="seq-magneto" class="current">1 万磁王</span>
+      <span id="seq-shangchi">2 尚气</span>
+      <span id="seq-sentry">3 哨兵</span>
+    </div>
+    <div class="roles">
+      <button class="role" id="magneto" data-role="magneto">
+        <span><b class="role-name">万磁王</b><small>扩大十环 · 增强磁场</small></span><span class="role-index">1</span>
+      </button>
+      <button class="role" id="shangchi" data-role="shangchi" disabled>
+        <span><b class="role-name">尚气</b><small>十环护盾 · 稳定核心</small></span><span class="role-index">2</span>
+      </button>
+      <button class="role" id="sentry" data-role="sentry" disabled>
+        <span><b class="role-name">哨兵</b><small>金色终止场 · 阻止相撞</small></span><span class="role-index">3</span>
+      </button>
+    </div>
+    <div class="panel-actions">
+      <button id="pause">暂停演示</button>
+      <button id="reset" class="primary">重置场景</button>
+    </div>
+    <p class="hint">技能始终位于两颗地球之间。接近相撞时才会减速触发救援链；十环从小到大顶住两颗地球，最后由哨兵缓慢拉开距离。</p>
+  </aside>
+  <div class="legend">THREE.JS 3D / INDEPENDENT DOOMSDAY SCENE / SUNLIGHT BACKDROP</div>
+  <div class="telemetry" id="telemetry" data-state="approach"><span class="dot"></span><span id="telemetry-text">轨道脱离 · 接近中</span></div>
+</div>
+<script src="three-vendor.js"></script>
+<script src="doomsday-scene.js"></script>
+</body>
+</html>
