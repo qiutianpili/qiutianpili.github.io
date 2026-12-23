@@ -1,41 +1,565 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>习概 导论～第十七章 题干与正确答案汇总</title>
+<title>习概作业 · 正确答案汇总｜导论至第十七章</title>
 <style>
-  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; background: #f6f7f9; color: #222; }
-  header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e3e6ea; padding: 14px 20px; z-index: 10; }
-  header h1 { font-size: 19px; margin: 0 0 6px; }
-  header p { margin: 0 0 10px; color: #666; font-size: 13px; }
-  nav { display: flex; flex-wrap: wrap; gap: 6px; }
-  nav a { font-size: 13px; color: #1668dc; text-decoration: none; background: #eef4fd; padding: 4px 10px; border-radius: 999px; }
-  nav a:hover { background: #dbe9fb; }
-  main { max-width: 1080px; margin: 0 auto; padding: 18px 16px 60px; }
-  section { background: #fff; border: 1px solid #e3e6ea; border-radius: 10px; padding: 16px 18px; margin-bottom: 18px; }
-  h2 { font-size: 17px; margin: 0 0 12px; }
-  h2 .meta { font-size: 13px; color: #888; font-weight: normal; margin-left: 10px; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { border-top: 1px solid #eef0f3; padding: 8px 8px; text-align: left; vertical-align: top; line-height: 1.55; }
-  thead th { border-top: none; color: #666; font-size: 12.5px; }
-  td.num { width: 40px; text-align: center; color: #666; }
-  td.typ { width: 46px; color: #666; white-space: nowrap; }
-  td.ans { width: 30%; color: #0a7a42; font-weight: 700; background: #f2faf5; }
-  footer { max-width: 1080px; margin: 0 auto; padding: 0 16px 30px; color: #888; font-size: 12.5px; line-height: 1.7; }
+  * { box-sizing: border-box }
+  :root { --ink: #1d3131; --muted: #576c6a; --accent: #006958; --line: #dfe7e4; --light: #e6f5ee }
+  body { margin: 0; background: #f4f7f5; color: var(--ink); font: 15px/1.65 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif }
+  header { position: sticky; top: 0; z-index: 1; background: white; border-bottom: 1px solid var(--line) }
+  .wrap { width: min(1200px, 94%); margin: auto }
+  header .wrap, .brand, label, h2, nav a { display: flex; align-items: center }
+  header .wrap { height: 62px; gap: 22px }
+  a { color: inherit; text-decoration: none }
+  .brand { color: var(--accent); gap: 9px; font-size: 18px; font-weight: 750; margin-right: auto }
+  .jump, label { color: var(--accent); font-size: 14px; font-weight: 600 }
+  label { cursor: pointer; gap: 6px; padding: 6px 12px; border-radius: 7px; background: var(--light) }
+  input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0 }
+  .layout { display: grid; grid-template-columns: 235px 1fr; gap: 34px; align-items: start; padding: 26px 0 48px }
+  nav { position: sticky; top: 82px; max-height: calc(100vh - 100px); overflow: auto; scrollbar-width: thin }
+  nav a { font-size: 14px; padding: 6px 9px; border-radius: 6px }
+  nav span { min-width: 72px; color: var(--muted); font-size: 13px }
+  nav a:hover, nav a:focus-visible { background: #dcefe6; color: var(--accent) }
+  h1, h2, h3, p, ol { margin: 0 }
+  main { min-width: 0 }
+  h1 { font: bold 30px/1.4 "Songti SC", "STSong", "SimSun", serif; letter-spacing: .04em; margin: 3px 0 7px }
+  p { color: var(--muted); font-size: 14px }
+  .course { color: var(--accent); font-weight: 600 }
+  section { scroll-margin-top: 78px; margin-top: 22px; border: 1px solid var(--line); border-radius: 12px; background: white; overflow: hidden }
+  h2 { font-size: 20px; gap: 14px; padding: 15px 22px; border-bottom: 1px solid var(--line) }
+  h2 span { font-size: 15px; color: var(--accent); font-weight: 500 }
+  small { margin-left: auto; font-size: 13px; font-weight: 400; color: var(--muted) }
+  h3 { background: #f5f9f7; color: var(--muted); padding: 6px 22px; font-size: 13px; letter-spacing: .06em }
+  ol { padding: 0 22px; list-style: none }
+  li { display: grid; align-items: baseline; grid-template-columns: 54px minmax(0, 1fr) 32px minmax(0, 1.85fr); gap: 10px; padding: 14px 0; overflow-wrap: anywhere }
+  li + li, .group + .group { border-top: 1px solid var(--line) }
+  .key { color: var(--accent); background: var(--light); border-radius: 5px; text-align: center; font-size: 15px; line-height: 28px }
+  .no { color: #9a4020; background: #fff0e7 }
+  .num { color: var(--muted); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums }
+  .num::after { content: "." }
+  .answer { color: var(--accent); font-weight: 500 }
+  .answer span { display: block }
+  .answer span + span { margin-top: 4px }
+  .group:last-child li { grid-template-columns: 54px 32px 1fr }
+  .answer:empty { display: none }
+  @media (max-width: 960px) {
+    .layout { display: flex; flex-direction: column; gap: 20px; padding-top: 16px }
+    nav { position: static; max-height: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; width: 100% }
+    nav a { display: block; text-align: center; background: white; font-size: 0; padding: 6px 0; border: 1px solid var(--line) }
+    nav span { color: var(--accent) }
+    main { width: 100% }
+  }
+  @media (max-width: 660px) {
+    header .wrap { gap: 12px; height: 54px }
+    .brand { font-size: 16px; gap: 5px }
+    label { padding: 5px 8px }
+    label, .jump, nav span, p { font-size: 12px }
+    h1 { font-size: 25px }
+    h2 { padding: 12px; gap: 9px; font-size: 17px }
+    h2 span { font-size: 13px }
+    h3 { padding: 5px 12px }
+    section { margin-top: 16px; scroll-margin-top: 66px }
+    ol { padding: 0 12px }
+    li, .group:last-child li { grid-template-columns: 1fr; gap: 7px; padding: 12px 0 }
+    .num { grid-area: 1/1; text-align: left; font-size: 14px }
+    .stem { grid-area: 1/1; padding-left: 28px }
+    .key { grid-area: 2/1; width: 51px; font-size: 14px; line-height: 25px }
+    .answer { grid-area: 2/1; padding-left: 61px }
+  }
+  body:has(input:checked) .group { display: flex; align-items: center; padding: 10px 12px; gap: 8px }
+  body:has(input:checked) h3 { padding: 0; background: none; font-weight: 500 }
+  body:has(input:checked) ol { display: grid; grid-template-columns: repeat(6, 1fr); flex: 1; gap: 5px; padding: 0 }
+  body:has(input:checked) li { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; padding: 0; gap: 3px; border: 0 }
+  body:has(input:checked) .num { order: -1; width: 20px; text-align: center; font-size: 12px }
+  body:has(input:checked) .num::after { content: none }
+  body:has(input:checked) .key { width: 50px; font-size: 14px }
+  body:has(input:checked) :is(.stem, .answer) { display: none }
+  @media (max-width: 640px) {
+    body:has(input:checked) .group { display: block; padding: 7px }
+    body:has(input:checked) li { flex-direction: column; gap: 0 }
+    body:has(input:checked) .key { width: 100%; font-size: 12px }
+  }
+  @media print {
+    header, nav { display: none }
+    body { background: white; font-size: 10pt }
+    .layout { display: block; padding: 0; width: 100% }
+    section { overflow: visible; border: none }
+    li { padding: 5px 0; break-inside: avoid }
+    h2, h3 { break-after: avoid }
+    body:has(input:checked) section { break-inside: avoid }
+  }
 </style>
 </head>
-<body>
+<body id="top">
 <header>
-  <h1>《习近平新时代中国特色社会主义思想概论》题干与正确答案汇总</h1>
-  <p>导论 + 第一章 ～ 第十七章 · 共 286 题 · 数据来源：学习通各章作业详情页当前显示的题目与正确答案（2026-12-22 重新提取，以当前页面为准）</p>
-  <nav><a href="#导论">导论</a><a href="#第一章">第一章</a><a href="#第二章">第二章</a><a href="#第三章">第三章</a><a href="#第四章">第四章</a><a href="#第五章">第五章</a><a href="#第六章">第六章</a><a href="#第七章">第七章</a><a href="#第八章">第八章</a><a href="#第九章">第九章</a><a href="#第十章">第十章</a><a href="#第十一章">第十一章</a><a href="#第十二章">第十二章</a><a href="#第十三章">第十三章</a><a href="#第十四章">第十四章</a><a href="#第十五章">第十五章</a><a href="#第十六章">第十六章</a><a href="#第十七章">第十七章</a></nav>
+  <div class="wrap">
+    <a href="#top" class="brand">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/>
+      </svg>习概作业
+    </a>
+    <a href="#top" class="jump">章节目录 ↑</a>
+    <label><input type="checkbox">答案速查</label>
+  </div>
 </header>
+<div class="wrap layout">
+<nav aria-label="章节目录">
+<a href="#导论"><span>导论</span>思想概述</a>
+<a href="#第一章"><span>第一章</span>中国特色社会主义</a>
+<a href="#第二章"><span>第二章</span>中国式现代化</a>
+<a href="#第三章"><span>第三章</span>党的全面领导</a>
+<a href="#第四章"><span>第四章</span>以人民为中心</a>
+<a href="#第五章"><span>第五章</span>全面深化改革开放</a>
+<a href="#第六章"><span>第六章</span>高质量发展</a>
+<a href="#第七章"><span>第七章</span>教育、科技、人才</a>
+<a href="#第八章"><span>第八章</span>全过程人民民主</a>
+<a href="#第九章"><span>第九章</span>全面依法治国</a>
+<a href="#第十章"><span>第十章</span>文化强国</a>
+<a href="#第十一章"><span>第十一章</span>民生与社会治理</a>
+<a href="#第十二章"><span>第十二章</span>生态文明</a>
+<a href="#第十三章"><span>第十三章</span>国家安全</a>
+<a href="#第十四章"><span>第十四章</span>国防和军队建设</a>
+<a href="#第十五章"><span>第十五章</span>一国两制与祖国统一</a>
+<a href="#第十六章"><span>第十六章</span>中国特色大国外交</a>
+<a href="#第十七章"><span>第十七章</span>全面从严治党</a>
+</nav>
 <main>
-<section id="导论"><h2>导论<span class="meta">16 题</span></h2><table><thead><tr><th>答案</th><th>题号</th><th>题型</th><th>题干</th></tr></thead><tbody><tr><td class='ans'>D 历史方位</td><td class='num'>1</td><td class='typ'>单选</td><td class='stem'>经过长期努力，中国特色社会主义进入了新时代，这是我国发展新的（ ）。</td></tr><tr><td class='ans'>C 马克思主义中国化时代化新的飞跃</td><td class='num'>2</td><td class='typ'>单选</td><td class='stem'>习近平新时代中国特色社会主义思想是（ ）。</td></tr><tr><td class='ans'>C 中国共产党的领导</td><td class='num'>3</td><td class='typ'>单选</td><td class='stem'>习近平总书记指出，（ ）是中华民族伟大复兴的根本保证。</td></tr><tr><td class='ans'>C 辩证唯物主义，历史唯物主义</td><td class='num'>4</td><td class='typ'>单选</td><td class='stem'>党的二十大报告强调：“只有把马克思主义基本原理同中国具体实际相结合、同中华优秀传统文化相结合，坚持运用（ ）和（ ），才能正确回答时代和实践提出的重大问题，才能始终保持马克思主义的蓬勃生机和旺盛活力。”</td></tr><tr><td class='ans'>A “六个必须坚持”</td><td class='num'>5</td><td class='typ'>单选</td><td class='stem'>（ ）是习近平新时代中国特色社会主义思想的世界观和方法论，是新时代中国共产党人理论创新的集中体现。</td></tr><tr><td class='ans'>B 党的基本路线</td><td class='num'>6</td><td class='typ'>单选</td><td class='stem'>坚持和发展中国特色社会主义，必须坚持（ ）。</td></tr><tr><td class='ans'>A “十个明确”；B “十四个坚持”；C “十三个方面成就”；D “六个必须坚持”</td><td class='num'>7</td><td class='typ'>多选</td><td class='stem'>习近平新时代中国特色社会主义思想是( )。</td></tr><tr><td class='ans'>A “六个必须坚持”；B “十个明确”；C “十四个坚持”；D “十三个方面成就”</td><td class='num'>8</td><td class='typ'>多选</td><td class='stem'>习近平新时代中国特色社会主义思想的精髓是（ ）。</td></tr><tr><td class='ans'>B 中国特色社会主义</td><td class='num'>9</td><td class='typ'>多选</td><td class='stem'>改革开放以来，我们党团结带领人民创造的伟大成就，归结起来就是（ ）。</td></tr><tr><td class='ans'>A 新时代坚持和发展什么样的中国特色社会主义、怎样坚持和发展中国特色社会主义；B 建设什么样的社会主义现代化强国、怎样建设社会主义现代化强国；C 建设什么样的长期执政的马克思主义政党、怎样建设长期执政的马克思主义政党</td><td class='num'>10</td><td class='typ'>多选</td><td class='stem'>习近平新时代中国特色社会主义思想回答了哪些重大时代课题（ ） 。</td></tr><tr><td class='ans'>C 人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾</td><td class='num'>11</td><td class='typ'>多选</td><td class='stem'>中国特色社会主义进入新时代，我国社会主要矛盾已经转化为（ ）。</td></tr><tr><td class='ans'>对</td><td class='num'>12</td><td class='typ'>判断</td><td class='stem'>习近平新时代中国特色社会主义思想是全党全国各族人民为实现中华民族伟大复兴而奋斗的行动指南。( )</td></tr><tr><td class='ans'>B 党和人民实践经验和集体智慧的结晶</td><td class='num'>13</td><td class='typ'>判断</td><td class='stem'>习近平新时代中国特色社会主义思想，是（ ）。</td></tr><tr><td class='ans'>对</td><td class='num'>14</td><td class='typ'>判断</td><td class='stem'>坚持和发展中国特色社会主义思想的指导地位（ ）。</td></tr><tr><td class='ans'>对</td><td class='num'>15</td><td class='typ'>判断</td><td class='stem'>坚持把马克思主义基本原理同中国具体实际相结合、同中华优秀传统文化相结合，以科学的态度对待科学，以真理的精神追求真理（ ）。</td></tr><tr><td class='ans'>对</td><td class='num'>16</td><td class='typ'>判断</td><td class='stem'>党的基本路线是国家的生命线、人民的幸福线。( )</td></tr></tbody></table></section><section id="第一章"><h2>第一章<span class="meta">16 题</span></h2><table><thead><tr><th>答案</th><th>题号</th><th>题型</th><th>题干</th></tr></thead><tbody><tr><td class='ans'>D 中国特色社会主义</td><td class='num'>1</td><td class='typ'>单选</td><td class='stem'>党要在新的历史方位上实现新时代党的历史使命，最根本的就是要高举（ ）伟大旗帜。</td></tr><tr><td class='ans'>B 全面建设社会主义现代化国家</td><td class='num'>2</td><td class='typ'>单选</td><td class='stem'>决胜全面建成小康社会后，我们党提出（ ），赋予&quot;四个全面&quot;新的时代内涵。</td></tr><tr><td class='ans'>C 党的基本路线</td><td class='num'>3</td><td class='typ'>单选</td><td class='stem'>（ ）明确了中国特色社会主义发展的历史方位、主体力量、兴国之要、立国之本、强国之路和奋斗目标，必须牢牢坚持、毫不动摇。</td></tr><tr><td class='ans'>A 已经转化为人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾</td><td class='num'>4</td><td class='typ'>单选</td><td class='stem'>习近平总书记在十九大报告中指出，中国特色社会主义进入新时代，我国社会主要矛盾（ ）。</td></tr><tr><td class='ans'>D 中国特色社会主义</td><td class='num'>5</td><td class='typ'>单选</td><td class='stem'>( )是党和人民历经千辛万苦、付出巨大代价取得的根本成就，是实现中华民族伟大复兴的必由之路。</td></tr><tr><td class='ans'>A 马克思主义行，是中国化时代化的马克思主义行</td><td class='num'>6</td><td class='typ'>单选</td><td class='stem'>中国共产党为什么能，中国特色社会主义为什么好，归根到底是( )。</td></tr><tr><td class='ans'>A 是承前启后、继往开来，在新的历史条件下继续夺取中国特色社会主义伟大胜利的时代。；B 是决胜全面建成小康社会、进而全面建设社会主义现代化强国的时代。；C 是全国各族人民团结奋斗、不断创造美好生活、逐步实现全体人民共同富裕的时代.；D 全体中华儿女勠力同心、奋力实现中华民族伟大复兴中国梦的时代。</td><td class='num'>7</td><td class='typ'>多选</td><td class='stem'>中国特色社会主义新时代，（ ）。</td></tr><tr><td class='ans'>A 开辟了中国特色社会主义道路；B 形成了中国特色社会主义理论体系；C 确立了中国特色社会主义制度；D 发展了中国特色社会主义文化</td><td class='num'>8</td><td class='typ'>多选</td><td class='stem'>改革开放以来，我们取得一切成绩和进步的根本原因，就是( )</td></tr><tr><td class='ans'>A 在改革开放40多年的伟大实践中得来的；B 在新中国成立70多年的持续探索中得来的；C 在近代以来中华民族由衰到盛180多年的历史进程中得来的；D 在世界社会主义500多年波澜壮阔的发展历程中得来的</td><td class='num'>9</td><td class='typ'>多选</td><td class='stem'>中国特色社会主义是（ ）。</td></tr><tr><td class='ans'>A 道路自信；B 理论自信；C 制度自信；D 文化自信</td><td class='num'>10</td><td class='typ'>多选</td><td class='stem'>坚定四个自信是指（ ） 。</td></tr><tr><td class='ans'>A 选择走中国特色社会主义道路是人民的智慧；C 选择中国共产党的领导才能凝聚中国人民的力量；D 选择坚持和发展中国特色社会主义才能实现中华民族的伟大复兴</td><td class='num'>11</td><td class='typ'>多选</td><td class='stem'>方向决定道路，道路决定命运。道路问题是关系党和人民的事业兴衰成败第一位的问题。所以（ ）。</td></tr><tr><td class='ans'>对</td><td class='num'>12</td><td class='typ'>判断</td><td class='stem'>道路问题是关系党的事业兴衰成败第一位的问题。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>13</td><td class='typ'>判断</td><td class='stem'>中国特色社会主义，既坚持了科学社会主义基本原则，又根据时代条件赋予其鲜明的中国特色。这就是说，中国特色社会主义是社会主义而不是其他什么主义。（ ）</td></tr><tr><td class='ans'>错</td><td class='num'>14</td><td class='typ'>判断</td><td class='stem'>制度自信是更基础、更广泛、更深厚的自信，是一个国家、一个民族发展中最基本、最深沉、最持久的力量（ ）。</td></tr><tr><td class='ans'>对</td><td class='num'>15</td><td class='typ'>判断</td><td class='stem'>中国特色社会主义写出了科学社会主义的“新版本”。中国特色社会主义不是简单延续我国历史文化的母版，不是简单套用马克思主义经典作家设想的模板，不是其他国家社会主义实践的再版，也不是国外现代化发展的翻版。( )</td></tr><tr><td class='ans'>对</td><td class='num'>16</td><td class='typ'>判断</td><td class='stem'>党的基本路线是国家的生命线、人民的幸福线。( )</td></tr></tbody></table></section><section id="第二章"><h2>第二章<span class="meta">16 题</span></h2><table><thead><tr><th>答案</th><th>题号</th><th>题型</th><th>题干</th></tr></thead><tbody><tr><td class='ans'>D 基本实现社会主义现代化</td><td class='num'>1</td><td class='typ'>单选</td><td class='stem'>从全面建设社会主义现代化国家进程的阶段安排看来，到2035年，我国将（ ）。</td></tr><tr><td class='ans'>C 实现中华民族伟大复兴</td><td class='num'>2</td><td class='typ'>单选</td><td class='stem'>一百年来，中国共产党团结带领中国人民进行的一切奋斗、一切牺牲、一切创造，归结起来就是一个主题（ ）。</td></tr><tr><td class='ans'>D 如期全面建成小康社会</td><td class='num'>3</td><td class='typ'>单选</td><td class='stem'>（ ），标志着第一个百年奋斗目标胜利实现，国家更富强、人民更幸福、社会更稳定、环境更优美，人民获得感幸福感安全感显著提升，中华民族实现了从大幅落后于时代到大踏步赶上时代的新跨越。</td></tr><tr><td class='ans'>D 中国特色社会主义道路</td><td class='num'>4</td><td class='typ'>单选</td><td class='stem'>实现中国梦必须走中国道路，这就是（ ）。</td></tr><tr><td class='ans'>C 中国特色社会主义道路</td><td class='num'>5</td><td class='typ'>单选</td><td class='stem'>中国式现代化走的道路，就是( )。</td></tr><tr><td class='ans'>D 实现中华民族伟大复兴</td><td class='num'>6</td><td class='typ'>单选</td><td class='stem'>( )，是近代以来中国人民的共同梦想，是中国共产党矢志不渝的奋斗目标。</td></tr><tr><td class='ans'>A 国家富强；C 民族振兴；D 人民幸福</td><td class='num'>7</td><td class='typ'>多选</td><td class='stem'>中国梦的科学内涵是（ ）。</td></tr><tr><td class='ans'>A 坚持中国道路；C 弘扬中国精神；D 凝聚中国力量</td><td class='num'>8</td><td class='typ'>多选</td><td class='stem'>中国梦的实现途径是（ ）。</td></tr><tr><td class='ans'>A 核心内容时国家富强、民族振兴、人民幸福；B 中国梦是国家的梦、民族的梦、归根到底是人民的梦；C 国家富强、民族振兴是人民幸福的基础和保障；D 人民幸福是国家富强、民族振兴的根本出发点和落脚点</td><td class='num'>9</td><td class='typ'>多选</td><td class='stem'>关于中国梦的内涵理解正确的是（ ）。</td></tr><tr><td class='ans'>A 从2020年2035年，基本实现社会主义现代化；B 从2035到本世纪中叶，把我国建设成为富强、民主、文明、和谐美丽的现代化强国</td><td class='num'>10</td><td class='typ'>多选</td><td class='stem'>全面建设社会主义现代化强国分两步走：（ ）。</td></tr><tr><td class='ans'>A 人口规模巨大的现代化，全体人民共同富裕的现代化；B 物质文明和精神文明相协调的现代化；C 人与自然和谐共生的现代化；D 走和平发展道路的现代化</td><td class='num'>11</td><td class='typ'>多选</td><td class='stem'>中国式现代化的中国特色是（ ）。</td></tr><tr><td class='ans'>错</td><td class='num'>12</td><td class='typ'>判断</td><td class='stem'>共同富裕是中国特色社会主义的本质要求，我国很快就实现共同富裕。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>13</td><td class='typ'>判断</td><td class='stem'>中国式现代化创造了人类文明新形态，为人类实现现代化提供了新的选择。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>14</td><td class='typ'>判断</td><td class='stem'>新民主主义革命时期，党面临的主要任务是，反对帝国主义、封建主义、官僚资本主义，争取民族独立、人民解放，为实现中华民族伟大复兴创造根本社会条件。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>15</td><td class='typ'>判断</td><td class='stem'>中国式现代化是强国建设、民族复兴的唯一正确道路。( )</td></tr><tr><td class='ans'>对</td><td class='num'>16</td><td class='typ'>判断</td><td class='stem'>中国式现代化举的是中国特色社会主义旗帜，走的是中国特色社会主义道路。( )</td></tr></tbody></table></section><section id="第三章"><h2>第三章<span class="meta">15 题</span></h2><table><thead><tr><th>答案</th><th>题号</th><th>题型</th><th>题干</th></tr></thead><tbody><tr><td class='ans'>C 中国共产党的领导</td><td class='num'>1</td><td class='typ'>单选</td><td class='stem'>习近平指出，中国最大的国情就是( )。</td></tr><tr><td class='ans'>B 坚持党的领导</td><td class='num'>2</td><td class='typ'>单选</td><td class='stem'>习近平总书记指出，( )是当代中国发展进步的根本保证。</td></tr><tr><td class='ans'>C 中国共产党的领导</td><td class='num'>3</td><td class='typ'>单选</td><td class='stem'>中国特色社会主义最本质的特征是( )。</td></tr><tr><td class='ans'>D 社会主义事业的领导核心</td><td class='num'>4</td><td class='typ'>单选</td><td class='stem'>中国共产党是( )。</td></tr><tr><td class='ans'>B 坚持党的领导</td><td class='num'>5</td><td class='typ'>单选</td><td class='stem'>( )是我国社会主义现代化事业的根本保障。</td></tr><tr><td class='ans'>C 党</td><td class='num'>6</td><td class='typ'>单选</td><td class='stem'>我国社会主义政治制度优越性的一个突出特点是当总揽全局、协调各方的领导核心作用。( )</td></tr><tr><td class='ans'>A 维护党中央权威和集中统一领导；B 完善党的领导体制；C 坚持民主集中制</td><td class='num'>7</td><td class='typ'>多选</td><td class='stem'>坚持党的领导，必须做到（ ）。</td></tr><tr><td class='ans'>A 党的领导是中国特色社会主义制度的最大优势；B 党的领导是中国特色社会主义最本质的特征；C 党的领导是中国特色社会主义事业发展的根本保证</td><td class='num'>8</td><td class='typ'>多选</td><td class='stem'>党的领导是中国特色社会主义最本质的特征，具体表现在（ ）。</td></tr><tr><td class='ans'>A 坚持党对一切工作的领导；B 坚持党中央权威和集中统一领导；C 坚持以人民为中心</td><td class='num'>9</td><td class='typ'>多选</td><td class='stem'>习近平总书记指出，坚持党的领导，必须（ ）。</td></tr><tr><td class='ans'>A 坚持党总揽全局、协调各方；B 坚持党中央权威和集中统一领导；C 坚持党要管党、全面从严治党</td><td class='num'>10</td><td class='typ'>多选</td><td class='stem'>坚持党对一切工作的领导，必须做到（ ）。</td></tr><tr><td class='ans'>A 中国共产党是中国工人阶级的先锋队；B 中国共产党是中国人民和中华民族的先锋队；C 中国共产党是中国特色社会主义事业的领导核心</td><td class='num'>11</td><td class='typ'>多选</td><td class='stem'>坚持党的领导的历史必然性表现在（ ）。</td></tr><tr><td class='ans'>对</td><td class='num'>12</td><td class='typ'>判断</td><td class='stem'>党的领导是我国社会主义制度的最大优势。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>13</td><td class='typ'>判断</td><td class='stem'>坚持党的领导，是党和国家的根本所在、命脉所在，是全国各族人民的利益所系、命运所系。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>14</td><td class='typ'>判断</td><td class='stem'>中国共产党是中国特色社会主义事业的领导核心。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>15</td><td class='typ'>判断</td><td class='stem'>坚持党的领导，必须坚持党中央权威和集中统一领导。（ ）</td></tr></tbody></table></section><section id="第四章"><h2>第四章<span class="meta">16 题</span></h2><table><thead><tr><th>答案</th><th>题号</th><th>题型</th><th>题干</th></tr></thead><tbody><tr><td class='ans'>B 坚持人民主体地位</td><td class='num'>1</td><td class='typ'>单选</td><td class='stem'>坚持人民至上，根本的要求是( )。</td></tr><tr><td class='ans'>B 以人民为中心的发展思想是具体的、实践的</td><td class='num'>2</td><td class='typ'>单选</td><td class='stem'>在《习近平谈治国理政》第一卷《把人民放在心中最高位置》一文中，习近平明确指出“以人民为中心的发展思想，不是一个抽象的、玄奥的概念，不能只停留在口头上、止步于思想环节，而要体现在经济社会发展各个环节。”该论述旨在强调（ ）。</td></tr><tr><td class='ans'>B 本质属性</td><td class='num'>3</td><td class='typ'>单选</td><td class='stem'>人民性是马克思主义的( )。</td></tr><tr><td class='ans'>B 以人民为中心的发展思想</td><td class='num'>4</td><td class='typ'>单选</td><td class='stem'>（ ）深刻体现了人民群众是历史创造者的唯物史观。</td></tr><tr><td class='ans'>B 社会历史地位</td><td class='num'>5</td><td class='typ'>单选</td><td class='stem'>人民在一个国家的的地位和作用是由人民的（ ）所决定的。</td></tr><tr><td class='ans'>D 全体人民共同富裕是我们的奋斗目标</td><td class='num'>6</td><td class='typ'>单选</td><td class='stem'>“中国式现代化是全体人民共同富裕的现代化”一句说明了( )。</td></tr><tr><td class='ans'>A 发展为了人民；B 发展依靠人民；C 发展成果由人民共享</td><td class='num'>7</td><td class='typ'>多选</td><td class='stem'>以人民为中心的发展思想的基本内涵包括（ ）。</td></tr><tr><td class='ans'>A 坚持人民至上；B 坚持人民主体地位</td><td class='num'>8</td><td class='typ'>多选</td><td class='stem'>坚持以人民为中心，根本在于（ ）。</td></tr><tr><td class='ans'>A 改革开放；B 创新发展；C 绿色发展</td><td class='num'>9</td><td class='typ'>多选</td><td class='stem'>（ ）是新时代我国发展的根本动力。</td></tr><tr><td class='ans'>A 坚持人民至上；B 坚持人民主体地位；C 坚持发展为了人民、发展依靠人民、发展成果由人民共享；D 坚持把人民对美好生活的向往作为奋斗目标</td><td class='num'>10</td><td class='typ'>多选</td><td class='stem'>坚持以人民为中心，必须做到（ ）。</td></tr><tr><td class='ans'>A 坚持以人民为中心；B 坚持人民至上；D 坚持人民主体地位</td><td class='num'>11</td><td class='typ'>多选</td><td class='stem'>只要我们始终（ ），就没有克服不了的困难，就没有越不过的险滩，就没有完成不了的任务。</td></tr><tr><td class='ans'>对</td><td class='num'>12</td><td class='typ'>判断</td><td class='stem'>以人民为中心的发展思想是习近平新时代中国特色社会主义思想的重要组成部分。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>13</td><td class='typ'>判断</td><td class='stem'>人民性是马克思主义的本质属性，人民立场是马克思主义的根本立场。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>14</td><td class='typ'>判断</td><td class='stem'>发展为了人民、发展依靠人民、发展成果由人民共享，是以人民为中心的发展思想的基本内涵。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>15</td><td class='typ'>判断</td><td class='stem'>坚持以人民为中心，必须坚持人民至上、坚持人民主体地位。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>16</td><td class='typ'>判断</td><td class='stem'>以人民为中心的发展思想，体现了马克思主义唯物史观的基本观点。（ ）</td></tr></tbody></table></section><section id="第五章"><h2>第五章<span class="meta">16 题</span></h2><table><thead><tr><th>答案</th><th>题号</th><th>题型</th><th>题干</th></tr></thead><tbody><tr><td class='ans'>B 改革开放</td><td class='num'>1</td><td class='typ'>单选</td><td class='stem'>习近平强调：“（ ）是决定当代中国命运的关键一招，也是决定实现‘两个一百年’奋斗目标、实现中华民族伟大复兴的关键一招。”</td></tr><tr><td class='ans'>B 完善和发展中国特色社会主义制度，推进国家治理体系和治理能力现代化</td><td class='num'>2</td><td class='typ'>单选</td><td class='stem'>全面深化改革的总目标是（ ）。</td></tr><tr><td class='ans'>B 共商共建共享</td><td class='num'>3</td><td class='typ'>单选</td><td class='stem'>“一带一路”建设，坚持（ ）原则</td></tr><tr><td class='ans'>C “一带一路”促进人文交流更加深入</td><td class='num'>4</td><td class='typ'>单选</td><td class='stem'>中阿新闻交流中心、中国—东盟中心等一批国际文化交流与合作平台的建立，以及“汉语桥”等语言文化交流项目的广泛开展，上述现象主要说明（ ）。</td></tr><tr><td class='ans'>B 全面深化改革开放</td><td class='num'>5</td><td class='typ'>单选</td><td class='stem'>（ ）是完成新时代目标任务的必然要求。</td></tr><tr><td class='ans'>D 稳定</td><td class='num'>6</td><td class='typ'>单选</td><td class='stem'>（ ）是改革发展的前提。</td></tr><tr><td class='ans'>A 决定当代中国命运的关键一招；B 坚持和发展中国特色社会主义的必由之路；C 党和人民大踏步赶上时代的重要法宝；D 完成新时代目标任务的必然要求</td><td class='num'>7</td><td class='typ'>多选</td><td class='stem'>改革开放是（ ）。</td></tr><tr><td class='ans'>A 改革开放为中国特色社会主义开创了道路；B 改革开放深化了对中国特色社会主义的认识；C 谱写新时代中国特色社会主义的新篇章，依然需要全面深化改革、不断扩大对外开放；D 以上都正确</td><td class='num'>8</td><td class='typ'>多选</td><td class='stem'>改革开放是坚持和发展中国特色社会主义的必由之路，因为（ ）。</td></tr><tr><td class='ans'>A 经济快速发展；B 社会长期稳定</td><td class='num'>9</td><td class='typ'>多选</td><td class='stem'>党的十一届三中全会来，我国创造了（ ）两大奇迹,极大地改变了中国的面貌。</td></tr><tr><td class='ans'>A 全方位；B 深层次；D 根本性的</td><td class='num'>10</td><td class='typ'>多选</td><td class='stem'>新时代的改革开放是（ ）。</td></tr><tr><td class='ans'>A 立足新发展阶段；B 贯彻新发展理念；C 构建新发展格局；D 推动高质量发展</td><td class='num'>11</td><td class='typ'>多选</td><td class='stem'>当前改革又到了一个新的历史关头，要（ ）。</td></tr><tr><td class='ans'>对</td><td class='num'>12</td><td class='typ'>判断</td><td class='stem'>新时代全面深化改革开放，就其艰巨性、复杂性和系统性来说，是一场深刻的革命。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>13</td><td class='typ'>判断</td><td class='stem'>改革是由问题倒逼而产生，改革进程中的矛盾只能用改革的办法来解决。（ ）</td></tr><tr><td class='ans'>错</td><td class='num'>14</td><td class='typ'>判断</td><td class='stem'>凡属重大改革不必于法有据，需要修改法律的可以不用先修改法律，先破后立。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>15</td><td class='typ'>判断</td><td class='stem'>中国对外开放，不是要一家唱独角戏，而是要欢迎各方共同参与。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>16</td><td class='typ'>判断</td><td class='stem'>社会主义改革开放的出发点和落脚点，是为了更好实现和维护人民利益、为了让老百姓过上好日子。（ ）</td></tr></tbody></table></section><section id="第六章"><h2>第六章<span class="meta">16 题</span></h2><table><thead><tr><th>答案</th><th>题号</th><th>题型</th><th>题干</th></tr></thead><tbody><tr><td class='ans'>A 科技创新要面向世界科技前沿、面向经济主战场、面向国家重大需求、面向人民生命健康</td><td class='num'>1</td><td class='typ'>单选</td><td class='stem'>2016年6月6日，习近平在全国科技创新大会上指出，创新是引领发展的第一动力，抓创新就是抓发展，谋创新就是谋未来。不创新就要落后，创新慢了也要落后。我国实施创新驱动发展战略以来取得的重大进展与成就表明（ ）。</td></tr><tr><td class='ans'>B 中央经济工作会议</td><td class='num'>2</td><td class='typ'>单选</td><td class='stem'>习近平总书记在（ ）明确提出“新质生产力”这一概念。</td></tr><tr><td class='ans'>B 社会主义现代化强国建设</td><td class='num'>3</td><td class='typ'>单选</td><td class='stem'>进入创新型国家行列，意味着我们在创新发展战略上跨出一个重大步伐，体现了新时代中国特色社会主义的（ ）。</td></tr><tr><td class='ans'>D 加强国家创新体系建设</td><td class='num'>4</td><td class='typ'>单选</td><td class='stem'>2017年10月，党的十九大报告指出，创新是引领发展的第一动力，是建设现代化经济体系的战略支撑，强调要（ ）。</td></tr><tr><td class='ans'>A 科技创新</td><td class='num'>5</td><td class='typ'>单选</td><td class='stem'>新质生产力的核心要素是（ ）。</td></tr><tr><td class='ans'>B 新质生产力是对传统生产力的继承和发展</td><td class='num'>6</td><td class='typ'>单选</td><td class='stem'>关于新质生产力与传统生产力的关系，理解正确的是（ ）。</td></tr><tr><td class='ans'>A 高科技、高效能、高质量；B 创新起主导作用；C 摆脱传统经济增长方式、生产力发展路径</td><td class='num'>7</td><td class='typ'>多选</td><td class='stem'>新质生产力具有（ ）。</td></tr><tr><td class='ans'>A 创新是引领发展的第一动力；B 协调是持续健康发展的内在要求；C 绿色是永续发展的必要条件；D 新发展理念是引领我国发展全局深刻变革的科学指引</td><td class='num'>8</td><td class='typ'>多选</td><td class='stem'>关于新发展理念，理解正确的是（ ）。</td></tr><tr><td class='ans'>A 创新、协调、绿色、开放、共享；B 坚持以人民为中心的发展思想</td><td class='num'>9</td><td class='typ'>多选</td><td class='stem'>新发展理念的内涵是（ ）。</td></tr><tr><td class='ans'>A 发展动力问题；B 发展不平衡问题；C 发展内外联动问题；D 发展质量问题</td><td class='num'>10</td><td class='typ'>多选</td><td class='stem'>创新发展注重的是解决（ ）。</td></tr><tr><td class='ans'>A 发展新质生产力是推动高质量发展的内在要求和重要着力点；B 新质生产力是由技术革命性突破、生产要素创新性配置、产业深度转型升级而催生；C 新质生产力以劳动者、劳动资料、劳动对象及其优化组合的跃升为基本内涵；D 新质生产力以全要素生产率大幅提升为核心标志</td><td class='num'>11</td><td class='typ'>多选</td><td class='stem'>关于发展新质生产力，理解正确的是（ ）。</td></tr><tr><td class='ans'>对</td><td class='num'>12</td><td class='typ'>判断</td><td class='stem'>新质生产力以全要素生产率大幅提升为核心标志。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>13</td><td class='typ'>判断</td><td class='stem'>创新是引领发展的第一动力。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>14</td><td class='typ'>判断</td><td class='stem'>协调发展注重的是解决发展不平衡问题。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>15</td><td class='typ'>判断</td><td class='stem'>新发展理念是引领我国发展全局深刻变革的科学指引。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>16</td><td class='typ'>判断</td><td class='stem'>创新发展注重的是解决发展动力问题。（ ）</td></tr></tbody></table></section><section id="第七章"><h2>第七章<span class="meta">16 题</span></h2><table><thead><tr><th>答案</th><th>题号</th><th>题型</th><th>题干</th></tr></thead><tbody><tr><td class='ans'>D 经济建设、政治建设、文化建设、社会建设、生态文明建设</td><td class='num'>1</td><td class='typ'>单选</td><td class='stem'>中国特色社会主义事业总体布局包括（ ）。</td></tr><tr><td class='ans'>C 科技是第一生产力、人才是第一资源、创新是第一动力</td><td class='num'>2</td><td class='typ'>单选</td><td class='stem'>科教兴国战略的基本要求是（ ）。</td></tr><tr><td class='ans'>B 发展</td><td class='num'>3</td><td class='typ'>单选</td><td class='stem'>（ ）是党执政兴国的第一要务。</td></tr><tr><td class='ans'>B 教育优先发展、科技自立自强、人才引领驱动</td><td class='num'>4</td><td class='typ'>单选</td><td class='stem'>教育、科技、人才是全面建设社会主义现代化国家的基础性、战略性支撑，必须坚持（ ）。</td></tr><tr><td class='ans'>B 教育</td><td class='num'>5</td><td class='typ'>单选</td><td class='stem'>实现中华民族伟大复兴，归根到底靠的是（ ）。</td></tr><tr><td class='ans'>A 强国之本</td><td class='num'>6</td><td class='typ'>单选</td><td class='stem'>习近平总书记指出，教育是（ ）。</td></tr><tr><td class='ans'>A 教育是强国之本；B 科技是国之利器；C 人才是第一资源</td><td class='num'>7</td><td class='typ'>多选</td><td class='stem'>关于教育、科技、人才，理解正确的是（ ）。</td></tr><tr><td class='ans'>A 科技创新是引领发展的第一动力；B 科技创新是国家综合国力提升的重要支撑；C 科技创新是推动社会发展的强大动力</td><td class='num'>8</td><td class='typ'>多选</td><td class='stem'>关于科技创新，理解正确的是（ ）。</td></tr><tr><td class='ans'>A 人才是第一资源；B 人才是党和国家事业发展的根本保证；C 人才是推动高质量发展的重要支撑</td><td class='num'>9</td><td class='typ'>多选</td><td class='stem'>关于人才工作，理解正确的是（ ）。</td></tr><tr><td class='ans'>A 教育是强国之本；B 教育是国之大计、党之大计；C 教育是民族振兴、社会进步的重要基石</td><td class='num'>10</td><td class='typ'>多选</td><td class='stem'>关于教育，理解正确的是（ ）。</td></tr><tr><td class='ans'>A 科技是第一生产力；B 人才是第一资源；C 创新是第一动力</td><td class='num'>11</td><td class='typ'>多选</td><td class='stem'>科教兴国战略的基本要求包括（ ）。</td></tr><tr><td class='ans'>对</td><td class='num'>12</td><td class='typ'>判断</td><td class='stem'>教育是强国之本、民生之基。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>13</td><td class='typ'>判断</td><td class='stem'>科技是国之利器、民之所依。（ ）</td></tr><tr><td class='ans'>错</td><td class='num'>14</td><td class='typ'>判断</td><td class='stem'>科技是富国之本、兴邦大计。科技已经成为推动社会发展最活跃、最积极的因素。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>15</td><td class='typ'>判断</td><td class='stem'>人才是第一资源，是党和国家事业发展的根本保证。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>16</td><td class='typ'>判断</td><td class='stem'>教育是民族振兴、社会进步的重要基石。（ ）</td></tr></tbody></table></section><section id="第八章"><h2>第八章<span class="meta">16 题</span></h2><table><thead><tr><th>答案</th><th>题号</th><th>题型</th><th>题干</th></tr></thead><tbody><tr><td class='ans'>D 人民为中心</td><td class='num'>1</td><td class='typ'>单选</td><td class='stem'>坚持以（ ）为根本。</td></tr><tr><td class='ans'>A 有事好商量，众人的事情由众人商量</td><td class='num'>2</td><td class='typ'>单选</td><td class='stem'>习近平总书记强调，（ ）是人民民主的真谛。</td></tr><tr><td class='ans'>C 最广泛、最真实、最管用的民主</td><td class='num'>3</td><td class='typ'>单选</td><td class='stem'>我国社会主义民主是（ ）。</td></tr><tr><td class='ans'>B 人民代表大会制度</td><td class='num'>4</td><td class='typ'>单选</td><td class='stem'>（ ）是实现我国全过程人民民主的重要制度载体。</td></tr><tr><td class='ans'>D 人民当家作主</td><td class='num'>5</td><td class='typ'>单选</td><td class='stem'>（ ）是社会主义民主政治的本质特征。</td></tr><tr><td class='ans'>D 人民代表大会制度</td><td class='num'>6</td><td class='typ'>单选</td><td class='stem'>我国的政治制度是（ ）。</td></tr><tr><td class='ans'>A 我国的根本政治制度；B 坚持党的领导、人民当家作主、依法治国有机统一的根本政治制度安排；C 实现我国全过程人民民主的重要制度载体</td><td class='num'>7</td><td class='typ'>多选</td><td class='stem'>人民代表大会制度是（ ）。</td></tr><tr><td class='ans'>A 人民民主是社会主义的生命；B 人民当家作主是社会主义民主政治的本质特征；C 全过程人民民主是最广泛、最真实、最管用的民主</td><td class='num'>8</td><td class='typ'>多选</td><td class='stem'>关于人民民主，理解正确的是（ ）。</td></tr><tr><td class='ans'>A 全链条；B 全方位；C 全覆盖</td><td class='num'>9</td><td class='typ'>多选</td><td class='stem'>全过程人民民主的特征是（ ）。</td></tr><tr><td class='ans'>A 全过程人民民主是社会主义民主政治的本质属性；B 全过程人民民主是最广泛、最真实、最管用的民主；C 全过程人民民主是全链条、全方位、全覆盖的民主；D 全过程人民民主是全过程人民民主是人民当家作主的根本制度安排</td><td class='num'>10</td><td class='typ'>多选</td><td class='stem'>关于全过程人民民主，理解正确的是（ ）。</td></tr><tr><td class='ans'>A 坚持党的领导；B 坚持人民当家作主；C 坚持依法治国</td><td class='num'>11</td><td class='typ'>多选</td><td class='stem'>坚持党的领导、人民当家作主、依法治国有机统一，必须做到（ ）。</td></tr><tr><td class='ans'>对</td><td class='num'>12</td><td class='typ'>判断</td><td class='stem'>人民民主是社会主义的生命。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>13</td><td class='typ'>判断</td><td class='stem'>全过程人民民主是社会主义民主政治的本质属性。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>14</td><td class='typ'>判断</td><td class='stem'>人民代表大会制度是我国的根本政治制度。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>15</td><td class='typ'>判断</td><td class='stem'>人民政协是社会主义协商民主的重要渠道和专门协商机构。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>16</td><td class='typ'>判断</td><td class='stem'>选举民主与协商民主是我国社会主义民主的两种重要形式。（ ）</td></tr></tbody></table></section><section id="第九章"><h2>第九章<span class="meta">16 题</span></h2><table><thead><tr><th>答案</th><th>题号</th><th>题型</th><th>题干</th></tr></thead><tbody><tr><td class='ans'>C 依法治国</td><td class='num'>1</td><td class='typ'>单选</td><td class='stem'>（ ）是党领导人民治理国家的基本方式。</td></tr><tr><td class='ans'>A 本质要求和重要保障</td><td class='num'>2</td><td class='typ'>单选</td><td class='stem'>全面依法治国是中国特色社会主义的（ ）。</td></tr><tr><td class='ans'>B 全面依法治国</td><td class='num'>3</td><td class='typ'>单选</td><td class='stem'>（ ）是坚持和发展中国特色社会主义的必然要求。</td></tr><tr><td class='ans'>D 诉讼外纠纷解决机制</td><td class='num'>4</td><td class='typ'>单选</td><td class='stem'>调解不是纠纷解决的主渠道，也不是我国基层治理中&quot;枫桥经验&quot;的主要内容。调解在纠纷解决中具有重要的地位和作用，主要体现在它是( )。</td></tr><tr><td class='ans'>B 中国特色社会主义法治建设的成功经验</td><td class='num'>5</td><td class='typ'>单选</td><td class='stem'>习近平法治思想系统总结了（ ）。</td></tr><tr><td class='ans'>B 坚持党的领导</td><td class='num'>6</td><td class='typ'>单选</td><td class='stem'>（ ）是我国社会主义法治建设的一条基本经验。</td></tr><tr><td class='ans'>A 坚持党对全面依法治国的领导；B 坚持以人民为中心；C 坚持中国特色社会主义法治道路；D 坚持依宪治国、依宪执政；E 坚持在法治轨道上推进国家治理体系和治理能力现代化；F 坚持建设中国特色社会主义法治体系；G 坚持依法治国、依法执政、依法行政共同推进，法治国家、法治政府、法治社会一体建设；H 坚持全面推进科学立法、严格执法、公正司法、全民守法；I 坚持统筹推进国内法治和涉外法治；J 坚持建设德才兼备的高素质法治工作队伍；K 坚持抓住领导干部这个&quot;关键少数&quot;</td><td class='num'>7</td><td class='typ'>多选</td><td class='stem'>习近平法治思想的内涵包括（ ）。</td></tr><tr><td class='ans'>A 坚持党对全面依法治国的领导；B 坚持以人民为中心；C 坚持中国特色社会主义法治道路；D 坚持依宪治国、依宪执政</td><td class='num'>8</td><td class='typ'>多选</td><td class='stem'>习近平法治思想的基本内容是（ ）。</td></tr><tr><td class='ans'>A 中国特色社会主义的本质要求和重要保障；B 党领导人民治国理政的重要保障</td><td class='num'>9</td><td class='typ'>多选</td><td class='stem'>全面依法治国，是（ ）。</td></tr><tr><td class='ans'>A 法治是治国理政的基本方式；B 法治是国家治理体系和治理能力的重要依托；C 法治是党执政兴国的重要支撑</td><td class='num'>10</td><td class='typ'>多选</td><td class='stem'>关于法治的理解，正确的是（ ）。</td></tr><tr><td class='ans'>A 鲜明的时代性；B 科学的系统性；C 强烈的实践性</td><td class='num'>11</td><td class='typ'>多选</td><td class='stem'>习近平法治思想系统总结了中国特色社会主义法治建设的成功经验，深刻回答了新时代为什么实行全面依法治国、怎样实行全面依法治国等一系列重大问题，具有（ ）。</td></tr><tr><td class='ans'>对</td><td class='num'>12</td><td class='typ'>判断</td><td class='stem'>坚持党对全面依法治国的领导，是中国特色社会主义法治的根本保证。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>13</td><td class='typ'>判断</td><td class='stem'>全面依法治国，是中国特色社会主义的本质要求和重要保障，是党领导人民治国理政的重要保障。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>14</td><td class='typ'>判断</td><td class='stem'>习近平法治思想是马克思主义法治理论中国化时代化的最新成果，是习近平新时代中国特色社会主义思想的重要组成部分，是全面依法治国的根本遵循和行动指南。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>15</td><td class='typ'>判断</td><td class='stem'>全面依法治国是中国特色社会主义的本质要求和重要保障。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>16</td><td class='typ'>判断</td><td class='stem'>中国特色社会主义法治道路，是社会主义法治建设成就和经验的集中体现，是建设社会主义法治国家的唯一正确道路。（ ）</td></tr></tbody></table></section><section id="第十章"><h2>第十章<span class="meta">16 题</span></h2><table><thead><tr><th>答案</th><th>题号</th><th>题型</th><th>题干</th></tr></thead><tbody><tr><td class='ans'>B 中国特色社会主义文化</td><td class='num'>1</td><td class='typ'>单选</td><td class='stem'>（ ）是坚持和发展中国特色社会主义、实现中华民族伟大复兴的强大精神动力。</td></tr><tr><td class='ans'>D 建设社会主义文化强国</td><td class='num'>2</td><td class='typ'>单选</td><td class='stem'>（ ）是我国实现第二个百年奋斗目标、全面建设社会主义现代化国家的重要内容。</td></tr><tr><td class='ans'>B 社会主义核心价值观</td><td class='num'>3</td><td class='typ'>单选</td><td class='stem'>习近平总书记指出：（ ）是引领社会思潮、凝聚社会共识的&quot;主心骨&quot;。</td></tr><tr><td class='ans'>C 文化自信</td><td class='num'>4</td><td class='typ'>单选</td><td class='stem'>文化自信是对中国特色社会主义的（ ）。</td></tr><tr><td class='ans'>D 中华优秀传统文化</td><td class='num'>5</td><td class='typ'>单选</td><td class='stem'>（ ）是中华文明的根脉所在。</td></tr><tr><td class='ans'>B 社会主义核心价值观</td><td class='num'>6</td><td class='typ'>单选</td><td class='stem'>（ ）是当代中国精神的集中体现，凝结着全体人民共同的价值追求。</td></tr><tr><td class='ans'>A 富强、民主、文明、和谐；B 自由、平等、公正、法治；C 爱国、敬业、诚信、友善</td><td class='num'>7</td><td class='typ'>多选</td><td class='stem'>社会主义核心价值观的基本内容是（ ）。</td></tr><tr><td class='ans'>A 文化自信是对中国特色社会主义文化建设的总体认识；B 文化自信是对中华优秀传统文化的自信；C 文化自信是对中国特色社会主义文化的自信</td><td class='num'>8</td><td class='typ'>多选</td><td class='stem'>关于文化自信，理解正确的是（ ）。</td></tr><tr><td class='ans'>A 坚定文化自信，坚持中国特色社会主义文化发展道路；B 激发全民族文化创新创造活力，增强实现中华民族伟大复兴的精神力量；C 建设社会主义文化强国</td><td class='num'>9</td><td class='typ'>多选</td><td class='stem'>建设社会主义文化强国的目标是（ ）。</td></tr><tr><td class='ans'>A 坚持党的文化领导权；B 坚持&quot;两个结合&quot;；C 坚持以人民为中心的工作导向；D 坚持弘扬社会主义核心价值观；E 坚持文化自信</td><td class='num'>10</td><td class='typ'>多选</td><td class='stem'>习近平文化思想的科学内涵包括（ ）。</td></tr><tr><td class='ans'>A 社会主义核心价值观是当代中国精神的集中体现；B 社会主义核心价值观是社会主义核心价值体系的高度凝练和集中表达；C 社会主义核心价值观是全党全国各族人民共同的价值追求</td><td class='num'>11</td><td class='typ'>多选</td><td class='stem'>关于社会主义核心价值观，理解正确的是（ ）。</td></tr><tr><td class='ans'>对</td><td class='num'>12</td><td class='typ'>判断</td><td class='stem'>文化自信是更基础、更广泛、更深厚的自信。（ ）</td></tr><tr><td class='ans'>错</td><td class='num'>13</td><td class='typ'>判断</td><td class='stem'>中国特色社会主义文化是社会主义核心价值观的根本来源。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>14</td><td class='typ'>判断</td><td class='stem'>中华优秀传统文化是中华文明的智慧结晶和精华所在，是中华民族的根和魂。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>15</td><td class='typ'>判断</td><td class='stem'>建设社会主义文化强国，必须坚持马克思主义在意识形态领域的指导地位。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>16</td><td class='typ'>判断</td><td class='stem'>习近平文化思想是新时代党领导文化建设实践经验的理论总结，是马克思主义文化理论中国化时代化的最新成果，构成了习近平新时代中国特色社会主义思想的文化篇。（ ）</td></tr></tbody></table></section><section id="第十一章"><h2>第十一章<span class="meta">16 题</span></h2><table><thead><tr><th>答案</th><th>题号</th><th>题型</th><th>题干</th></tr></thead><tbody><tr><td class='ans'>D 让人民生活幸福</td><td class='num'>1</td><td class='typ'>单选</td><td class='stem'>增进民生福祉的根本目的是（ ）。</td></tr><tr><td class='ans'>B 已经转化为人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾</td><td class='num'>2</td><td class='typ'>单选</td><td class='stem'>中国特色社会主义进入新时代，我国社会主要矛盾（ ）。</td></tr><tr><td class='ans'>C 增进民生福祉</td><td class='num'>3</td><td class='typ'>单选</td><td class='stem'>习近平总书记指出，（ ）是我国社会建设的根本目的。</td></tr><tr><td class='ans'>D 高质量发展</td><td class='num'>4</td><td class='typ'>单选</td><td class='stem'>全面建设社会主义现代化国家的首要任务是（ ）。</td></tr><tr><td class='ans'>A 全面从严治党</td><td class='num'>5</td><td class='typ'>单选</td><td class='stem'>（ ）是党和国家事业发展的根本保证。</td></tr><tr><td class='ans'>B 党的政治建设</td><td class='num'>6</td><td class='typ'>单选</td><td class='stem'>在全面从严治党中，（ ）是根本。</td></tr><tr><td class='ans'>A 全面建设社会主义现代化国家；B 坚持以人民为中心的发展思想；C 增进民生福祉；D 保障和改善民生</td><td class='num'>7</td><td class='typ'>多选</td><td class='stem'>增进民生福祉是（ ）。</td></tr><tr><td class='ans'>A 保障和改善民生；B 加强和创新社会治理；C 促进人的全面发展</td><td class='num'>8</td><td class='typ'>多选</td><td class='stem'>社会建设的主要内容包括（ ）。</td></tr><tr><td class='ans'>A 增进民生福祉是我国社会建设的根本目的；C 增进民生福祉是党和国家事业发展的根本保证；D 增进民生福祉是全面建设社会主义现代化国家的必然要求</td><td class='num'>9</td><td class='typ'>多选</td><td class='stem'>在全社会弘扬和践行社会主义核心价值观，要做到（ ）。</td></tr><tr><td class='ans'>A 发展为了人民；B 发展依靠人民</td><td class='num'>10</td><td class='typ'>多选</td><td class='stem'>在社会建设中，要坚持以人民为中心的发展思想，做到（ ）。</td></tr><tr><td class='ans'>C 保障和改善民生；D 增进民生福祉</td><td class='num'>11</td><td class='typ'>多选</td><td class='stem'>习近平总书记指出，（ ）是社会建设的根本目的。</td></tr><tr><td class='ans'>对</td><td class='num'>12</td><td class='typ'>判断</td><td class='stem'>社会建设主要包括两个方面，一是社会建设的一般内容，二是社会建设的特殊内容。（ ）</td></tr><tr><td class='ans'>错</td><td class='num'>13</td><td class='typ'>判断</td><td class='stem'>社会建设是一个复杂的系统工程，需要各方面的共同努力。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>14</td><td class='typ'>判断</td><td class='stem'>增进民生福祉是我国社会建设的根本目的。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>15</td><td class='typ'>判断</td><td class='stem'>社会建设是一个系统工程，需要统筹兼顾、综合施策。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>16</td><td class='typ'>判断</td><td class='stem'>社区社会治理成效很大程度取决于市域治理能力和水平。（ ）</td></tr></tbody></table></section><section id="第十二章"><h2>第十二章<span class="meta">16 题</span></h2><table><thead><tr><th>答案</th><th>题号</th><th>题型</th><th>题干</th></tr></thead><tbody><tr><td class='ans'>D 习近平</td><td class='num'>1</td><td class='typ'>单选</td><td class='stem'>（ ）提出：“要像保护眼睛一样保护生态环境，像对待生命一样对待生态环境，”</td></tr><tr><td class='ans'>A 习近平</td><td class='num'>2</td><td class='typ'>单选</td><td class='stem'>“绿水青山就是金山银山”的理念是（ ）提出的。</td></tr><tr><td class='ans'>D 节约优先、保护优先、自然恢复为主的方针</td><td class='num'>3</td><td class='typ'>单选</td><td class='stem'>习近平总书记指出，生态环境保护是功在当代、利在千秋的事业，要像保护眼睛一样保护生态环境，像对待生命一样对待生态环境，坚持（ ）。</td></tr><tr><td class='ans'>D 人与自然和谐共生</td><td class='num'>4</td><td class='typ'>单选</td><td class='stem'>（ ）是习近平生态文明思想的核心要义。</td></tr><tr><td class='ans'>A 生态文明建设</td><td class='num'>5</td><td class='typ'>单选</td><td class='stem'>习近平总书记指出，（ ）是关系中华民族永续发展的根本大计。</td></tr><tr><td class='ans'>B 生态环境保护</td><td class='num'>6</td><td class='typ'>单选</td><td class='stem'>习近平总书记指出，（ ）是关系党的使命宗旨的重大政治问题，也是关系党执政根基的重大政治问题。</td></tr><tr><td class='ans'>A 坚持人与自然和谐共生；B 坚持绿水青山就是金山银山；C 坚持良好生态环境是最普惠的民生福祉</td><td class='num'>7</td><td class='typ'>多选</td><td class='stem'>习近平生态文明思想的科学内涵包括（ ）。</td></tr><tr><td class='ans'>A 坚持人与自然和谐共生；B 坚持绿水青山就是金山银山；C 坚持良好生态环境是最普惠的民生福祉；D 坚持山水林田湖草沙一体化保护和系统治理</td><td class='num'>8</td><td class='typ'>多选</td><td class='stem'>习近平生态文明思想的主要内容是（ ）。</td></tr><tr><td class='ans'>A 生态文明建设是关系中华民族永续发展的根本大计；B 生态文明建设是关系党的使命宗旨的重大政治问题；C 生态文明建设是关系民生福祉的重大社会问题；D 动员全社会都以实际行动减少能源资源消耗和污染排放、加快形成绿色生产方式和生活方式</td><td class='num'>9</td><td class='typ'>多选</td><td class='stem'>关于生态文明建设，理解正确的是（ ）。</td></tr><tr><td class='ans'>A 坚持节约优先、保护优先、自然恢复为主；B 坚持系统观念，统筹山水林田湖草沙一体化保护和系统治理；C 坚持用最严格制度最严密法治保护生态环境</td><td class='num'>10</td><td class='typ'>多选</td><td class='stem'>习近平生态文明思想的实践要求是（ ）。</td></tr><tr><td class='ans'>A 绿水青山就是金山银山；B 绿水青山是金山银山的前提和基础；C 金山银山是绿水青山的转化和实现</td><td class='num'>11</td><td class='typ'>多选</td><td class='stem'>“两山”理念是指（ ）。</td></tr><tr><td class='ans'>对</td><td class='num'>12</td><td class='typ'>判断</td><td class='stem'>人与自然和谐共生是中国式现代化的鲜明特征。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>13</td><td class='typ'>判断</td><td class='stem'>绿水青山就是金山银山，是习近平生态文明思想的核心理念。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>14</td><td class='typ'>判断</td><td class='stem'>生态环境保护是功在当代、利在千秋的事业。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>15</td><td class='typ'>判断</td><td class='stem'>良好的生态环境是最普惠的民生福祉。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>16</td><td class='typ'>判断</td><td class='stem'>习近平生态文明思想是习近平新时代中国特色社会主义思想的重要组成部分，是新时代我国生态文明建设的根本遵循和行动指南。（ ）</td></tr></tbody></table></section><section id="第十三章"><h2>第十三章<span class="meta">16 题</span></h2><table><thead><tr><th>答案</th><th>题号</th><th>题型</th><th>题干</th></tr></thead><tbody><tr><td class='ans'>A 政治安全</td><td class='num'>1</td><td class='typ'>单选</td><td class='stem'>（ ）是国家安全的根本。</td></tr><tr><td class='ans'>B 以人民安全为宗旨</td><td class='num'>2</td><td class='typ'>单选</td><td class='stem'>坚持总体国家安全观，必须坚持（ ）。</td></tr><tr><td class='ans'>A 人民安全</td><td class='num'>3</td><td class='typ'>单选</td><td class='stem'>（ ）是国家安全的第一要义。</td></tr><tr><td class='ans'>B 以人民安全为宗旨</td><td class='num'>4</td><td class='typ'>单选</td><td class='stem'>总体国家安全观的宗旨是（ ）。</td></tr><tr><td class='ans'>D 维护国家核心利益</td><td class='num'>5</td><td class='typ'>单选</td><td class='stem'>总体国家安全观的核心是（ ）。</td></tr><tr><td class='ans'>A 政治安全</td><td class='num'>6</td><td class='typ'>单选</td><td class='stem'>（ ）是总体国家安全观的根本。</td></tr><tr><td class='ans'>A 以人民安全为宗旨；B 以政治安全为根本；C 以经济安全为基础；D 以军事、科技、文化、社会安全为保障</td><td class='num'>7</td><td class='typ'>多选</td><td class='stem'>总体国家安全观的基本内容包括（ ）。</td></tr><tr><td class='ans'>A 以人民安全为宗旨；B 以政治安全为根本；C 以经济安全为基础；D 以军事、科技、文化、社会安全为保障；E 以促进国际安全为依托</td><td class='num'>8</td><td class='typ'>多选</td><td class='stem'>总体国家安全观的“五大要素”是指（ ）。</td></tr><tr><td class='ans'>A 坚持党对国家安全工作的绝对领导；B 坚持中国特色国家安全道路；C 坚持以人民安全为宗旨；D 坚持统筹发展和安全；E 坚持把政治安全放在首要位置；F 坚持统筹维护和塑造国家安全</td><td class='num'>9</td><td class='typ'>多选</td><td class='stem'>总体国家安全观的“十个坚持”是指（ ）。</td></tr><tr><td class='ans'>A 国家安全是安邦定国的重要基石；B 国家安全是民族复兴的根基；C 国家安全是人民幸福的保障</td><td class='num'>10</td><td class='typ'>多选</td><td class='stem'>关于国家安全，理解正确的是（ ）。</td></tr><tr><td class='ans'>A 坚持党对国家安全工作的绝对领导；B 坚持中国特色国家安全道路；C 坚持以人民安全为宗旨；D 坚持统筹发展和安全</td><td class='num'>11</td><td class='typ'>多选</td><td class='stem'>坚持总体国家安全观，必须（ ）。</td></tr><tr><td class='ans'>对</td><td class='num'>12</td><td class='typ'>判断</td><td class='stem'>政治安全是国家安全的根本。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>13</td><td class='typ'>判断</td><td class='stem'>总体国家安全观以人民安全为宗旨，以政治安全为根本，以经济安全为基础，以军事、科技、文化、社会安全为保障，以促进国际安全为依托。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>14</td><td class='typ'>判断</td><td class='stem'>维护国家安全和塑造国家安全是统一的。（ ）</td></tr><tr><td class='ans'>错</td><td class='num'>15</td><td class='typ'>判断</td><td class='stem'>维护国家安全和塑造国家安全是统一的，维护是更高层次、更具前瞻性的塑造（ ）。</td></tr><tr><td class='ans'>对</td><td class='num'>16</td><td class='typ'>判断</td><td class='stem'>总体国家安全观是新时代国家安全工作的根本遵循和行动指南。（ ）</td></tr></tbody></table></section><section id="第十四章"><h2>第十四章<span class="meta">16 题</span></h2><table><thead><tr><th>答案</th><th>题号</th><th>题型</th><th>题干</th></tr></thead><tbody><tr><td class='ans'>D 有道德</td><td class='num'>1</td><td class='typ'>单选</td><td class='stem'>（ ）是中华民族的优良传统，是社会主义核心价值观的重要内容。</td></tr><tr><td class='ans'>C 党对军队的绝对领导</td><td class='num'>2</td><td class='typ'>单选</td><td class='stem'>习近平总书记指出，人民军队必须牢牢坚持（ ）这个根本政治原则。</td></tr><tr><td class='ans'>C 党对军队的绝对领导</td><td class='num'>3</td><td class='typ'>单选</td><td class='stem'>（ ）是人民军队的建军之本、强军之魂。</td></tr><tr><td class='ans'>C 国防和军队现代化</td><td class='num'>4</td><td class='typ'>单选</td><td class='stem'>（ ）是实现中华民族伟大复兴的战略支撑。</td></tr><tr><td class='ans'>D 听党指挥、能打胜仗、作风优良</td><td class='num'>5</td><td class='typ'>单选</td><td class='stem'>新时代强军目标是建设一支（ ）的人民军队。</td></tr><tr><td class='ans'>A 听党指挥</td><td class='num'>6</td><td class='typ'>单选</td><td class='stem'>（ ）是新时代强军目标的灵魂。</td></tr><tr><td class='ans'>A 国防和军队现代化是实现中华民族伟大复兴的战略支撑；B 国防和军队现代化是全面建设社会主义现代化国家的重要内容；C 国防和军队现代化是维护国家主权、安全、发展利益的坚强后盾</td><td class='num'>7</td><td class='typ'>多选</td><td class='stem'>关于国防和军队现代化，理解正确的是（ ）。</td></tr><tr><td class='ans'>A 党对军队的绝对领导；B 军委主席负责制；C 党委制、政治委员制、政治机关制</td><td class='num'>8</td><td class='typ'>多选</td><td class='stem'>党对军队的绝对领导的基本内容是（ ）。</td></tr><tr><td class='ans'>A 听党指挥；B 能打胜仗；C 作风优良</td><td class='num'>9</td><td class='typ'>多选</td><td class='stem'>新时代强军目标是（ ）。</td></tr><tr><td class='ans'>A 强军之道，要在得人；B 强军之道，要在育人；C 强军之道，要在用人</td><td class='num'>10</td><td class='typ'>多选</td><td class='stem'>关于强军之道，理解正确的是（ ）。</td></tr><tr><td class='ans'>A 坚持和加强党的全面领导；B 坚持党要管党、全面从严治党；D 以党的政治建设为统领</td><td class='num'>11</td><td class='typ'>多选</td><td class='stem'>新时代党的建设总要求是（ ）。</td></tr><tr><td class='ans'>对</td><td class='num'>12</td><td class='typ'>判断</td><td class='stem'>党对军队的绝对领导是人民军队的建军之本、强军之魂。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>13</td><td class='typ'>判断</td><td class='stem'>国防和军队现代化是实现中华民族伟大复兴的战略支撑。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>14</td><td class='typ'>判断</td><td class='stem'>新时代强军目标是建设一支听党指挥、能打胜仗、作风优良的人民军队。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>15</td><td class='typ'>判断</td><td class='stem'>听党指挥是新时代强军目标的灵魂。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>16</td><td class='typ'>判断</td><td class='stem'>能打胜仗是新时代强军目标的核心。（ ）</td></tr></tbody></table></section><section id="第十五章"><h2>第十五章<span class="meta">15 题</span></h2><table><thead><tr><th>答案</th><th>题号</th><th>题型</th><th>题干</th></tr></thead><tbody><tr><td class='ans'>B 前提和基础</td><td class='num'>1</td><td class='typ'>单选</td><td class='stem'>“一国两制”是一个完整的概念。“一国”是实行“两制”的（ ），“两制”从属和派生于“一国”并统一于“一国”之内。</td></tr><tr><td class='ans'>D 坚持在祖国大陆发展进步基础上解决台湾问题</td><td class='num'>2</td><td class='typ'>单选</td><td class='stem'>（ ），这是实现祖国统一的战略思路。</td></tr><tr><td class='ans'>C 维护国家主权、安全、发展利益，保持香港、澳门长期繁荣稳定</td><td class='num'>3</td><td class='typ'>单选</td><td class='stem'>“一国两制”的根本宗旨是（ ）。</td></tr><tr><td class='ans'>D 中央</td><td class='num'>4</td><td class='typ'>单选</td><td class='stem'>高度自治不是完全自治，也不是分权，而是（ ）授予的地方事务管理权。</td></tr><tr><td class='ans'>C 依法治港治澳</td><td class='num'>5</td><td class='typ'>单选</td><td class='stem'>全面依法治国在港澳工作方面，集中体现为坚持（ ）。</td></tr><tr><td class='ans'>A 中国特色社会主义事业取得的伟大成就；B 我国经济、科技、国防实力的持续增强；C 包括台湾人民在内的全国各族人民万众一心、同仇敌忤</td><td class='num'>6</td><td class='typ'>多选</td><td class='stem'>（ ）是我们解决台湾问题的最大底气。</td></tr><tr><td class='ans'>A 建立健全香港特别行政区维护国家安全的法律制度和执行机制；B 完善香港特别行政区选举制度；C 坚持以行政长官为核心的行政主导体制；D 支持行政长官和特别行政区政府依法施政、积极作为</td><td class='num'>7</td><td class='typ'>多选</td><td class='stem'>面对香港局势动荡变化，党中央审时度势，采取哪些标本兼治的举措, 推动香港局势实现由乱到治的重大转折。（ ）</td></tr><tr><td class='ans'>A 宪法；B 基本法</td><td class='num'>8</td><td class='typ'>多选</td><td class='stem'>党的十八大以来，党中央全面准确贯彻“一国两制”方针，牢牢掌握（ ）和（ ）赋予的中央对香港、澳门全面管治权。</td></tr><tr><td class='ans'>B 大势所趋；C 大义所在；D 民心所向</td><td class='num'>9</td><td class='typ'>多选</td><td class='stem'>民族复兴、国家统一是（ ）。</td></tr><tr><td class='ans'>A 确保国家主权；C 领土完整</td><td class='num'>10</td><td class='typ'>多选</td><td class='stem'>（ ）是国家核心利益，是一条不可逾越的红线。</td></tr><tr><td class='ans'>对</td><td class='num'>11</td><td class='typ'>判断</td><td class='stem'>必须始终维护中央全面管治权，在任何时候，都不能将全面管治权和高度自治权对立起来；在任何情况下，特别行政区行使高度自治权都不得损害国家主权和全面管治权，更不能以高度自治权对抗全面管治权。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>12</td><td class='typ'>判断</td><td class='stem'>“一国两制”就是在统一的国家之内，国家主体实行社会主义制度，个别地区依法实行资本主义制度。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>13</td><td class='typ'>判断</td><td class='stem'>香港、澳门回归祖国后，处理这两个特别行政区的事务完全是中国内政，用不着任何外部势力指手画脚。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>14</td><td class='typ'>判断</td><td class='stem'>对香港、澳门来说，“一国两制”是最大的优势，国家改革开放是最大的舞台，共建“一带一路”、粤港澳大湾区建设等国家战略实施是新的重大机遇。（ ）</td></tr><tr><td class='ans'>错</td><td class='num'>15</td><td class='typ'>判断</td><td class='stem'>对两岸关系和平发展的最大现实威胁是境外势力与分裂活动。（ ）</td></tr></tbody></table></section><section id="第十六章"><h2>第十六章<span class="meta">16 题</span></h2><table><thead><tr><th>答案</th><th>题号</th><th>题型</th><th>题干</th></tr></thead><tbody><tr><td class='ans'>C 维护党中央权威</td><td class='num'>1</td><td class='typ'>单选</td><td class='stem'>坚持以（ ）为统领加强党对对外工作的集中统一领导。</td></tr><tr><td class='ans'>D 国家核心利益</td><td class='num'>2</td><td class='typ'>单选</td><td class='stem'>坚持以（ ）为底线维护国家主权、安全、发展利益</td></tr><tr><td class='ans'>A 维护世界和平、促进共同发展</td><td class='num'>3</td><td class='typ'>单选</td><td class='stem'>坚持以( )为宗旨推动构建人类命运共同体。</td></tr><tr><td class='ans'>B 坚持走和平发展道路</td><td class='num'>4</td><td class='typ'>单选</td><td class='stem'>（ ）是新时代中国外交的基本原则。</td></tr><tr><td class='ans'>A 为世界谋大同</td><td class='num'>5</td><td class='typ'>单选</td><td class='stem'>中国共产党致力于为人民谋幸福、为民族谋复兴，同时也致力于（ ）。</td></tr><tr><td class='ans'>D 人民外交</td><td class='num'>6</td><td class='typ'>单选</td><td class='stem'>（ ）是中国共产党的一个创举，也是中国外交的力量源泉。</td></tr><tr><td class='ans'>B 相互尊重；D 合作共赢</td><td class='num'>7</td><td class='typ'>多选</td><td class='stem'>坚持以（ ）为基础走和平发展道路。</td></tr><tr><td class='ans'>A 不冲突；B 不对抗；C 相互尊重；D 合作共赢</td><td class='num'>8</td><td class='typ'>多选</td><td class='stem'>运筹好大国关系，推动构建总体稳定、均衡发展的大国关系框架至关重要。大国之间相处，要（ ）。</td></tr><tr><td class='ans'>A 和平；B 发展；C 合作；D 共赢</td><td class='num'>9</td><td class='typ'>多选</td><td class='stem'>和平与发展仍然是当今时代主题，（ ）成为不可阻挡的时代潮流。</td></tr><tr><td class='ans'>A 世界之变；B 时代之变；C 历史之变</td><td class='num'>10</td><td class='typ'>多选</td><td class='stem'>（ ）正以前所未有方式展开，世界百年未有之大变局加速演进，世界进入新的动荡变革期。</td></tr><tr><td class='ans'>B 服务民族复兴；C 促进人类进步</td><td class='num'>11</td><td class='typ'>多选</td><td class='stem'>中国特色大国外交牢牢把握（ ）这条主线。</td></tr><tr><td class='ans'>对</td><td class='num'>12</td><td class='typ'>判断</td><td class='stem'>中国走和平发展道路，不是权宜之计,更不是外交辞令，而是从历史、现实、未来的客观判断中得出的结论,是思想自信和实践自觉的有机统一。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>13</td><td class='typ'>判断</td><td class='stem'>周边是我国安身立命之所、发展繁荣之基。无论从地理方位、自然环境还是相互关系看，周边对我国都具有极为重要的战略意义。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>14</td><td class='typ'>判断</td><td class='stem'>经过持续努力，中国特色大国外交全面推进，构建人类命运共同体成为引领时代潮流和人类前进方向的鲜明旗帜，我国国际影响力、感召力、塑造力显著提升。（ ）</td></tr><tr><td class='ans'>错</td><td class='num'>15</td><td class='typ'>判断</td><td class='stem'>习近平外交思想强调，要坚持以合作共赢为理念引领全球治理体系改革。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>16</td><td class='typ'>判断</td><td class='stem'>中国特色大国外交牢牢把握服务民族复兴、促进人类进步这条主线。（ ）</td></tr></tbody></table></section><section id="第十七章"><h2>第十七章<span class="meta">16 题</span></h2><table><thead><tr><th>答案</th><th>题号</th><th>题型</th><th>题干</th></tr></thead><tbody><tr><td class='ans'>A 马克思主义中国化时代化新的飞跃</td><td class='num'>1</td><td class='typ'>单选</td><td class='stem'>习近平新时代中国特色社会主义思想是（ ）。</td></tr><tr><td class='ans'>D “六个必须坚持”</td><td class='num'>2</td><td class='typ'>单选</td><td class='stem'>（ ）是习近平新时代中国特色社会主义思想的世界观和方法论。</td></tr><tr><td class='ans'>B “六个必须坚持”</td><td class='num'>3</td><td class='typ'>单选</td><td class='stem'>习近平新时代中国特色社会主义思想的精髓是（ ）。</td></tr><tr><td class='ans'>D “六个必须坚持”</td><td class='num'>4</td><td class='typ'>单选</td><td class='stem'>（ ）是新时代中国共产党人理论创新的集中体现。</td></tr><tr><td class='ans'>A 坚持和发展中国特色社会主义</td><td class='num'>5</td><td class='typ'>单选</td><td class='stem'>（ ）是习近平新时代中国特色社会主义思想的理论主题。</td></tr><tr><td class='ans'>B 自我革命</td><td class='num'>6</td><td class='typ'>单选</td><td class='stem'>（ ）时跳出历史周期律的第二个答案。</td></tr><tr><td class='ans'>A “十个明确”；B “十四个坚持”；C “十三个方面成就”；D “六个必须坚持”</td><td class='num'>7</td><td class='typ'>多选</td><td class='stem'>习近平新时代中国特色社会主义思想的科学体系包括（ ）。</td></tr><tr><td class='ans'>A 马克思主义中国化时代化新的飞跃；B 实现中华民族伟大复兴的行动指南；C 建设美好世界和造福人类社会的中国智慧和中国方案</td><td class='num'>8</td><td class='typ'>多选</td><td class='stem'>习近平新时代中国特色社会主义思想的历史地位是（ ）。</td></tr><tr><td class='ans'>A 当代中国马克思主义；B 二十一世纪马克思主义；C 中华文化和中国精神的时代精华；D 党和人民实践经验和集体智慧的结晶</td><td class='num'>9</td><td class='typ'>多选</td><td class='stem'>习近平新时代中国特色社会主义思想是（ ）。</td></tr><tr><td class='ans'>A 学深悟透；B 融会贯通；C 真信笃行</td><td class='num'>10</td><td class='typ'>多选</td><td class='stem'>学习习近平新时代中国特色社会主义思想，要做到（ ）。</td></tr><tr><td class='ans'>A 它是当代中国马克思主义、二十一世纪马克思主义；B 它是中华文化和中国精神的时代精华；C 它实现了马克思主义中国化时代化的新飞跃；D 它是党和人民实践经验和集体智慧的结晶</td><td class='num'>11</td><td class='typ'>多选</td><td class='stem'>关于习近平新时代中国特色社会主义思想，理解正确的是（ ）。</td></tr><tr><td class='ans'>对</td><td class='num'>12</td><td class='typ'>判断</td><td class='stem'>习近平新时代中国特色社会主义思想是马克思主义中国化时代化的最新成果。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>13</td><td class='typ'>判断</td><td class='stem'>习近平新时代中国特色社会主义思想是实现中华民族伟大复兴的行动指南。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>14</td><td class='typ'>判断</td><td class='stem'>习近平新时代中国特色社会主义思想是建设美好世界和造福人类社会的中国智慧和中国方案。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>15</td><td class='typ'>判断</td><td class='stem'>习近平新时代中国特色社会主义思想是新时代中国共产党人理论创新的集中体现。（ ）</td></tr><tr><td class='ans'>对</td><td class='num'>16</td><td class='typ'>判断</td><td class='stem'>学习习近平新时代中国特色社会主义思想，要学深悟透、融会贯通、真信笃行。（ ）</td></tr></tbody></table></section>
+  <p class="course">习近平新时代中国特色社会主义思想概论</p>
+  <h1>正确答案汇总</h1>
+  <p>共 286 题　单选 107 题 · 多选 89 题 · 判断 90 题</p>
+<section id="导论"><h2>导论<span>思想概述</span><small>16 题</small></h2>
+<div class="group"><h3>单选题</h3><ol>
+<li><b class="key">D</b><div class="answer"><span>历史方位</span></div><span class="num">1</span><div class="stem">经过长期努力，中国特色社会主义进入新时代，这是我国发展新的（ ）</div></li>
+<li><b class="key">C</b><div class="answer"><span>和平与发展</span></div><span class="num">2</span><div class="stem">世界未有之大变局正在加速演变。（ ）仍然是时代主题，但是不稳定不确定性更加突出。</div></li>
+<li><b class="key">D</b><div class="answer"><span>坚持和发展中国特色社会主义</span></div><span class="num">3</span><div class="stem">党的十八大以来，我们党的全部理论和实践探索都是围绕（ ）这个主题来展开、深化和拓展的。</div></li>
+<li><b class="key">C</b><div class="answer"><span>“五位一体”</span></div><span class="num">4</span><div class="stem">中国特色社会主义的总体布局是（ ）</div></li>
+<li><b class="key">A</b><div class="answer"><span>“六个必须坚持”</span></div><span class="num">5</span><div class="stem">党的二十大提出了( )，是习近平新时代中国特色社会主义思想的世界观、方法论和贯穿其中的立场观点方法的重要体现</div></li>
+<li><b class="key">C</b><div class="answer"><span>中国共产党领导</span></div><span class="num">6</span><div class="stem">中国特色社会主义最本质的特征是( )</div></li>
+</ol></div>
+<div class="group"><h3>多选题</h3><ol>
+<li><b class="key">ABCD</b><div class="answer"><span>没有改变我们对我国社会主义所处历史阶段的判断</span><span>我国仍处于并将长期处于社会主义初级阶段的基本国情没有变</span><span>我国是世界最大发展中国家的国际地位没有变</span><span>以上都正确</span></div><span class="num">7</span><div class="stem">我国社会主要矛盾的变化（ ）。</div></li>
+<li><b class="key">AB</b><div class="answer"><span>中国具体实际相结合</span><span>中华优秀传统文化</span></div><span class="num">8</span><div class="stem">坚持把马克思主义基本原理同（ ）相结合，用马克思主义观察时代、把握时代、引领时代，继续发展当代中国马克思主义、21世纪马克思主义。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>道路自信</span><span>理论自信</span><span>制度自信</span><span>文化自信</span></div><span class="num">9</span><div class="stem">中国特色社会主义事业总体布局是“五位一体”、战略布局是“四个全面”，强调坚定四个自信，即（ ）</div></li>
+<li><b class="key">ABC</b><div class="answer"><span>.新时代坚持和发展什么样的中国特色社会主义、怎样坚持和发展中国特色社会主义。</span><span>.建设什么样的社会主义现代化强国、怎样建设社会主义现代化强国。</span><span>建设什么样的长期执政的马克思主义政党、怎样建设长期执政的马克思主义政党。</span></div><span class="num">10</span><div class="stem">习近平新时代中国特色社会主义思想回答了( )重大时代课题。</div></li>
+<li><b class="key">AC</b><div class="answer"><span>.中华文化</span><span>中国精神</span></div><span class="num">11</span><div class="stem">习近平新时代中国特色社会主义思想是当代中国马克思主义、二十一世纪马克思主义，是( )的时代精华，实现了马克思主义中国化时代化新的飞跃。</div></li>
+</ol></div>
+<div class="group"><h3>判断题</h3><ol>
+<li><b class="key">对</b><div class="answer"></div><span class="num">12</span><div class="stem">坚持和完善党的领导，是党和国家的根本所在、命脉所在，是全国各族人民的利益所在、幸福所在。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">13</span><div class="stem">新时代新征程，中国共产党的中心任务，就是团结带领全国各族人民全面建成社会主义现代化强国、实现第一个百年奋斗目标。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">14</span><div class="stem">习近平新时代中国特色社会主义思想是马克思主义中国化的第一次历史性飞跃。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">15</span><div class="stem">近平新时代中国特色社会主义思想系统全面、逻辑严密、博大精深。( )</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">16</span><div class="stem">“两个确立”是确立习近平同志党中央的核心、全党的核心地位，确立习近平新时代中国特色社会主义思想的指导地位。( )</div></li>
+</ol></div>
+</section>
+<section id="第一章"><h2>第一章<span>中国特色社会主义</span><small>16 题</small></h2>
+<div class="group"><h3>单选题</h3><ol>
+<li><b class="key">D</b><div class="answer"><span>中国特色社会主义</span></div><span class="num">1</span><div class="stem">党要在新的历史方位上实现新时代党的历史使命，最根本的就是要高举（ ）伟大旗帜。</div></li>
+<li><b class="key">B</b><div class="answer"><span>全面建设社会主义现代化国家</span></div><span class="num">2</span><div class="stem">决胜全面建成小康社会后，我们党提出（ ），赋予&quot;四个全面&quot;新的时代内涵。</div></li>
+<li><b class="key">C</b><div class="answer"><span>党的基本路线</span></div><span class="num">3</span><div class="stem">（ ）明确了中国特色社会主义发展的历史方位、主体力量、兴国之要、立国之本、强国之路和奋斗目标，必须牢牢坚持、毫不动摇。</div></li>
+<li><b class="key">A</b><div class="answer"><span>已经转化为人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾</span></div><span class="num">4</span><div class="stem">习近平总书记在十九大报告中指出，中国特色社会主义进入新时代，我国社会主要矛盾（ ）。</div></li>
+<li><b class="key">D</b><div class="answer"><span>中国特色社会主义</span></div><span class="num">5</span><div class="stem">( )是党和人民历经千辛万苦、付出巨大代价取得的根本成就，是实现中华民族伟大复兴的必由之路。</div></li>
+<li><b class="key">A</b><div class="answer"><span>马克思主义行，是中国化时代化的马克思主义行</span></div><span class="num">6</span><div class="stem">中国共产党为什么能，中国特色社会主义为什么好，归根到底是( )。</div></li>
+</ol></div>
+<div class="group"><h3>多选题</h3><ol>
+<li><b class="key">ABCD</b><div class="answer"><span>是承前启后、继往开来，在新的历史条件下继续夺取中国特色社会主义伟大胜利的时代。</span><span>是决胜全面建成小康社会、进而全面建设社会主义现代化强国的时代。</span><span>是全国各族人民团结奋斗、不断创造美好生活、逐步实现全体人民共同富裕的时代.</span><span>全体中华儿女勠力同心、奋力实现中华民族伟大复兴中国梦的时代。</span></div><span class="num">7</span><div class="stem">中国特色社会主义新时代，（ ）。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>开辟了中国特色社会主义道路</span><span>形成了中国特色社会主义理论体系</span><span>确立了中国特色社会主义制度</span><span>发展了中国特色社会主义文化</span></div><span class="num">8</span><div class="stem">改革开放以来，我们取得一切成绩和进步的根本原因，就是( )</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>在改革开放40多年的伟大实践中得来的</span><span>在新中国成立70多年的持续探索中得来的</span><span>在近代以来中华民族由衰到盛180多年的历史进程中得来的</span><span>在世界社会主义500多年波澜壮阔的发展历程中得来的</span></div><span class="num">9</span><div class="stem">中国特色社会主义是（ ）。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>道路自信</span><span>理论自信</span><span>制度自信</span><span>文化自信</span></div><span class="num">10</span><div class="stem">坚定四个自信是指（ ） 。</div></li>
+<li><b class="key">ACD</b><div class="answer"><span>选择走中国特色社会主义道路是人民的智慧</span><span>选择中国共产党的领导才能凝聚中国人民的力量</span><span>选择坚持和发展中国特色社会主义才能实现中华民族的伟大复兴</span></div><span class="num">11</span><div class="stem">方向决定道路，道路决定命运。道路问题是关系党和人民的事业兴衰成败第一位的问题。所以（ ）。</div></li>
+</ol></div>
+<div class="group"><h3>判断题</h3><ol>
+<li><b class="key">对</b><div class="answer"></div><span class="num">12</span><div class="stem">道路问题是关系党的事业兴衰成败第一位的问题。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">13</span><div class="stem">中国特色社会主义，既坚持了科学社会主义基本原则，又根据时代条件赋予其鲜明的中国特色。这就是说，中国特色社会主义是社会主义而不是其他什么主义。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">14</span><div class="stem">制度自信是更基础、更广泛、更深厚的自信，是一个国家、一个民族发展中最基本、最深沉、最持久的力量（ ）。</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">15</span><div class="stem">中国特色社会主义写出了科学社会主义的“新版本”。中国特色社会主义不是简单延续我国历史文化的母版，不是简单套用马克思主义经典作家设想的模板，不是其他国家社会主义实践的再版，也不是国外现代化发展的翻版。( )</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">16</span><div class="stem">党的基本路线是国家的生命线、人民的幸福线。( )</div></li>
+</ol></div>
+</section>
+<section id="第二章"><h2>第二章<span>中国式现代化</span><small>16 题</small></h2>
+<div class="group"><h3>单选题</h3><ol>
+<li><b class="key">D</b><div class="answer"><span>基本实现社会主义现代化</span></div><span class="num">1</span><div class="stem">从全面建设社会主义现代化国家进程的阶段安排看来，到2035年，我国将（ ）。</div></li>
+<li><b class="key">C</b><div class="answer"><span>实现中华民族伟大复兴</span></div><span class="num">2</span><div class="stem">一百年来，中国共产党团结带领中国人民进行的一切奋斗、一切牺牲、一切创造，归结起来就是一个主题（ ）。</div></li>
+<li><b class="key">D</b><div class="answer"><span>如期全面建成小康社会</span></div><span class="num">3</span><div class="stem">（ ），标志着第一个百年奋斗目标胜利实现，国家更富强、人民更幸福、社会更稳定、环境更优美，人民获得感幸福感安全感显著提升，中华民族实现了从大幅落后于时代到大踏步赶上时代的新跨越。</div></li>
+<li><b class="key">D</b><div class="answer"><span>中国特色社会主义道路</span></div><span class="num">4</span><div class="stem">实现中国梦必须走中国道路，这就是（ ）。</div></li>
+<li><b class="key">C</b><div class="answer"><span>中国特色社会主义道路</span></div><span class="num">5</span><div class="stem">中国式现代化走的道路，就是( )。</div></li>
+<li><b class="key">D</b><div class="answer"><span>实现中华民族伟大复兴</span></div><span class="num">6</span><div class="stem">( )，是近代以来中国人民的共同梦想，是中国共产党矢志不渝的奋斗目标。</div></li>
+</ol></div>
+<div class="group"><h3>多选题</h3><ol>
+<li><b class="key">ACD</b><div class="answer"><span>国家富强</span><span>民族振兴</span><span>人民幸福</span></div><span class="num">7</span><div class="stem">中国梦的科学内涵是（ ）。</div></li>
+<li><b class="key">ACD</b><div class="answer"><span>坚持中国道路</span><span>弘扬中国精神</span><span>凝聚中国力量</span></div><span class="num">8</span><div class="stem">中国梦的实现途径是（ ）。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>核心内容时国家富强、民族振兴、人民幸福</span><span>中国梦是国家的梦、民族的梦、归根到底是人民的梦</span><span>国家富强、民族振兴是人民幸福的基础和保障</span><span>人民幸福是国家富强、民族振兴的根本出发点和落脚点</span></div><span class="num">9</span><div class="stem">关于中国梦的内涵理解正确的是（ ）。</div></li>
+<li><b class="key">AB</b><div class="answer"><span>从2020年2035年，基本实现社会主义现代化</span><span>从2035到本世纪中叶，把我国建设成为富强、民主、文明、和谐美丽的现代化强国</span></div><span class="num">10</span><div class="stem">全面建设社会主义现代化强国分两步走：（ ）。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>人口规模巨大的现代化，全体人民共同富裕的现代化‌</span><span>‌物质文明和精神文明相协调的现代化‌</span><span>‌人与自然和谐共生的现代化</span><span>‌走和平发展道路的现代化</span></div><span class="num">11</span><div class="stem">中国式现代化的中国特色是（ ）。</div></li>
+</ol></div>
+<div class="group"><h3>判断题</h3><ol>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">12</span><div class="stem">共同富裕是中国特色社会主义的本质要求，我国很快就实现共同富裕。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">13</span><div class="stem">中国式现代化创造了人类文明新形态，为人类实现现代化提供了新的选择。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">14</span><div class="stem">新民主主义革命时期，党面临的主要任务是，反对帝国主义、封建主义、官僚资本主义，争取民族独立、人民解放，为实现中华民族伟大复兴创造根本社会条件。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">15</span><div class="stem">中国式现代化是强国建设、民族复兴的唯一正确道路。( )</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">16</span><div class="stem">中国式现代化举的是中国特色社会主义旗帜，走的是中国特色社会主义道路。( )</div></li>
+</ol></div>
+</section>
+<section id="第三章"><h2>第三章<span>党的全面领导</span><small>15 题</small></h2>
+<div class="group"><h3>单选题</h3><ol>
+<li><b class="key">B</b><div class="answer"><span>中国共产党的领导</span></div><span class="num">1</span><div class="stem">习近平指出：“一定要认清，中国最大的国情就是（ ）。什么是中国特色？这就是中国特色。”</div></li>
+<li><b class="key">B</b><div class="answer"><span>党中央集中统一领导</span></div><span class="num">2</span><div class="stem">（ ）是党的领导的最高原则，是党保持团结统一和强大战斗力的关键所在。</div></li>
+<li><b class="key">C</b><div class="answer"><span>中国人民和中华民族的先锋队</span></div><span class="num">3</span><div class="stem">《中国共产党党章》明确规定，中国共产党是中国工人阶级的先锋队，同时是（ ）。</div></li>
+<li><b class="key">D</b><div class="answer"><span>中国共产党的领导</span></div><span class="num">4</span><div class="stem">（ ）是中国特色社会主义最本质的特征。</div></li>
+<li><b class="key">D</b><div class="answer"><span>党中央权威和集中统一领导</span></div><span class="num">5</span><div class="stem">维护（ ），是一个成熟的马克思主义执政党的重大建党原则。</div></li>
+<li><b class="key">D</b><div class="answer"><span>中国共产党</span></div><span class="num">6</span><div class="stem">我国社会主义政治制度优越性的一个突出特点是当总揽全局、协调各方的领导核心作用，形象地说是“众星捧月”，这个“月”就是（ ）。</div></li>
+</ol></div>
+<div class="group"><h3>多选题</h3><ol>
+<li><b class="key">ABC</b><div class="answer"><span>阶级基础</span><span>群众基础</span><span>社会基础</span></div><span class="num">7</span><div class="stem">中国共产党是中国工人阶级的先锋队，同时是中国人民和中华民族的先锋队，集中了全民族先进分子，具有广泛坚实的（ ）。</div></li>
+<li><b class="key">AB</b><div class="answer"><span>国家性质</span><span>国体政体</span></div><span class="num">8</span><div class="stem">党是最高政治领导力量，这是由我国（ ）和（ ）所决定的。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>自我净化</span><span>自我完善</span><span>自我革新</span><span>自我提高</span></div><span class="num">9</span><div class="stem">党始终坚持真理、修正错误，（ ）始终保持强大的创造力、凝聚力、战斗力。</div></li>
+<li><b class="key">ABC</b><div class="answer"><span>全面的</span><span>系统的</span><span>整体的</span></div><span class="num">10</span><div class="stem">中国共产党是最高政治领导力量，党的领导是（ ），必须坚持党对一切工作的领导。</div></li>
+</ol></div>
+<div class="group"><h3>判断题</h3><ol>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">11</span><div class="stem">维护党中央权威和集中统一领导同坚持民主集中制是矛盾的。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">12</span><div class="stem">政治领导力是马克思主义政党第一位的能力。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">13</span><div class="stem">坚持党的领导，核心是坚持党中央权威和集中统一领导，因此地方党委在贯彻中央决策部署时，无需结合本地区实际情况制定具体实施举措。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">14</span><div class="stem">自我革命是新时代中国共产党找到的跳出治乱兴衰历史周期率的第一个答案。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">15</span><div class="stem">坚强的领导核心和科学的理论指导师关乎党和国家前途命运、党和人民事业成败的根本性问题。（ ）</div></li>
+</ol></div>
+</section>
+<section id="第四章"><h2>第四章<span>以人民为中心</span><small>16 题</small></h2>
+<div class="group"><h3>单选题</h3><ol>
+<li><b class="key">A</b><div class="answer"><span>群众路线</span></div><span class="num">1</span><div class="stem">（ ）始终是党的生命线和根本工作路线，是我们党永葆青春活力和战斗力的重要传家宝。</div></li>
+<li><b class="key">B</b><div class="answer"><span>坚持以人民为中心</span></div><span class="num">2</span><div class="stem">（ ）是新时代坚持和发展中国特色社会主义的根本立场，是贯穿党治国理政全部活动的一条红线。</div></li>
+<li><b class="key">B</b><div class="answer"><span>为人民服务</span></div><span class="num">3</span><div class="stem">我们党讲宗旨，讲了很多话，但说到底还是（ ）这句话。</div></li>
+<li><b class="key">D</b><div class="answer"><span>人民</span></div><span class="num">4</span><div class="stem">（ ）是党执政的最大底气，也是党执政最深厚的根基。</div></li>
+<li><b class="key">A</b><div class="answer"><span>政权性质</span></div><span class="num">5</span><div class="stem">人民在一个国家的的地位是由这个国家的（ ）决定的。</div></li>
+<li><b class="key">A</b><div class="answer"><span>人自由而全面</span></div><span class="num">6</span><div class="stem">习近平指出：“现代化的最终目标是实现（ ）”的发展。</div></li>
+</ol></div>
+<div class="group"><h3>多选题</h3><ol>
+<li><b class="key">ABCD</b><div class="answer"><span>坚持和贯彻党的群众路线</span><span>把以人民为中心的发展思想切实贯穿到党和国家事业各方面</span><span>推动全体人民共同富裕取得更为明显的实质性进展。</span><span>总结、概括人民群众实践中形成的新鲜经验</span></div><span class="num">7</span><div class="stem">坚持以人民为中心的发展思想，要（ ）。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>其内容是一切为了群众，一切依靠群众，从群众中来，到群众中去</span><span>它是唯物史观关于人民群众是历史创造者的原理在党的工作中的运用</span><span>它充分体现了以人民为中心的根本政治立场</span><span>它是我们党永葆青春活力和战斗力的重要传家宝</span></div><span class="num">8</span><div class="stem">对党的群众路线的理解，（ ）。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>鼓励勤劳创新致富</span><span>坚持基本经济制度</span><span>量力而行</span><span>坚持循序渐进</span></div><span class="num">9</span><div class="stem">扎实推进共同富裕，要把握好（ ）的原则。</div></li>
+<li><b class="key">AB</b><div class="answer"><span>性质</span><span>宗旨</span></div><span class="num">10</span><div class="stem">江山就是人民，人民就是江山。这是由我们党的（ ）决定的。</div></li>
+<li><b class="key">ABD</b><div class="answer"><span>保持同人民群众的血肉联系</span><span>紧紧依靠人民</span><span>牢牢根植人民</span></div><span class="num">11</span><div class="stem">只要我们始终（ ），就没有克服不了的困难，就没有越不过的险滩，就没有完成不了的任务。</div></li>
+</ol></div>
+<div class="group"><h3>判断题</h3><ol>
+<li><b class="key">对</b><div class="answer"></div><span class="num">12</span><div class="stem">人民是历史的创造者，是决定党和国家前途命运的根本力量。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">13</span><div class="stem">组织路线始终是党的生命线和根本工作路线，是我们党永葆青春活力和战斗力的重要传家宝。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">14</span><div class="stem">中国共产党根基在人民、血脉在人民、力量在人民。人民是我们党的生命之根、执政之基、力量之源。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">15</span><div class="stem">坚持人民至上是根本价值立场，体现了历史唯物主义群众史观。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">16</span><div class="stem">坚持以人民为中心的发展思想是具体的、现实的，而不是抽象的、空泛的，必须体现在经济社会发展各个环节，体现在更好满足人民美好生活需要的实践当中。（ ）</div></li>
+</ol></div>
+</section>
+<section id="第五章"><h2>第五章<span>全面深化改革开放</span><small>16 题</small></h2>
+<div class="group"><h3>单选题</h3><ol>
+<li><b class="key">B</b><div class="answer"><span>改革开放</span></div><span class="num">1</span><div class="stem">习近平强调：“（ ）是决定当代中国命运的关键一招，也是决定实现’两个一百年’奋斗目标、实现中华民族伟大复兴的关键一招。”</div></li>
+<li><b class="key">B</b><div class="answer"><span>完善和发展中国特色社会主义制度，推进国家治理体系和治理能力现代化</span></div><span class="num">2</span><div class="stem">全面深化改革的总目标是（ ）。</div></li>
+<li><b class="key">B</b><div class="answer"><span>共商共建共享</span></div><span class="num">3</span><div class="stem">“一带一路”建设，坚持（ ）原则，机会和成果属于全世界。</div></li>
+<li><b class="key">C</b><div class="answer"><span>“一带一路”促进人文交流更加深入</span></div><span class="num">4</span><div class="stem">中阿新闻交流中心、中阿电子图书馆门户网站正式落地；“汉语热”在阿拉伯国家持续升温，沙特、阿联酋、埃及宣布将中文教学纳入国民教育体系。上述现象主要说明（ ）。</div></li>
+<li><b class="key">B</b><div class="answer"><span>全面深化改革开放</span></div><span class="num">5</span><div class="stem">（ ）是完成新时代目标任务的必然要求。</div></li>
+<li><b class="key">D</b><div class="answer"><span>稳定</span></div><span class="num">6</span><div class="stem">（ ）是改革发展的前提。</div></li>
+</ol></div>
+<div class="group"><h3>多选题</h3><ol>
+<li><b class="key">ABCD</b><div class="answer"><span>决定当代中国命运的关键一招</span><span>坚持和发展中国特色社会主义的必由之路</span><span>党和人民大踏步赶上时代的重要法宝</span><span>完成新时代目标任务的必然要求</span></div><span class="num">7</span><div class="stem">改革开放是（ ）。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>改革开放为中国特色社会主义开创、发展和完善提供了实践基础</span><span>改革开放深化了对社会主义建设规律的认识，为坚持和发展中国特色社会主义提供了有力支撑</span><span>谱写新时代中国特色社会主义的新篇章，依然需要全面深化改革、不断扩大对外开放</span><span>以上都正确</span></div><span class="num">8</span><div class="stem">改革开放是坚持和发展中国特色社会主义的必由之路，因为（ ）。</div></li>
+<li><b class="key">AB</b><div class="answer"><span>经济快速发展</span><span>社会长期稳定</span></div><span class="num">9</span><div class="stem">党的十一届三中全会来，我国创造了（ ）两大奇迹,极大地改变了中国的面貌。</div></li>
+<li><b class="key">ABD</b><div class="answer"><span>全方位</span><span>深层次</span><span>根本性的</span></div><span class="num">10</span><div class="stem">新时代的改革开放是（ ）。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>立足新发展阶段</span><span>贯彻新发展理念</span><span>构建新发展格局</span><span>推动高质量发展</span></div><span class="num">11</span><div class="stem">当前改革又到了一个新的历史关头，要（ ）。</div></li>
+</ol></div>
+<div class="group"><h3>判断题</h3><ol>
+<li><b class="key">对</b><div class="answer"></div><span class="num">12</span><div class="stem">新时代全面深化改革开放，就其艰巨性、复杂性和系统性来说，是一场深刻的革命。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">13</span><div class="stem">改革是由问题倒逼而产生，改革进程中的矛盾只能用改革的办法来解决。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">14</span><div class="stem">凡属重大改革不必于法有据，需要修改法律的可以不用先修改法律，先破后立。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">15</span><div class="stem">中国对外开放，不是要一家唱独角戏，而是要欢迎各方共同参与，不是要谋求势力范围，而是要支持各国共同发展，不是要营造自己的后花园，而是要建设各国共享的百花园。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">16</span><div class="stem">社会主义改革开放的出发点和落脚点，是为了更好实现和维护人民利益、为了让老百姓过上好日子。（ ）</div></li>
+</ol></div>
+</section>
+<section id="第六章"><h2>第六章<span>高质量发展</span><small>16 题</small></h2>
+<div class="group"><h3>单选题</h3><ol>
+<li><b class="key">A</b><div class="answer"><span>创新发展</span></div><span class="num">1</span><div class="stem">新发展理念中，（ ）注重的是解决发展动力问题</div></li>
+<li><b class="key">D</b><div class="answer"><span>高质量发展</span></div><span class="num">2</span><div class="stem">新时代我国经济社会发展的鲜明主题是（ ）。</div></li>
+<li><b class="key">C</b><div class="answer"><span>贯彻新发展理念</span></div><span class="num">3</span><div class="stem">（ ）是新时代我国发展壮大的必由之路。</div></li>
+<li><b class="key">D</b><div class="answer"><span>高质量发展</span></div><span class="num">4</span><div class="stem">党的十八大以来，我国经济已由高速增长阶段转向（ ）阶段。</div></li>
+<li><b class="key">A</b><div class="answer"><span>创新、协调、绿色、开放、共享</span></div><span class="num">5</span><div class="stem">党的十八届五中全会提出的新发展理念是（ ）。</div></li>
+<li><b class="key">C</b><div class="answer"><span>实现高水平的自立自强</span></div><span class="num">6</span><div class="stem">构建新发展格局最本质的特征是（ ）。</div></li>
+</ol></div>
+<div class="group"><h3>多选题</h3><ol>
+<li><b class="key">ABD</b><div class="answer"><span>我国社会主义初级阶段历史进程中的一个重要阶段</span><span>中国共产党带领人民迎来从站起来、富起来到强起来历史性跨越的新阶段</span><span>全面建设社会主义现代化国家、向第二个百年奋斗目标进军的重要阶段</span></div><span class="num">7</span><div class="stem">新发展阶段是（ ）。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>要从根本宗旨上把握新发展理念，坚持以人民为中心的发展思想</span><span>要从问题导向上把握新发展理念，切实解决发展不平衡不充分问题</span><span>要从忧患意识上把握新发展理念，下好先手棋，打好主动仗</span><span>新发展理念是引领我国发展全局深刻变革的科学指引</span></div><span class="num">8</span><div class="stem">全面地理解和把握新发展理念，（ ）。</div></li>
+<li><b class="key">AD</b><div class="answer"><span>毫不动摇巩固和发展公有制经济</span><span>毫不动摇鼓励、支持、引导非公有制经济发展</span></div><span class="num">9</span><div class="stem">坚持“两个毫不动摇”是指（ ）。</div></li>
+<li><b class="key">ABC</b><div class="answer"><span>创新发展注重解决发展动力问题</span><span>协调发展注重解决发展不平衡问题</span><span>绿色发展注重解决人与自然和谐共生问题</span></div><span class="num">10</span><div class="stem">关于新发展理念，下列对应关系正确的有( )。</div></li>
+<li><b class="key">ABC</b><div class="answer"><span>产业兴旺、生态宜居</span><span>乡风文明、治理有效</span><span>生活富裕</span></div><span class="num">11</span><div class="stem">实施乡村振兴战略的总要求包括（ ）。</div></li>
+</ol></div>
+<div class="group"><h3>判断题</h3><ol>
+<li><b class="key">对</b><div class="answer"></div><span class="num">12</span><div class="stem">经济发展是一个螺旋式上升的过程，上升不是线性的，量积累到一定阶段，必须转向质的提升，我国经济发展也要遵循这一规律。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">13</span><div class="stem">我国将立足新发展阶段，贯穿新发展理念，积极构建以国际大循环为主体、国内国际双循环相互促进的新发展格局。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">14</span><div class="stem">坚持创新发展、协调发展、绿色发展、开放发展、共享发展，是关系我国发展全局的一场深刻变革。（ ）。</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">15</span><div class="stem">实体经济是一国经济的立身之本、财富之源，是国家强盛的重要支柱。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">16</span><div class="stem">发展社会主义市场经济，要使市场在资源配置中起基础性作用，更好发挥政府作用。（ ）</div></li>
+</ol></div>
+</section>
+<section id="第七章"><h2>第七章<span>教育、科技、人才</span><small>16 题</small></h2>
+<div class="group"><h3>单选题</h3><ol>
+<li><b class="key">C</b><div class="answer"><span>科技</span></div><span class="num">1</span><div class="stem">必须坚持( )是第一生产力。</div></li>
+<li><b class="key">C</b><div class="answer"><span>创新</span></div><span class="num">2</span><div class="stem">（ ）是发展第一动力。</div></li>
+<li><b class="key">C</b><div class="answer"><span>人民满意</span></div><span class="num">3</span><div class="stem">（ ）是发展教育的根本尺度。</div></li>
+<li><b class="key">B</b><div class="answer"><span>怎样培养人</span></div><span class="num">4</span><div class="stem">坚持系统思维，整体规划育人各个环节，整合利用各种资源，统筹协调各方力量，发挥家庭、学校、社会协同育人机制的作用，实现全员育人、全过程育人、全方位育人，属于着力解决好（ ）的问题。</div></li>
+<li><b class="key">B</b><div class="answer"><span>教育、科技、人才</span></div><span class="num">5</span><div class="stem">党的二十大报告指出，全面建设社会主义现代化国家的基础性、战略性支撑是（ ）。</div></li>
+<li><b class="key">D</b><div class="answer"><span>面向资本市场需要</span></div><span class="num">6</span><div class="stem">科技创新要坚持“四个面向”，下列不属于“四个面向”内容的是（ ）。</div></li>
+</ol></div>
+<div class="group"><h3>多选题</h3><ol>
+<li><b class="key">ABC</b><div class="answer"><span>科教兴国战略</span><span>人才强国战略</span><span>创新驱动发展战略</span></div><span class="num">7</span><div class="stem">实施（ ）是增强综合国力、满足人民群众美好生活需要的必然要求，是建设教育强国、科技强国、人才强国的重大举措</div></li>
+<li><b class="key">ABC</b><div class="answer"><span>教育是根本</span><span>科技是关键</span><span>人才是基础</span></div><span class="num">8</span><div class="stem">全面建设社会主义现代化国家（ ）。</div></li>
+<li><b class="key">ABC</b><div class="answer"><span>全员育人</span><span>全过程育人</span><span>全方位育人</span></div><span class="num">9</span><div class="stem">着力解决好怎样培养人的问题。坚持系统思维，整体规划育人各个环节，整合利用各种资源，统筹协调各方力量，发挥家庭、学校、社会协同育人机制的作用，实现（ ）。</div></li>
+<li><b class="key">ABC</b><div class="answer"><span>教育优先发展</span><span>科技自立自强</span><span>人才引领驱动</span></div><span class="num">10</span><div class="stem">党的二十大报告强调，要坚持（ ）。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>教育是国之大计、党之大计</span><span>培养什么人、怎样培养人、为谁培养人是教育的根本问题</span><span>育人的根本在于立德</span><span>教育要坚持为党育人、为国育才</span></div><span class="num">11</span><div class="stem">关于教育，下列表述正确的有（ ）。</div></li>
+</ol></div>
+<div class="group"><h3>判断题</h3><ol>
+<li><b class="key">对</b><div class="answer"></div><span class="num">12</span><div class="stem">全面建成社会主义现代化强国关键看科技自立自强。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">13</span><div class="stem">建设教育强国、科技强国、人才强国具有内在一致性和相互支撑性。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">14</span><div class="stem">科技是富国之本、兴邦大计。科技已经成为推动社会发展最活跃、最积极的因素。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">15</span><div class="stem">加快科技创新，关键是要从国外引进更多先进技术和设备。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">16</span><div class="stem">科技自立自强是国家强盛之基、安全之要。（ ）</div></li>
+</ol></div>
+</section>
+<section id="第八章"><h2>第八章<span>全过程人民民主</span><small>16 题</small></h2>
+<div class="group"><h3>单选题</h3><ol>
+<li><b class="key">A</b><div class="answer"><span>人民民主专政</span></div><span class="num">1</span><div class="stem">我国是工人阶级领导的、以工农联盟为基础的( )的社会主义国家，国家一切权力属于人民。</div></li>
+<li><b class="key">A</b><div class="answer"><span>人民</span></div><span class="num">2</span><div class="stem">一个国家是不是民主，应该由这个国家的（ ）来评判，而不应该由外部少数人指手画脚来评判。</div></li>
+<li><b class="key">B</b><div class="answer"><span>党的领导</span></div><span class="num">3</span><div class="stem">( )是人民当家作主和依法治国的根本保证。</div></li>
+<li><b class="key">B</b><div class="answer"><span>人民当家作主</span></div><span class="num">4</span><div class="stem">社会主义民主的实质是（ ）。</div></li>
+<li><b class="key">B</b><div class="answer"><span>全过程人民民主</span></div><span class="num">5</span><div class="stem">党的二十大报告指出，社会主义民主政治的本质属性是（ ）。</div></li>
+<li><b class="key">B</b><div class="answer"><span>协商民主</span></div><span class="num">6</span><div class="stem">党的二十大报告指出，实践全过程人民民主的重要形式是（ ）。</div></li>
+</ol></div>
+<div class="group"><h3>多选题</h3><ol>
+<li><b class="key">ABC</b><div class="answer"><span>中国共产党领导的多党合作和政治协商制度</span><span>民族区域自治制度</span><span>基层群众自治制度</span></div><span class="num">7</span><div class="stem">（ ）构成我国的基本政治制度。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>过程民主和成果民主相统一</span><span>程序民主和实质民主相统一</span><span>直接民主和间接民主相统一</span><span>人民民主和国家意志相统一</span></div><span class="num">8</span><div class="stem">关于全过程人民民主，是（ ）。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>党的领导是人民当家作主和依法治国的根本保证</span><span>人民当家作主是社会主义民主政治的本质特征</span><span>依法治国是党领导人民治理国家的基本方式</span><span>三者统一于我国社会主义民主政治的伟大创造</span></div><span class="num">9</span><div class="stem">走中国特色社会主义政治发展道路，必须坚持党的领导、人民当家作主、依法治国的有机统一。关于三者关系，下列说法正确的是（ ）。</div></li>
+<li><b class="key">ABC</b><div class="answer"><span>是我国的根本政治制度</span><span>是符合我国国情和实际、体现社会主义国家性质的好制度</span><span>是保证人民当家作主的根本政治制度安排</span></div><span class="num">10</span><div class="stem">关于人民代表大会制度，下列表述正确的有（ ）。</div></li>
+<li><b class="key">ABC</b><div class="answer"><span>民主选举、民主协商</span><span>民主决策、民主管理</span><span>民主监督</span></div><span class="num">11</span><div class="stem">全过程人民民主贯通民主实践各环节，包括（ ）。</div></li>
+</ol></div>
+<div class="group"><h3>判断题</h3><ol>
+<li><b class="key">对</b><div class="answer"></div><span class="num">12</span><div class="stem">全过程人民民主是社会主义民主政治的本质属性。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">13</span><div class="stem">人民民主是社会主义的生命，没有民主就没有社会主义。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">14</span><div class="stem">民族团结是我国各族人民的生命线，中华民族共同体意识是民族团结之本。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">15</span><div class="stem">人民当家作主是社会主义民主政治的本质和核心。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">16</span><div class="stem">协商民主是选举民主的点缀和补充，作用十分有限。（ ）</div></li>
+</ol></div>
+</section>
+<section id="第九章"><h2>第九章<span>全面依法治国</span><small>16 题</small></h2>
+<div class="group"><h3>单选题</h3><ol>
+<li><b class="key">C</b><div class="answer"><span>依法治国</span></div><span class="num">1</span><div class="stem">( )是党领导人民治理国家的基本方式。</div></li>
+<li><b class="key">C</b><div class="answer"><span>中国特色社会主义法治道路</span></div><span class="num">2</span><div class="stem">全面依法治国的唯一正确道路是( )。</div></li>
+<li><b class="key">B</b><div class="answer"><span>建设中国特色社会主义法治体系</span></div><span class="num">3</span><div class="stem">全面依法治国的总抓手是( )。</div></li>
+<li><b class="key">C</b><div class="answer"><span>天下无讼、以和为贵的价值追求</span></div><span class="num">4</span><div class="stem">我国人民法院对受理的民事案件、经济纠纷案件和轻微刑事案件进行的调解，是诉讼内调解。对于婚姻案件，诉讼内调解是必经的程序。至于其他民事案件是否进行调解，取决于当事人的自愿，调解不是必经程序。调解制度体现了下列哪方面中华优秀传统法律文化（ ）。</div></li>
+<li><b class="key">A</b><div class="answer"><span>全面依法治国</span></div><span class="num">5</span><div class="stem">( )是坚持和发展中国特色社会主义的本质要求和重要保障。</div></li>
+<li><b class="key">D</b><div class="answer"><span>人民</span></div><span class="num">6</span><div class="stem">全面依法治国最广泛、最深厚的基础是( )。</div></li>
+</ol></div>
+<div class="group"><h3>多选题</h3><ol>
+<li><b class="key">ABCD</b><div class="answer"><span>国家治理的一场深刻革命，关系党执政兴国，关系人民幸福安康</span><span>完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化的重要方面</span><span>坚持和发展中国特色社会主义的本质要求和重要保障</span><span>“四个全面”战略布局之一</span></div><span class="num">7</span><div class="stem">全面依法治国是（ ）。</div></li>
+<li><b class="key">ABC</b><div class="answer"><span>坚持党的领导</span><span>坚持中国特色社会主义制度</span><span>贯彻中国特色社会主义法治理论</span></div><span class="num">8</span><div class="stem">中国特色社会主义法治道路的核心要义是( )。</div></li>
+<li><b class="key">AD</b><div class="answer"><span>依法治国</span><span>以德治国</span></div><span class="num">9</span><div class="stem">要坚持（ ）相结合，实现法治和德治相辅相成、相得益彰。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>法律规范体系</span><span>法治实施体系</span><span>法治监督体系</span><span>法治保障体系</span></div><span class="num">10</span><div class="stem">中国特色社会主义法治体系是由( )和党内法规体系构成的统一体。</div></li>
+<li><b class="key">ABC</b><div class="answer"><span>法治国家</span><span>法治政府</span><span>法治社会</span></div><span class="num">11</span><div class="stem">( )，三者相互联系、内在统一，是法治中国建设的三大支柱。</div></li>
+</ol></div>
+<div class="group"><h3>判断题</h3><ol>
+<li><b class="key">对</b><div class="answer"></div><span class="num">12</span><div class="stem">党的领导和社会主义法治是一致的，社会主义法治必须坚持党的领导，党的领导必须依靠社会主义法治。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">13</span><div class="stem">我们讲依宪治国、依宪执政，同西方所谓“宪政”有着本质区别，不能把二者混为一谈。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">14</span><div class="stem">坚持依法执政首先要坚持依宪执政。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">15</span><div class="stem">公权力不需要制约和监督。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">16</span><div class="stem">一个现代化国家必然是法治国家。（ ）</div></li>
+</ol></div>
+</section>
+<section id="第十章"><h2>第十章<span>文化强国</span><small>16 题</small></h2>
+<div class="group"><h3>单选题</h3><ol>
+<li><b class="key">B</b><div class="answer"><span>根本制度</span></div><span class="num">1</span><div class="stem">坚持马克思主义在意识形态领域指导地位的制度是中国特色社会主义制度体系的一项（ ）。</div></li>
+<li><b class="key">D</b><div class="answer"><span>社会主义核心价值观</span></div><span class="num">2</span><div class="stem">培育和践行社会主义核心价值观，要把( )融入社会生活各个方面。</div></li>
+<li><b class="key">A</b><div class="answer"><span>坚定中国特色社会主义文化自信</span></div><span class="num">3</span><div class="stem">建设社会主义文化强国、推动社会主义文化繁荣兴盛，关键在于（ ）。</div></li>
+<li><b class="key">C</b><div class="answer"><span>意识形态工作领导权</span></div><span class="num">4</span><div class="stem">建设中国特色社会主义文化，必须牢牢掌握( )。</div></li>
+<li><b class="key">D</b><div class="answer"><span>文化自信</span></div><span class="num">5</span><div class="stem">( )是更基础、更广泛、更深厚的自信，是一个国家、一个民族发展中最基本、最深沉、最持久的力量。</div></li>
+<li><b class="key">D</b><div class="answer"><span>意识形态</span></div><span class="num">6</span><div class="stem">（ ）关乎旗帜、关乎道路、关乎国家政治安全，决定文化前进方向和发展道路。</div></li>
+</ol></div>
+<div class="group"><h3>多选题</h3><ol>
+<li><b class="key">ABCD</b><div class="answer"><span>实现中华民族伟大复兴的必然要求</span><span>建设社会主义现代化强国的应有之义</span><span>满足人民日益增长的美好生活需要的内在要求</span><span>在世界文化激荡中站稳脚跟的基础</span></div><span class="num">7</span><div class="stem">文化繁荣兴盛是（ ）。</div></li>
+<li><b class="key">ABC</b><div class="answer"><span>中华优秀传统文化，这是我们坚定文化自信的深厚基础</span><span>马克思主义指导下形成的革命文化和社会主义先进文化。这是我们坚定文化自信的根本所在</span><span>中国特色社会主义的伟大实践。这是我们坚定文化自信的不竭源泉</span></div><span class="num">8</span><div class="stem">坚定中国特色社会主义文化自信的底气来自（ ）。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>围绕举旗帜、聚民心、育新人、兴文化、展形象建设社会主义文化强国</span><span>发展面向现代化、面向世界、面向未来的，民族的科学的大众的社会主义文化</span><span>激发全民族文化创新创造活力，增强实现中华民族伟大复兴的精神力量</span><span>以马克思主义为指导，坚守中华文化立场</span></div><span class="num">9</span><div class="stem">必须坚持中国特色社会主义文化发展道路，增强文化自信，必须（ ）。</div></li>
+<li><b class="key">AB</b><div class="answer"><span>创造性转化</span><span>创新性发展</span></div><span class="num">10</span><div class="stem">要坚持把马克思主义基本原理同中华优秀传统文化相结合，推动中华优秀传统文化（ ）。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>中国之问</span><span>世界之问</span><span>人民之问</span><span>时代之问</span></div><span class="num">11</span><div class="stem">要自觉把马克思主义中国化时代化最新成果贯穿研究阐释全过程,坚持以人民为中心的研究导向，自觉回答( )。</div></li>
+</ol></div>
+<div class="group"><h3>判断题</h3><ol>
+<li><b class="key">对</b><div class="answer"></div><span class="num">12</span><div class="stem">中华文明形成了中国人看待世界、看待社会、看待人生的独特价值体系、文化内涵和精神品质，铸就了中华民族博采众长的文化自信。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">13</span><div class="stem">一个政权的瓦解往往是从思想领域开始的，政治动荡、政权更迭可能在一夜之间发生，思想演化也是转瞬即变。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">14</span><div class="stem">文化软实力集中体现了一个国家基于文化而具有的凝聚力和生命力，以及由此产生的吸引力和影响力。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">15</span><div class="stem">意识形态工作是为国家立心、为民族立魂的工作。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">16</span><div class="stem">马克思主义是我们立党立国、兴党兴国的根本指导思想。（ ）</div></li>
+</ol></div>
+</section>
+<section id="第十一章"><h2>第十一章<span>民生与社会治理</span><small>16 题</small></h2>
+<div class="group"><h3>单选题</h3><ol>
+<li><b class="key">A</b><div class="answer"><span>增进民生福祉</span></div><span class="num">1</span><div class="stem">（ ）是我们坚持立党为公、执政为民的本质要求。</div></li>
+<li><b class="key">D</b><div class="answer"><span>让人民生活幸福</span></div><span class="num">2</span><div class="stem">（ ）是“国之大者”。</div></li>
+<li><b class="key">A</b><div class="answer"><span>国家治理体系和治理能力现代化</span></div><span class="num">3</span><div class="stem">基层治理是国家治理的基石，统筹推进乡镇（街道）和城乡社区治理，是实现（ ）的基础工程。</div></li>
+<li><b class="key">A</b><div class="answer"><span>效率和公平</span></div><span class="num">4</span><div class="stem">坚持以人民为中心的发展思想，在高质量发展中促进共同富裕，正确处理（ ）的关系，构建初次分配、再分配、三次分配协调配套的基础性制度安排。</div></li>
+<li><b class="key">D</b><div class="answer"><span>发展</span></div><span class="num">5</span><div class="stem">（ ）是解决民生问题的“总钥匙”。</div></li>
+<li><b class="key">C</b><div class="answer"><span>增进民生福祉</span></div><span class="num">6</span><div class="stem">中国式现代化是造福人民的现代化，要求把不断( )放在更加突出的位置。</div></li>
+</ol></div>
+<div class="group"><h3>多选题</h3><ol>
+<li><b class="key">ABCD</b><div class="answer"><span>坚持立党为公、执政为民的本质要求</span><span>社会主义生产的根本目的</span><span>全面建设社会主义现代化国家的应有之义</span><span>社会主义和资本主义的根本区别之一</span></div><span class="num">7</span><div class="stem">增进民生福祉是（ ）。</div></li>
+<li><b class="key">AB</b><div class="answer"><span>坚持人人尽责</span><span>人人享有</span></div><span class="num">8</span><div class="stem">（ ）是保障和改善民生的重要原则。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>坚守底线</span><span>突出重点</span><span>完善制度</span><span>引导预期</span></div><span class="num">9</span><div class="stem">保障和改善民生的工作思路是( )。</div></li>
+<li><b class="key">AB</b><div class="answer"><span>解决发展问题</span><span>改善民生</span></div><span class="num">10</span><div class="stem">民生工作离老百姓最近，同老百姓生活最密切，( )是我们的第一要务。</div></li>
+<li><b class="key">CD</b><div class="answer"><span>大社会观</span><span>大治理观</span></div><span class="num">11</span><div class="stem">共治是共同参与社会治理，要求树立( )打造全民参与的开放治理体系，是社会治理的关键。</div></li>
+</ol></div>
+<div class="group"><h3>判断题</h3><ol>
+<li><b class="key">对</b><div class="answer"></div><span class="num">12</span><div class="stem">社会建设主要包括两个方面重点：一是提高保障和改善民生水平、二是加强和创新社会治理。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">13</span><div class="stem">保障和改善民生的重要原则是只要尽力而为，不要量力而行。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">14</span><div class="stem">推进社会治理现代化的目标是建设人人有责、人人尽责、人人享有的社会治理共同体。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">15</span><div class="stem">发展的根本目的是增进民生福祉。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">16</span><div class="stem">社区社会治理成效很大程度取决于市域治理能力和水平。（ ）</div></li>
+</ol></div>
+</section>
+<section id="第十二章"><h2>第十二章<span>生态文明</span><small>16 题</small></h2>
+<div class="group"><h3>单选题</h3><ol>
+<li><b class="key">D</b><div class="answer"><span>习近平</span></div><span class="num">1</span><div class="stem">（ ）提出：“要像保护眼睛一样保护生态环境，像对待生命一样对待生态环境，”</div></li>
+<li><b class="key">C</b><div class="answer"><span>生态文明</span></div><span class="num">2</span><div class="stem">（ ）是工业文明发展到一定阶段的产物。</div></li>
+<li><b class="key">B</b><div class="answer"><span>人与自然</span></div><span class="num">3</span><div class="stem">“天地与我并生，而万物与我为一”的“天人合一”思想，代表着我们祖先对处理（ ）的关系的重要认识。</div></li>
+<li><b class="key">B</b><div class="answer"><span>建设美丽中国</span></div><span class="num">4</span><div class="stem">（ ）是全面建设社会主义现代化国家的重要目标，也是满足人民日益增长的优美生态环境需要的必然要求。</div></li>
+<li><b class="key">A</b><div class="answer"><span>力争2030年前实现碳达峰、努力争取2060年前实现碳中和</span></div><span class="num">5</span><div class="stem">我国向世界作出的 &quot;双碳&quot; 承诺，时间节点是（ ）。</div></li>
+<li><b class="key">D</b><div class="answer"><span>保护生态环境就是保护生产力、改善生态环境就是发展生产力</span></div><span class="num">6</span><div class="stem">&quot;绿水青山就是金山银山&quot; 理念揭示的道理是（ ）。</div></li>
+</ol></div>
+<div class="group"><h3>多选题</h3><ol>
+<li><b class="key">ABCD</b><div class="answer"><span>重大的经济问题</span><span>关系党的使命宗旨的重大政治问题</span><span>关系民生福祉的重大社会问题</span><span>“五位一体”总体布局之一</span></div><span class="num">7</span><div class="stem">生态文明建设是（ ）。</div></li>
+<li><b class="key">BC</b><div class="answer"><span>经济发展</span><span>生态环境保护</span></div><span class="num">8</span><div class="stem">绿水青山就是金山银山，阐述了（ ）和（ ）的关系。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>坚持用最严格制度最严密法治保护生态环境的同时，激发起全社会共同呵护生态环境的内生动力</span><span>增强全民节约意识、环保意识、生态意识</span><span>培育生态道德和行为准则，开展全民绿色行动</span><span>动员全社会都以实际行动减少能源资源消耗和污染排放、加快形成绿色生产方式和生活方式</span></div><span class="num">9</span><div class="stem">把建设美丽中国转化为全体人民自觉行动,要做到（ ）。</div></li>
+<li><b class="key">ABC</b><div class="answer"><span>生态保护红线</span><span>永久基本农田</span><span>城镇开发边界</span></div><span class="num">10</span><div class="stem">推进重要生态系统保护和修复，我国划定落实的三条控制线是（ ）。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>坚持以人为本</span><span>坚持科学治理</span><span>坚持多边主义</span><span>坚持共同但有区别的责任原则</span></div><span class="num">11</span><div class="stem">携手共建清洁美丽世界，我国在全球生态治理中主张（ ）。</div></li>
+</ol></div>
+<div class="group"><h3>判断题</h3><ol>
+<li><b class="key">对</b><div class="answer"></div><span class="num">12</span><div class="stem">建设生态文明是顺应人类文明进程.实现人与自然和谐共生的必然要求，具有历史必然性。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">13</span><div class="stem">绿水青山可带来金山银山，金山银山也可买到绿水青山。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">14</span><div class="stem">生态环境保护和经济发展是矛盾对立的关系，是鱼和熊掌不可兼得的。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">15</span><div class="stem">2018 年 3 月，十三届全国人大一次会议通过的宪法修正案把生态文明写入宪法（ ）。</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">16</span><div class="stem">绿水青山既是自然财富、生态财富，又是社会财富、经济财富；绿水青山可带来金山银山，但金山银山却买不到绿水青山。（ ）</div></li>
+</ol></div>
+</section>
+<section id="第十三章"><h2>第十三章<span>国家安全</span><small>16 题</small></h2>
+<div class="group"><h3>单选题</h3><ol>
+<li><b class="key">A</b><div class="answer"><span>人民安全</span></div><span class="num">1</span><div class="stem">总体国家安全观以（ ）为宗旨，坚持国家安全一切为了人民。</div></li>
+<li><b class="key">C</b><div class="answer"><span>构建新安全格局</span></div><span class="num">2</span><div class="stem">( )是应对国家安全形势新变化新趋势的战略选择，是全面贯彻落实总体国家安全观的重大举措。</div></li>
+<li><b class="key">C</b><div class="answer"><span>社会安全</span></div><span class="num">3</span><div class="stem">（ ）与人民群众切身利益关系最密切，是人民群众安全感的晴雨表，是社会安定的风向标。</div></li>
+<li><b class="key">D</b><div class="answer"><span>国家安全</span></div><span class="num">4</span><div class="stem">（ ）是人民幸福安康的基本要求，是安邦定国的重要基石。</div></li>
+<li><b class="key">B</b><div class="answer"><span>2014年4月15日中央国家安全委员会第一次会议</span></div><span class="num">5</span><div class="stem">总体国家安全观首次正式提出是在（ ）。</div></li>
+<li><b class="key">A</b><div class="answer"><span>18亿亩</span></div><span class="num">6</span><div class="stem">全方位夯实粮食安全根基，必须牢牢守住的耕地红线是（ ）。</div></li>
+</ol></div>
+<div class="group"><h3>多选题</h3><ol>
+<li><b class="key">AC</b><div class="answer"><span>大气环境污染</span><span>水安全</span></div><span class="num">7</span><div class="stem">下列属于生态安全主要内容的有（ ）。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>回答了如何解决好大国发展进程中面临的共性安全问题</span><span>回答了如何解决好中华民族伟大复兴关键时期面临的特殊安全问题</span><span>系统提出了一系列具有原创性、时代性的重要观点</span><span>为破解我国国家安全面临的难题、推进新时代国家安全工作提供了基本遵循</span></div><span class="num">8</span><div class="stem">总体国家安全观（ ）。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>发展解决的是动力问题，是推动国家和民族康续绵延的根本支撑</span><span>安全解决的是保障问题，是确保国家和民族行稳致远的坚强柱石</span><span>发展具有基础性、根本性，是解决安全问题的总钥匙</span><span>没有国家安全,发展取得的成果也可能毁于一旦。发展和安全是一体之两翼、驱动之双轮，必须同步推进</span></div><span class="num">9</span><div class="stem">对发展和安全的理解，正确的观点是（ ）。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>以人民安全为宗旨</span><span>以政治安全为根本</span><span>以经济安全为基础</span><span>以促进国际安全为依托</span></div><span class="num">10</span><div class="stem">关于总体国家安全观的科学内涵，下列表述正确的有（ ）。</div></li>
+<li><b class="key">ABC</b><div class="answer"><span>维护政权安全</span><span>维护制度安全</span><span>维护意识形态安全</span></div><span class="num">11</span><div class="stem">把维护政治安全放在首要位置，维护政治安全主要包括（ ）。</div></li>
+</ol></div>
+<div class="group"><h3>判断题</h3><ol>
+<li><b class="key">对</b><div class="answer"></div><span class="num">12</span><div class="stem">太空是人类共同的财富，探索、开发、和平利用太空是人类共同的追求。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">13</span><div class="stem">对于发展中国家来说，经济发展及安全应处于优先地位，粮食安全可以待经济发展达到一定水平后再进行关注。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">14</span><div class="stem">国家安全是民族复兴的根基，社会稳定是国家强盛的前提。必须坚定不移贯彻总体国家安全观。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">15</span><div class="stem">维护国家安全和塑造国家安全是统一的，维护是更高层次、更具前瞻性的塑造（ ）。</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">16</span><div class="stem">我国将每年的4月15日确定为全民国家安全教育日（ ）。</div></li>
+</ol></div>
+</section>
+<section id="第十四章"><h2>第十四章<span>国防和军队建设</span><small>16 题</small></h2>
+<div class="group"><h3>单选题</h3><ol>
+<li><b class="key">D</b><div class="answer"><span>有灵魂、有本事、有血性、有道德</span></div><span class="num">1</span><div class="stem">党的十九大报告指出，要推进军人荣誉体系建设，培养（ ）的新时代革命军人。</div></li>
+<li><b class="key">C</b><div class="answer"><span>战斗力</span></div><span class="num">2</span><div class="stem">把（ ）作为唯一的根本的标准，是有效履行我军根本职能的内在要求，也是提高军队建设质量效益的客观需要。</div></li>
+<li><b class="key">B</b><div class="answer"><span>军委主席负责制</span></div><span class="num">3</span><div class="stem">（ ）是坚持党对人民军队绝对领导的根本制度和根本实现形式，在党领导军队的一整套制度体系中处于最高层次、居于统领地位。</div></li>
+<li><b class="key">B</b><div class="answer"><span>支部建在连上</span></div><span class="num">4</span><div class="stem">（ ）是党指挥枪原则落地生根的坚实基础。</div></li>
+<li><b class="key">A</b><div class="answer"><span>听党指挥</span></div><span class="num">5</span><div class="stem">在强军目标中，决定军队建设政治方向、被称为 &quot;灵魂&quot; 的是（ ）。</div></li>
+<li><b class="key">A</b><div class="answer"><span>实现建军一百年奋斗目标</span></div><span class="num">6</span><div class="stem">国防和军队现代化新 &quot;三步走&quot; 中，明确提出确保到2027年（ ）。</div></li>
+</ol></div>
+<div class="group"><h3>多选题</h3><ol>
+<li><b class="key">ABC</b><div class="answer"><span>到2027年，实现建军一百年奋斗目标</span><span>到2035年，基本实现国防和军队现代化</span><span>到本世纪中叶，把人民军队全面建成世界一流军队</span></div><span class="num">7</span><div class="stem">我国国防和军队建设“新三步走” 战略安排是（ ）。</div></li>
+<li><b class="key">ABC</b><div class="answer"><span>性质</span><span>宗旨</span><span>本色</span></div><span class="num">8</span><div class="stem">作风优良是我军鲜明特色和政治优势，必须加强作风建设、纪律建设，坚定不移正风肃纪、反腐惩恶，大力弘扬我党我军光荣传统和优良作风，永葆人民军队（ ）。</div></li>
+<li><b class="key">BC</b><div class="answer"><span>能打仗</span><span>打胜仗</span></div><span class="num">9</span><div class="stem">（ ）是军队的根本价值所在。</div></li>
+<li><b class="key">ABC</b><div class="answer"><span>听党指挥是灵魂，决定军队建设的政治方向</span><span>能打胜仗是核心，反映军队的根本职能和军队建设的根本指向</span><span>作风优良是保证，关系军队的性质、宗旨、本色</span></div><span class="num">10</span><div class="stem">党在新时代的强军目标内涵深刻、内在统一，下列对应关系正确的有（ ）。</div></li>
+<li><b class="key">ABD</b><div class="answer"><span>政治建军是人民军队的立军之本</span><span>改革是决定人民军队发展壮大、制胜未来的关键一招</span><span>依法治军是我们党建军治军的基本方式</span></div><span class="num">11</span><div class="stem">关于 &quot;政治建军、改革强军、科技强军、人才强军、依法治军&quot;，下列表述正确的有（ ）。</div></li>
+</ol></div>
+<div class="group"><h3>判断题</h3><ol>
+<li><b class="key">对</b><div class="answer"></div><span class="num">12</span><div class="stem">深化国防和军队改革总体目标是，牢牢把握“军委管总、战区主战、军种主建”的原则。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">13</span><div class="stem">党对军队的绝对领导的根本原则和制度，定型于党的八七会议。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">14</span><div class="stem">经济建设是国防建设的基本依托，只有国家经济实力增强了，国防建设才能有更大发展。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">15</span><div class="stem">在党在新时代的强军目标中，作风优良是核心，反映军队的根本职能和军队建设的根本指向（ ）。</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">16</span><div class="stem">人民海军正加快推进由远海防卫型向近海防御型转变（ ）。</div></li>
+</ol></div>
+</section>
+<section id="第十五章"><h2>第十五章<span>一国两制与祖国统一</span><small>15 题</small></h2>
+<div class="group"><h3>单选题</h3><ol>
+<li><b class="key">B</b><div class="answer"><span>前提和基础</span></div><span class="num">1</span><div class="stem">“一国两制”是一个完整的概念。“一国”是实行“两制”的（ ），“两制”从属和派生于“一国”并统一于“一国”之内。</div></li>
+<li><b class="key">D</b><div class="answer"><span>坚持在祖国大陆发展进步基础上解决台湾问题</span></div><span class="num">2</span><div class="stem">（ ），这是实现祖国统一的战略思路。</div></li>
+<li><b class="key">C</b><div class="answer"><span>维护国家主权、安全、发展利益，保持香港、澳门长期繁荣稳定</span></div><span class="num">3</span><div class="stem">“一国两制”的根本宗旨是（ ）。</div></li>
+<li><b class="key">D</b><div class="answer"><span>中央</span></div><span class="num">4</span><div class="stem">高度自治不是完全自治，也不是分权，而是（ ）授予的地方事务管理权。</div></li>
+<li><b class="key">C</b><div class="answer"><span>依法治港治澳</span></div><span class="num">5</span><div class="stem">全面依法治国在港澳工作方面，集中体现为坚持（ ）。</div></li>
+</ol></div>
+<div class="group"><h3>多选题</h3><ol>
+<li><b class="key">ABC</b><div class="answer"><span>中国特色社会主义事业取得的伟大成就</span><span>我国经济、科技、国防实力的持续增强</span><span>包括台湾人民在内的全国各族人民万众一心、同仇敌忤</span></div><span class="num">6</span><div class="stem">（ ）是我们解决台湾问题的最大底气。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>建立健全香港特别行政区维护国家安全的法律制度和执行机制</span><span>完善香港特别行政区选举制度</span><span>坚持以行政长官为核心的行政主导体制</span><span>支持行政长官和特别行政区政府依法施政、积极作为</span></div><span class="num">7</span><div class="stem">面对香港局势动荡变化，党中央审时度势，采取哪些标本兼治的举措, 推动香港局势实现由乱到治的重大转折。（ ）</div></li>
+<li><b class="key">AB</b><div class="answer"><span>宪法</span><span>基本法</span></div><span class="num">8</span><div class="stem">党的十八大以来，党中央全面准确贯彻“一国两制”方针，牢牢掌握（ ）和（ ）赋予的中央对香港、澳门全面管治权。</div></li>
+<li><b class="key">BCD</b><div class="answer"><span>大势所趋</span><span>大义所在</span><span>民心所向</span></div><span class="num">9</span><div class="stem">民族复兴、国家统一是（ ）。</div></li>
+<li><b class="key">AC</b><div class="answer"><span>确保国家主权</span><span>领土完整</span></div><span class="num">10</span><div class="stem">（ ）是国家核心利益，是一条不可逾越的红线。</div></li>
+</ol></div>
+<div class="group"><h3>判断题</h3><ol>
+<li><b class="key">对</b><div class="answer"></div><span class="num">11</span><div class="stem">必须始终维护中央全面管治权，在任何时候，都不能将全面管治权和高度自治权对立起来；在任何情况下，特别行政区行使高度自治权都不得损害国家主权和全面管治权，更不能以高度自治权对抗全面管治权。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">12</span><div class="stem">“一国两制”就是在统一的国家之内，国家主体实行社会主义制度，个别地区依法实行资本主义制度。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">13</span><div class="stem">香港、澳门回归祖国后，处理这两个特别行政区的事务完全是中国内政，用不着任何外部势力指手画脚。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">14</span><div class="stem">对香港、澳门来说，“一国两制”是最大的优势，国家改革开放是最大的舞台，共建“一带一路”、粤港澳大湾区建设等国家战略实施是新的重大机遇。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">15</span><div class="stem">对两岸关系和平发展的最大现实威胁是境外势力与分裂活动。（ ）</div></li>
+</ol></div>
+</section>
+<section id="第十六章"><h2>第十六章<span>中国特色大国外交</span><small>16 题</small></h2>
+<div class="group"><h3>单选题</h3><ol>
+<li><b class="key">C</b><div class="answer"><span>维护党中央权威</span></div><span class="num">1</span><div class="stem">坚持以（ ）为统领加强党对对外工作的集中统一领导。</div></li>
+<li><b class="key">D</b><div class="answer"><span>国家核心利益</span></div><span class="num">2</span><div class="stem">坚持以（ ）为底线维护国家主权、安全、发展利益</div></li>
+<li><b class="key">A</b><div class="answer"><span>维护世界和平、促进共同发展</span></div><span class="num">3</span><div class="stem">坚持以( )为宗旨推动构建人类命运共同体。</div></li>
+<li><b class="key">B</b><div class="answer"><span>坚持走和平发展道路</span></div><span class="num">4</span><div class="stem">（ ）是新时代中国外交的基本原则。</div></li>
+<li><b class="key">A</b><div class="answer"><span>为世界谋大同</span></div><span class="num">5</span><div class="stem">中国共产党致力于为人民谋幸福、为民族谋复兴，同时也致力于（ ）。</div></li>
+<li><b class="key">D</b><div class="answer"><span>人民外交</span></div><span class="num">6</span><div class="stem">（ ）是中国共产党的一个创举，也是中国外交的力量源泉。</div></li>
+</ol></div>
+<div class="group"><h3>多选题</h3><ol>
+<li><b class="key">BD</b><div class="answer"><span>相互尊重</span><span>合作共赢</span></div><span class="num">7</span><div class="stem">坚持以（ ）为基础走和平发展道路。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>不冲突</span><span>不对抗</span><span>相互尊重</span><span>合作共赢</span></div><span class="num">8</span><div class="stem">运筹好大国关系，推动构建总体稳定、均衡发展的大国关系框架至关重要。大国之间相处，要（ ）。</div></li>
+<li><b class="key">ABCD</b><div class="answer"><span>和平</span><span>发展</span><span>合作</span><span>共赢</span></div><span class="num">9</span><div class="stem">和平与发展仍然是当今时代主题，（ ）成为不可阻挡的时代潮流。</div></li>
+<li><b class="key">ABC</b><div class="answer"><span>世界之变</span><span>时代之变</span><span>历史之变</span></div><span class="num">10</span><div class="stem">（ ）正以前所未有方式展开，世界百年未有之大变局加速演进，世界进入新的动荡变革期。</div></li>
+<li><b class="key">BC</b><div class="answer"><span>服务民族复兴</span><span>促进人类进步</span></div><span class="num">11</span><div class="stem">中国特色大国外交牢牢把握（ ）这条主线。</div></li>
+</ol></div>
+<div class="group"><h3>判断题</h3><ol>
+<li><b class="key">对</b><div class="answer"></div><span class="num">12</span><div class="stem">中国走和平发展道路，不是权宜之计,更不是外交辞令，而是从历史、现实、未来的客观判断中得出的结论,是思想自信和实践自觉的有机统一。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">13</span><div class="stem">周边是我国安身立命之所、发展繁荣之基。无论从地理方位、自然环境还是相互关系看，周边对我国都具有极为重要的战略意义。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">14</span><div class="stem">经过持续努力，中国特色大国外交全面推进，构建人类命运共同体成为引领时代潮流和人类前进方向的鲜明旗帜，我国国际影响力、感召力、塑造力显著提升。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">15</span><div class="stem">习近平外交思想强调，要坚持以合作共赢为理念引领全球治理体系改革。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">16</span><div class="stem">中国特色大国外交牢牢把握服务民族复兴、促进人类进步这条主线。（ ）</div></li>
+</ol></div>
+</section>
+<section id="第十七章"><h2>第十七章<span>全面从严治党</span><small>16 题</small></h2>
+<div class="group"><h3>单选题</h3><ol>
+<li><b class="key">C</b><div class="answer"><span>全面从严治党</span></div><span class="num">1</span><div class="stem">全面建设社会主义现代化国家、全面推进中华民族伟大复兴，关键在党，关键在（ ）。</div></li>
+<li><b class="key">B</b><div class="answer"><span>自我革命</span></div><span class="num">2</span><div class="stem">经过不懈努力，党找到了（ ）这一跳出治乱兴衰历史周期率的第二个答案，确保党永远不变质、不变色、不变味。</div></li>
+<li><b class="key">B</b><div class="answer"><span>党要管党、从严治党</span></div><span class="num">3</span><div class="stem">（ ）是党的建设的一贯要求和根本方针。</div></li>
+<li><b class="key">A</b><div class="answer"><span>勇于自我革命</span></div><span class="num">4</span><div class="stem">（ ）是我们党区别于其他政党的显著标志。</div></li>
+<li><b class="key">C</b><div class="answer"><span>党的政治建设</span></div><span class="num">5</span><div class="stem">（ ）是党的根本性建设。</div></li>
+<li><b class="key">C</b><div class="answer"><span>党的自我革命</span></div><span class="num">6</span><div class="stem">（ ）时跳出历史周期律的第二个答案。</div></li>
+</ol></div>
+<div class="group"><h3>多选题</h3><ol>
+<li><b class="key">ABCD</b><div class="answer"><span>把党锻造成为坚强有力的马克思主义执政党的迫切需要</span><span>新形势下推进伟大事业的必然要求</span><span>新形势下推进进行伟大斗争的必然要求</span><span>新形势下推进实现伟大梦想的必然要求</span></div><span class="num">7</span><div class="stem">加强党的自身建设是（ ）。</div></li>
+<li><b class="key">ABC</b><div class="answer"><span>改革开放考验</span><span>市场经济考验</span><span>外部环境考验</span></div><span class="num">8</span><div class="stem">新形势下党执政面临的“四大考验”包括长期执政考验、（ ）。</div></li>
+<li><b class="key">ABC</b><div class="answer"><span>能力不足危险</span><span>脱离群众危险</span><span>消极腐败危险</span></div><span class="num">9</span><div class="stem">新形势下党执政面临的“四大危险”包括精神懈怠危险、（ ）。</div></li>
+<li><b class="key">AB</b><div class="answer"><span>党要管党</span><span>从严治党</span></div><span class="num">10</span><div class="stem">（ ），是党的建设一贯要求和根本方针。</div></li>
+<li><b class="key">AB</b><div class="answer"><span>加强党的领导</span><span>全面</span></div><span class="num">11</span><div class="stem">全面从严治党，核心是（ ），基础在（ ），关键在严，要害在治。</div></li>
+</ol></div>
+<div class="group"><h3>判断题</h3><ol>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">12</span><div class="stem">党的自我革命是跳出历史周期率的第一个答案。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">13</span><div class="stem">全面从严治党，核心是加强党的领导，基础在全面，关键在严，要害在治。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">14</span><div class="stem">全面从严治党是党永葆生机活力、走好新的赶考之路的必由之路。（ ）</div></li>
+<li><b class="key">对</b><div class="answer"></div><span class="num">15</span><div class="stem">反腐败是最彻底的自我革命，是全面从严治党的“必答题”。（ ）</div></li>
+<li><b class="key no">错</b><div class="answer"></div><span class="num">16</span><div class="stem">作风问题核心是党与非党的关系问题。（ ）</div></li>
+</ol></div>
+</section>
 </main>
-<footer>
-  说明：答案列在每道题题号的左边，以详情页当前显示的正确答案为准；提取时只记录了正确选项，没有记录全部干扰选项，所以答案列里是正确选项本身。个别题干/选项文字为学习通页面原文，页面个别字词疑似缺失或为防复制混淆显示，已照原文保留。第十一章第 16 题题干按详情页真实文字记录为“市域治理”。
-</footer>
+</div>
 </body>
 </html>
