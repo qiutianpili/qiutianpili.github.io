@@ -270,7 +270,7 @@
     .bubble {
       position: relative;
       max-width: min(82%, 46em);
-      padding: 9px 11px 18px;
+      padding: 9px 11px 28px;
       border-radius: 13px;
       color: var(--tg-ink);
       background: var(--bubble-in);
@@ -300,8 +300,25 @@
       font-size: max(11px, calc(1em - 2px));
       line-height: 1.6;
     }
-    .message-info { position: absolute; right: 9px; bottom: 4px; display: flex; align-items: center; gap: 3px; color: #8da0ac; font-size: 10px; }
+    .message-info { position: absolute; right: 7px; bottom: 3px; display: flex; align-items: center; gap: 3px; color: #8da0ac; font-size: 10px; }
     .from-a .message-info { color: var(--out-label); }
+    .speak-button {
+      width: 23px;
+      height: 23px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      color: var(--tg-muted);
+      background: transparent;
+      transition: color .18s ease, background .18s ease, transform .18s ease;
+    }
+    .speak-button svg { width: 15px; height: 15px; fill: currentColor; }
+    .speak-button:hover, .speak-button.is-speaking { color: var(--tg-blue-dark); background: var(--hover); }
+    .from-a .speak-button:hover, .from-a .speak-button.is-speaking { color: var(--out-label); background: rgba(75, 142, 94, .12); }
+    .speak-button:active { transform: scale(.9); }
+    .speak-button:disabled { opacity: .45; cursor: not-allowed; }
     .checks { width: 14px; height: 12px; fill: currentColor; }
     .admin-media {
       position: relative;
@@ -725,6 +742,54 @@
     const sessions = new Map(conversations.map(chat => [chat.id, {
       text: '', pending: [], sent: [], error: ''
     }]));
+    let activeSpeech = null;
+
+    function resetSpeechButton(button) {
+      if (!button) return;
+      button.classList.remove('is-speaking');
+      button.setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-label', '播放英文语音');
+      button.title = '播放英文语音';
+    }
+    function stopSpeech() {
+      if (!activeSpeech) return;
+      const playback = activeSpeech;
+      activeSpeech = null;
+      window.speechSynthesis.cancel();
+      resetSpeechButton(playback.button);
+    }
+    function playMessage(button) {
+      if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
+      if (activeSpeech?.button === button) {
+        stopSpeech();
+        return;
+      }
+      stopSpeech();
+      const text = button.closest('.bubble')?.querySelector('.bubble-text[lang="en"]')?.textContent.trim();
+      if (!text) return;
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.92;
+      const playback = { button, utterance };
+      activeSpeech = playback;
+      button.classList.add('is-speaking');
+      button.setAttribute('aria-pressed', 'true');
+      button.setAttribute('aria-label', '停止语音播放');
+      button.title = '停止语音播放';
+      const finish = () => {
+        if (activeSpeech !== playback) return;
+        activeSpeech = null;
+        resetSpeechButton(button);
+      };
+      utterance.onend = finish;
+      utterance.onerror = finish;
+      window.speechSynthesis.speak(utterance);
+    }
+    messages.addEventListener('click', event => {
+      const button = event.target.closest('.speak-button');
+      if (button && !button.disabled) playMessage(button);
+    });
 
     function setDark(dark) {
       document.documentElement.classList.toggle('dark', dark);
@@ -994,6 +1059,7 @@
     }
 
     function render() {
+      stopSpeech();
       const chat = conversations.find(item => item.id === activeId);
       if (!chat) return;
       headTitle.textContent = chat.title;
@@ -1009,7 +1075,12 @@
             <span class="sender">${speaker} · Speaker</span>
             <span class="bubble-text" lang="en">${text}</span>
             <small class="translation" lang="zh-CN">${translation}</small>
-            <span class="message-info">10:${String(8 + index).padStart(2, '0')}${speaker === 'A' ? '<svg class="checks" viewBox="0 0 24 24" aria-label="已读"><path d="m1.8 13.1 2.8 2.8 6.3-6.3 1.4 1.4-7.7 7.7-4.2-4.2 1.4-1.4Zm7.1 0 2.8 2.8 7.7-7.7 1.4 1.4-9.1 9.1-4.2-4.2 1.4-1.4 1.4 1.4Z"/></svg>' : ''}</span>
+            <span class="message-info">
+              <button class="speak-button" type="button" aria-label="播放英文语音" aria-pressed="false" title="播放英文语音"${'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window ? '' : ' disabled'}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm12.5 3a3.5 3.5 0 0 0-2-3.16v6.32a3.5 3.5 0 0 0 2-3.16zm-2-8.77v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg>
+              </button>
+              <span>10:${String(8 + index).padStart(2, '0')}</span>${speaker === 'A' ? '<svg class="checks" viewBox="0 0 24 24" aria-label="已读"><path d="m1.8 13.1 2.8 2.8 6.3-6.3 1.4 1.4-7.7 7.7-4.2-4.2 1.4-1.4Zm7.1 0 2.8 2.8 7.7-7.7 1.4 1.4-9.1 9.1-4.2-4.2 1.4-1.4 1.4 1.4Z"/></svg>' : ''}
+            </span>
           </div>
         </div>`;
       }).join('');
