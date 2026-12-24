@@ -54,6 +54,148 @@
       background: linear-gradient(135deg, #b9d8ec 0%, #e8f4fb 48%, #c5e2f4 100%);
       font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     }
+    .all-dialogues-mode {
+      color: #213448;
+      background: #edf4fa;
+    }
+    .all-dialogues-mode .app-shell { display: none; }
+    .all-page {
+      width: min(100%, 1060px);
+      margin: 0 auto;
+      padding: 42px clamp(16px, 4vw, 52px) 54px;
+    }
+    .all-page-head {
+      margin: 0 0 25px;
+      padding: 30px 34px;
+      border: 1px solid #d8e6f1;
+      border-radius: 20px;
+      background: linear-gradient(130deg, #fff 0%, #f5faff 100%);
+      box-shadow: 0 8px 26px rgba(35, 78, 111, .07);
+    }
+    .all-eyebrow {
+      color: #4485ae;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+    }
+    .all-page-title {
+      margin: 9px 0 6px;
+      color: #193d59;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -.035em;
+    }
+    .all-page-subtitle { margin: 0; color: #647b8d; font-size: 14px; }
+    .all-conversations { display: grid; gap: 23px; }
+    .all-conversation {
+      overflow: hidden;
+      border: 1px solid #d7e4ee;
+      border-radius: 17px;
+      background: #fff;
+      box-shadow: 0 7px 23px rgba(35, 78, 111, .07);
+    }
+    .all-conversation-head {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 17px 22px;
+      border-bottom: 1px solid #e8eef3;
+      background: linear-gradient(110deg, #f9fcff, #fff);
+    }
+    .all-number {
+      flex: none;
+      display: grid;
+      width: 39px;
+      height: 39px;
+      place-items: center;
+      border-radius: 12px;
+      color: #fff;
+      background: #278fc8;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+    .all-title-wrap { min-width: 0; }
+    .all-title { margin: 0; color: #203c53; font-size: 18px; line-height: 1.3; }
+    .all-short { margin: 3px 0 0; color: #778b9b; font-size: 12px; }
+    .all-cover {
+      display: block;
+      width: calc(100% - 32px);
+      height: 154px;
+      margin: 16px auto 4px;
+      border-radius: 11px;
+      object-fit: cover;
+      background: #e7eff5;
+    }
+    .all-message-list { padding: 8px 22px 17px; }
+    .all-message {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      align-items: start;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid #edf1f4;
+    }
+    .all-message:last-child { border-bottom: 0; }
+    .all-speaker {
+      display: grid;
+      width: 29px;
+      height: 29px;
+      place-items: center;
+      margin-top: 1px;
+      border-radius: 50%;
+      color: #fff;
+      background: #369bd0;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .all-message.speaker-b .all-speaker { background: #66a87a; }
+    .all-line { min-width: 0; }
+    .all-english-line { display: flex; align-items: flex-start; gap: 5px; }
+    .all-english {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      color: #263d50;
+      font-size: 14px;
+      font-weight: 650;
+      line-height: 1.48;
+      overflow-wrap: anywhere;
+    }
+    .all-translation {
+      margin: 3px 0 0;
+      color: #718394;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .all-page-foot {
+      padding: 23px 0 0;
+      color: #8b9cab;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .15em;
+    }
+    @media (max-width: 600px) {
+      .all-page { padding: 18px 10px 32px; }
+      .all-page-head { padding: 22px 19px; border-radius: 15px; }
+      .all-conversations { gap: 14px; }
+      .all-conversation { border-radius: 13px; }
+      .all-conversation-head { padding: 14px; }
+      .all-cover { width: calc(100% - 20px); height: 118px; margin-top: 10px; }
+      .all-message-list { padding: 5px 13px 12px; }
+      .all-message { grid-template-columns: 29px minmax(0, 1fr); gap: 6px; padding: 9px 0; }
+      .all-speaker { width: 25px; height: 25px; }
+      .all-english { font-size: 13px; }
+    }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      .all-dialogues-mode { background: #fff; }
+      .all-page { width: 100%; padding: 0; }
+      .all-page-head, .all-conversation { box-shadow: none; }
+      .all-conversation { break-inside: avoid; }
+      .all-cover { height: 115px; }
+    }
 
     button { font: inherit; color: inherit; cursor: pointer; }
     .app-shell {
@@ -319,6 +461,8 @@
     .from-a .speak-button:hover, .from-a .speak-button.is-speaking { color: var(--out-label); background: rgba(75, 142, 94, .12); }
     .speak-button:active { transform: scale(.9); }
     .speak-button:disabled { opacity: .45; cursor: not-allowed; }
+    .all-speak { flex: none; width: 22px; height: 22px; margin-top: -3px; color: #6f8da2; }
+    .all-speak:hover, .all-speak.is-speaking { color: #218dcc; background: #e7f4fb; }
     .checks { width: 14px; height: 12px; fill: currentColor; }
     .admin-media {
       position: relative;
@@ -588,6 +732,7 @@
           </div>
           <div class="head-actions">
             <button class="icon-button search-action" aria-label="搜索消息"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20.7 19.3-4.4-4.4a7.5 7.5 0 1 0-1.4 1.4l4.4 4.4 1.4-1.4ZM5 10.5a5.5 5.5 0 1 1 11 0 5.5 5.5 0 0 1-11 0Z"/></svg></button>
+            <a class="icon-button all-link" href="?all=1" aria-label="查看四组完整对话" title="查看四组完整对话"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z"/></svg></a>
             <button class="icon-button" id="more" aria-label="更多选项" aria-expanded="false" aria-controls="options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
           </div>
           <div class="panel" id="options" hidden>
@@ -636,6 +781,15 @@
         </div>
       </section>
     </section>
+  </main>
+  <main class="all-page" id="allPage" hidden aria-labelledby="allPageTitle">
+    <header class="all-page-head">
+      <div class="all-eyebrow">ENGLISH SCENARIO PRACTICE · 4 CONVERSATIONS</div>
+      <h1 class="all-page-title" id="allPageTitle">实用英语情景对话</h1>
+      <p class="all-page-subtitle">四组完整对话 · 英文原句与中文释义</p>
+    </header>
+    <div class="all-conversations" id="allConversations"></div>
+    <footer class="all-page-foot">DIALOGUE PRACTICE · LISTEN · LEARN</footer>
   </main>
   <dialog id="viewer" aria-labelledby="viewerTitle">
     <div class="viewer-bar">
@@ -765,7 +919,7 @@
         return;
       }
       stopSpeech();
-      const text = button.closest('.bubble')?.querySelector('.bubble-text[lang="en"]')?.textContent.trim();
+      const text = button.closest('.bubble, .all-line')?.querySelector('.bubble-text[lang="en"], .all-english[lang="en"]')?.textContent.trim();
       if (!text) return;
 
       const utterance = new SpeechSynthesisUtterance(text);
@@ -786,7 +940,7 @@
       utterance.onerror = finish;
       window.speechSynthesis.speak(utterance);
     }
-    messages.addEventListener('click', event => {
+    document.addEventListener('click', event => {
       const button = event.target.closest('.speak-button');
       if (button && !button.disabled) playMessage(button);
     });
@@ -1058,6 +1212,39 @@
       chatList.querySelectorAll('.chat-button').forEach(btn => btn.addEventListener('click', () => { activeId = btn.dataset.id; render(); app.classList.remove('show-sidebar'); }));
     }
 
+    function renderAll() {
+      const allConversations = byId('allConversations');
+      const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+      allConversations.innerHTML = conversations.map((chat, index) => {
+        const image = chat.messages.find(entry => entry.type === 'image');
+        const lines = chat.messages.filter(entry => Array.isArray(entry));
+        return `<article class="all-conversation" aria-labelledby="allTitle${index}">
+          <header class="all-conversation-head">
+            <span class="all-number">${String(index + 1).padStart(2, '0')}</span>
+            <div class="all-title-wrap">
+              <h2 class="all-title" id="allTitle${index}">${chat.title}</h2>
+              <p class="all-short">${chat.short} · ${chat.words}</p>
+            </div>
+          </header>
+          ${image ? `<img class="all-cover" src="${image.image}" alt="${image.alt}">` : ''}
+          <div class="all-message-list">${lines.map(([speaker, text, translation]) => `
+            <div class="all-message speaker-${speaker.toLowerCase()}">
+              <span class="all-speaker" aria-label="Speaker ${speaker}">${speaker}</span>
+              <div class="all-line">
+                <div class="all-english-line">
+                  <p class="all-english" lang="en">${text}</p>
+                  <button class="speak-button all-speak" type="button" aria-label="播放英文语音" aria-pressed="false" title="播放英文语音"${canSpeak ? '' : ' disabled'}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm12.5 3a3.5 3.5 0 0 0-2-3.16v6.32a3.5 3.5 0 0 0 2-3.16zm-2-8.77v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg>
+                  </button>
+                </div>
+                <p class="all-translation" lang="zh-CN">${translation}</p>
+              </div>
+            </div>`).join('')}
+          </div>
+        </article>`;
+      }).join('');
+    }
+
     function render() {
       stopSpeech();
       const chat = conversations.find(item => item.id === activeId);
@@ -1095,7 +1282,14 @@
     document.getElementById('searchChats').addEventListener('input', event => renderList(event.target.value));
     document.getElementById('mobileMenu').addEventListener('click', () => app.classList.toggle('show-sidebar'));
     document.getElementById('desktopMenu').addEventListener('click', () => app.classList.toggle('show-sidebar'));
-    render();
+    if (new URLSearchParams(window.location.search).get('all') === '1') {
+      document.body.classList.add('all-dialogues-mode');
+      byId('allPage').hidden = false;
+      document.title = '全部英语情景对话';
+      renderAll();
+    } else {
+      render();
+    }
   </script>
 </body>
 </html>
